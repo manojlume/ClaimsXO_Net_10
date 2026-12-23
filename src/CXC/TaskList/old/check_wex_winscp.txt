@@ -1,0 +1,4 @@
+option batch on
+option confirm off
+open groupdynamic@FTP01.encompass-suite.com
+exit

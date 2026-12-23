@@ -1,0 +1,28 @@
+﻿<Table Name="ProviderMaster" FileFormat="ALG" Delimiter=",">
+
+  <Header>
+    <Field Name="NUMBER_OF_RECORDS" />
+    <Field Name="IMPORT_EXPORT_PASSWORD" />
+    <Field Name="IMPORT_EXPORT_TEMPLATE" />
+    <Field Name="RESULT_TEMPLATE_NAME" />
+    <Field Name="EXPORT_TEMPLATE_NAME" />
+  </Header>
+
+  <AdmnistratorProvider>
+    <Field  Name="TPATPAID" />
+    <Field  Name="NewProvider" />
+    <Field  Name="ProviderID" />
+    <Field  Name="ProviderName" />
+    <Field  Name="ProviderAddressLine1" />
+    <Field  Name="ProviderAddressLine2" />
+    <Field  Name="ProviderCity" />
+    <Field  Name="ProviderState" />
+    <Field  Name="ProviderZip" />
+    <Field  Name="ProviderPhoneNumber" />
+    <Field  Name="ProviderTaxId" />
+    <Field  Name="RecordTrackingNumber" />
+  </AdmnistratorProvider>
+</Table>
+
+
+

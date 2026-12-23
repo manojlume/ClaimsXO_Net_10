@@ -1,0 +1,1 @@
+﻿update Flag set Type = 'Filtered' where TPAId = 'PayFlex' and Name = 'TPASUBSTANT'

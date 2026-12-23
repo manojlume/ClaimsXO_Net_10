@@ -1,0 +1,15 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="false" HasTrailerRow="false" DateFormat="yyyyMMdd" Skipandcontinuetonextrowonerror="True" SkipOnErrorThreshold="20">
+
+  <Field Name="FileType" DataType="String"/>
+  <Field Name="AlegeusEmployerId" DataType="String" />
+  <Field Name="AlegeusEmployeeId" DataType="String"/>
+  <Field Name="ServiceStartDate" DataType="DateTime" IsRequired="True" />
+  <Field Name="ServiceEndDate" DataType="DateTime" />
+  <Field Name="SubscriberResponsibility" DataType="Double" />
+  <Field Name="CopayTotal" DataType="Double" />
+  <Field Name="DeductibleTotal" DataType="Double" />
+  <Field Name="CoinsuranceTotal" DataType="Double" />
+  <Field Name="RecordType" DataType="String"/>
+
+  
+</Table>

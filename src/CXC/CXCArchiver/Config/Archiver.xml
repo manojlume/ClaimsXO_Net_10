@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+
+<Archiver>
+
+  <!-- FileSystem or AmazonS3-->
+  <!-- #ifdef _xml_preprocess -->
+  <!-- <Name>${ArchiverName}</Name>  -->
+  <!-- #else -->
+  <Name>AmazonS3</Name>
+  <!-- #endif -->
+
+
+  <FileSystem>
+  </FileSystem>
+
+
+  <AmazonS3>
+    <AccessKey>AKIAJUUPPYL6XJ6DQNSQ</AccessKey>
+    <SecretKey>5EZ3EPz2aWSD4Six2X9R3U/KPEnvbUPp1xOGes5VuGf7P86cWr6PYkjS4qs6OjOO</SecretKey>
+	<!-- #ifdef _xml_preprocess -->
+	<!-- <BucketName>${BucketName}</BucketName>  -->
+	<!-- #else -->
+    <BucketName>xo_dev</BucketName>
+	<!-- #endif -->
+  </AmazonS3>
+
+
+
+</Archiver>
+

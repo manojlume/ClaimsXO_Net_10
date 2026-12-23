@@ -1,0 +1,121 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+
+
+  <Target Name="Target_GenerateSqlScriptFromDbDeploy">
+
+    <MSBuild.ExtensionPack.FileSystem.Folder
+           TaskAction="RemoveContent"
+           Path="$(BuildDirForDbDeployOutput)"/>
+
+    <MSBuild.ExtensionPack.FileSystem.Folder
+          TaskAction="RemoveContent"
+          Path="$(DeploymentDirForDbDeployOutput)"/>
+
+    <MSBuild.Dbdeploy.Task.Dbdeploy
+            DbType="mssql"
+            templatedir="$(DbDeployTemplateDir)"
+            DbConnection="$(DatabaseConnectionString)"
+            Dir="$(BuildDirForDbDeploy)"
+            OutputFile="$(DbDeployOutputFileName)"
+            UndoOutputFile="$(DbDeployUndoOutputFileName)"
+            TableName="$(DatabaseChangeLogTableName)"
+            AutoCreateChangeLogTable="true"
+            forceUpdate="true" />
+
+  </Target>
+
+
+  <Target Name="Target_GenerateSqlScriptFromDbDeployForDbExtract" Condition="$(BuildSubstantiationDbExtractSolution) == 'true' ">
+
+    <MSBuild.ExtensionPack.FileSystem.Folder
+      TaskAction="RemoveContent"
+      Path="$(BuildDirForDbDeployOutputForSubstantiationDbExtract)"/>
+
+    <MSBuild.ExtensionPack.FileSystem.Folder
+      TaskAction="RemoveContent"
+      Path="$(DeploymentDirForDbDeployOutputForSubstantiationDbExtract)"/>
+
+    <MSBuild.Dbdeploy.Task.Dbdeploy
+      DbType="mssql"
+      templatedir="$(DbDeployTemplateDir)"
+      DbConnection="$(DatabaseConnectionString)"
+      Dir="$(BuildDirForDbDeployForSubstantiationDbExtract)"
+      OutputFile="$(DbDeployOutputFileNameForSubstantiationDbExtract)"
+      UndoOutputFile="$(DbDeployUndoOutputFileNameForSubstantiationDbExtract)"
+      TableName="$(DatabaseChangeLogTableNameForDataExtract)"
+      AutoCreateChangeLogTable="true"
+      forceUpdate="true" />
+
+  </Target>
+
+
+  <Target Name="Target_UpdateDestinationDatabase">
+
+    <ItemGroup>
+      <consolidatedsqlfileNames Include="$(BuildDirForDbDeployOutput)\dbDeploy_output*.sql"/>
+    </ItemGroup>
+
+    <PropertyGroup>
+      <SqlFileToExecute>@(consolidatedsqlfileNames)</SqlFileToExecute>
+      <dbDeployOutputFileContents Condition="Exists($(NotepadExeFileNameWithPath))">$([System.IO.File]::ReadAllText($(SqlFileToExecute)))</dbDeployOutputFileContents>
+    </PropertyGroup>
+    
+    <Message Text="Executing change script ($(SqlFileToExecute)) on $(DecryptDbDeployDatabaseName) ..."/>
+
+    <MSBuild.ExtensionPack.SqlServer.SqlCmd
+      TaskAction="Execute"
+      Server="$(DecryptSqlServerName)"
+      Database="$(DecryptDbDeployDatabaseName)"
+      LogOn="$(DecryptSqlServerUserName)"
+      Password="$(DecryptSqlServerPassword)"
+      InputFiles="@(consolidatedsqlfileNames)"
+      EnableQuotedIdentifiers="true"
+      Condition="$(IsSqlWindowsAuthentication)=='false' and $(dbDeployOutputFileContents) != '' "/>
+
+    <MSBuild.ExtensionPack.SqlServer.SqlCmd
+      TaskAction="Execute"
+      Server="$(DecryptSqlServerName)"
+      Database="$(DecryptDbDeployDatabaseName)"
+      EnableQuotedIdentifiers="true"
+      InputFiles="@(consolidatedsqlfileNames)"
+      Condition="$(IsSqlWindowsAuthentication)=='true'  and $(dbDeployOutputFileContents) != '' "/>
+
+  </Target>
+
+
+
+  <Target Name="Target_UpdateDestinationDatabaseForDbExtract" Condition="$(BuildSubstantiationDbExtractSolution) == 'true'">
+
+    <ItemGroup>
+      <consolidateddbExtractsqlfileNames Include="$(BuildDirForDbDeployOutputForSubstantiationDbExtract)\dbDeploy_dbExtractOutput_*.sql"/>
+    </ItemGroup>
+
+    <PropertyGroup>
+      <SqlFileToExecute>@(consolidateddbExtractsqlfileNames)</SqlFileToExecute>
+      <dbDeployOutputFileContents Condition="Exists($(NotepadExeFileNameWithPath))">$([System.IO.File]::ReadAllText($(SqlFileToExecute)))</dbDeployOutputFileContents>
+    </PropertyGroup>
+
+    <Message Text="Executing change script ($(SqlFileToExecute)) on $(DecryptDbDeployDatabaseName) ..."/>
+    
+    <MSBuild.ExtensionPack.SqlServer.SqlCmd
+      TaskAction="Execute"
+      Server="$(DecryptSqlServerName)"
+      Database="$(DecryptDbDeployDatabaseName)"
+      EnableQuotedIdentifiers="true"
+      LogOn="$(DecryptSqlServerUserName)"
+      Password="$(DecryptSqlServerPassword)"
+      InputFiles="@(consolidateddbExtractsqlfileNames)"
+      Condition="$(IsSqlWindowsAuthentication)=='false' and $(dbDeployOutputFileContents) != '' "/>
+
+    <MSBuild.ExtensionPack.SqlServer.SqlCmd
+      TaskAction="Execute"
+      Server="$(DecryptSqlServerName)"
+      Database="$(DecryptDbDeployDatabaseName)"
+      EnableQuotedIdentifiers="true"
+      InputFiles="@(consolidateddbExtractsqlfileNames)"
+      Condition="$(IsSqlWindowsAuthentication)=='true'  and $(dbDeployOutputFileContents) != '' "/>
+
+  </Target>
+
+
+</Project>

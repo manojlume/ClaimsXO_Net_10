@@ -1,0 +1,1 @@
+﻿ALTER TABLE lifecycle ALTER COLUMN Pattern nvarchar(60) null

@@ -1,0 +1,17 @@
+-- Update TPAParticipant ID for dental claims
+
+update Claim set TPAParticipantId = 
+ (
+	select distinct b.TPAParticipantId 
+	from Participant b 
+	where b.ParticipantId=Claim.PayorId
+	and b.EIN= Claim.EIN
+	and b.Channel='D'
+	and b.Account='FSA-MED'
+	--and b.CarrierId=Claim.CarrierId
+  )
+	
+where Processed is null
+and TPAParticipantId is null
+and ServiceType ='D'
+AND TPAId='TASC'

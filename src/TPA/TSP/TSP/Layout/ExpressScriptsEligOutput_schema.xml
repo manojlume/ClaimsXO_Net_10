@@ -1,0 +1,117 @@
+<Table Name="Eligibility" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="true" DateFormat="yyyyMMdd" >
+
+  <Field Name="RecordType" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="EligibilityGroupNumber" DataType="String" Quoted="false" Length="15"/>
+  
+  <Field Name="SubscriberNumber" DataType="String" Quoted="false" Length="9" AddLeadingZerosIfNotEmpty="true"/>
+  <Field Name="Filler8" DataType="String" Quoted="false" Length="9" />
+  
+  <Field Name="PersonNumber" DataType="String" Quoted="false" Length="3" AddLeadingZerosIfNotEmpty="true"/>
+  <Field Name="TransactionSequence" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="TransactionDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="TransactionCode" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="PatientBenefitGroup" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="EligibilityEffectiveDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="EligibilityTermDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="ReservedField1" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="ReservedField2" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="ReservedField3" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="ReservedField4" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Relationship" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="LastName" DataType="String" Quoted="false" Length="25"/>
+  <Field Name="FirstName" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="MiddleInitial" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Title" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="NameExtension" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="DateOfBirth" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="MultipleBirthCode" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Gender" DataType="String" Quoted="false" Length="1"/>
+  
+  <Field Name="SocialSecurityNumber" DataType="String" Quoted="false" Length="9" AddLeadingZerosIfNotEmpty="true"/>
+  <Field Name="Filler7" DataType="String" Quoted="false" Length="2"/>
+
+  <Field Name="AlternateGroupNumber" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="AlternateIDCode" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="AlternateIDNumber" DataType="String" Quoted="false" Length="18"/>
+  <Field Name="AlternatePersonCode" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="Address" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="AddressLine2" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="AddressLine3" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="City" DataType="String" Quoted="false" Length="26"/>
+  <Field Name="State" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="ZipCode" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="CityCode" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="CountyCode" DataType="String" Quoted="false" Length="7"/>
+  <Field Name="CountryCode" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="TelephoneNumber" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="COBIndicator" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="COBEffectiveDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="MedicareTerminationDate" DataType="DateTime" Quoted="false" Length="6"/>
+  <Field Name="PrimaryCareProviderType" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="PrimaryCareProviderID" DataType="String" Quoted="false" Length="18"/>
+  <Field Name="PrimaryCareProviderEffectiveDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="PrimaryCareProviderTermDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="CoverageCode" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="CoverageCodeEffectiveDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="ReservedField5" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="ReservedField6" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="ReservedField7" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="ReservedField8" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="NCPDPCoverageCode" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="DependentMaxAge" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="StudentMaxAge" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="DisabledDependentMaxAge" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="AdultDependentMaxAge" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="UserGroupNumber" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="CoverageID" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="BenefitIndex" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="PatientReportingID" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="ReservedField9" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="ReservedField10" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="ReservedField11" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="ReservedField12" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="ReservedField13" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="ReservedField14" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="UserSequence" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="InsuranceCode" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="PayrollClass" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="EmployeeStatus" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="CardQuantity" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="CardOrWelcomePkgIndicator" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="NamePrintIndicator" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="ClientDeductibleIndicator" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="ClientPassThrough" DataType="String" Quoted="false" Length="200"/>
+  <Field Name="MedicareBIndicator" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MedicareBEffectiveDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="MedicareBNumber" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="Filler1" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="NoCopay" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="PriorAuthorizationFlag" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="PriorAuthorizationType" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MedicareBTerminationDateCentury" DataType="DateTime" Quoted="false" Length="2" />
+  <Field Name="PatientID" DataType="String" Quoted="false" Length="18"/>
+  <Field Name="PaidToDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="PrimaryCareProviderClinicID" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="CreditableOrNonCreditableCoverageIndicator" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="LanguagePreference" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="PrimarySubsidyIndicator" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="PrimarySubsidyEffectiveDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="PrimarySubsidyTerminationDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="Filler2" DataType="String" Quoted="false" Length="16"/>
+  <Field Name="HICOrRRBCode" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="HICOrRRBNumber" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="Filler3" DataType="String" Quoted="false" Length="7"/>
+  <Field Name="MailDirectIndicator" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="BenefitCapAmount" DataType="String" Quoted="false" Length="7"/>
+  <Field Name="EligibilityOrBenefitCapEffectiveDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="BenefitLifetimeAmount" DataType="String" Quoted="false" Length="7"/>
+  <Field Name="MedicalHealthPlanIdentificationNumber" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="CommunicationOrCardGroup" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="Filler4" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="Filler5" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MedicareDisenrollmentType" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Filler6" DataType="String" Quoted="false" Length="2"/>
+
+</Table>
+
+

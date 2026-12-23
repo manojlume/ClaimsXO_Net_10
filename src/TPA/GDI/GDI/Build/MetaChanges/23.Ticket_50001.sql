@@ -1,0 +1,2 @@
+﻿insert into CXCMap (MapId, TableColumnName, ColumnName) Values('HPPHARMACLAIM','LOB','Source_Code');
+insert into CXCMap (MapId, TableColumnName, ColumnName) Values('HPPHARMACLAIM','UserDefined1','Claim_Sequence_Number');

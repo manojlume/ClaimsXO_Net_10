@@ -1,0 +1,40 @@
+<Table Name="WEXTransactionLog" FileFormat="Delimited" Delimiter=","  HasHeaderRow="true"  DateFormat="M/d/yyyy">
+
+  <Field Name="TransactionType" DataType="String"/>
+  <Field Name="TransactionID" DataType="String"/>
+  <Field Name="CardNumber" DataType="String"/>
+  <Field Name="MerchantLogID" DataType="String"/>
+  <Field Name="MerchantLogAmount" DataType="String"/>
+  <Field Name="MerchantLogDate" DataType="String"/>
+  <Field Name="MerchantLogStatus" DataType="String"/>
+  <Field Name="PostingDate" DataType="String"/>
+  <Field Name="TransactionDate" DataType="String"/>
+  <Field Name="MerchantAcceptorID" DataType="String"/>
+  <Field Name="MerchantDescription" DataType="String"/>
+  <Field Name="MerchantCity" DataType="String"/>
+  <Field Name="MerchantState" DataType="String"/>
+  <Field Name="MerchantZip" DataType="String"/>
+  <Field Name="MerchantCountryCode" DataType="String"/>
+  <Field Name="SourceCurrencyCode" DataType="String"/>
+  <Field Name="BillingCurrencyCode" DataType="String"/>
+  <Field Name="SourceAmount" DataType="String"/>
+  <Field Name="BillingAmount" DataType="String"/>
+  <Field Name="TotalPostedAmount" DataType="String"/>
+  <Field Name="ReferenceNumber" DataType="String"/>
+  <Field Name="SICMCCCode" DataType="String"/>
+  <Field Name="OriginalAmount" DataType="String"/>
+  <Field Name="AuthorizationNumber" DataType="String"/>
+  <Field Name="ConversionRate" DataType="String"/>
+  <Field Name="OriginalTransactionID" DataType="String"/>
+  <Field Name="Udf1" DataType="String"/>
+  <Field Name="Udf2" DataType="String"/>
+  <Field Name="Udf3" DataType="String"/>
+  <Field Name="Udf4" DataType="String"/>  
+  <Field Name="Udf5" DataType="String"/>
+  <Field Name="Udf6" DataType="String"/>
+  <Field Name="Udf7" DataType="String"/>
+  <Field Name="Udf8" DataType="String"/>
+  <Field Name="Udf9" DataType="String"/>
+  <Field Name="Udf10" DataType="String"/>
+         
+</Table>

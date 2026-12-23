@@ -1,0 +1,26 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false" DateFormat="yyyyMMdd">
+
+	<Field Name="Participant_ID" DataType="String" Length="20"/>
+	<Field Name="Client_ID" DataType="String" Length="13"/>
+	<Field Name="Carrier_Claim_Number" DataType="String" Length="20"/>
+	<Field Name="Patient_Responsibility_CoPay_Amount" DataType="String" Length="13"/>
+	<Field Name="Transaction_Code" DataType="String" Length="10"/>
+	<Field Name="Process_Date" DataType="DateTime" Length="10"/>
+	<Field Name="Carrier_ID" DataType="String" Length="13"/>
+	<Field Name="Adjustment_Flag" DataType="String" Length="10"/>
+	<Field Name="Patient_Responsibility_Deductible_Amount" DataType="String" Length="13"/>
+	<Field Name="Patient_Responsibility_Coinsurance_Amount" DataType="String" Length="13"/>
+	<Field Name="Date_of_Service" DataType="DateTime" Length="10"/>
+	<Field Name="Subscriber_First_Name" DataType="String" Length="35"/>
+	<Field Name="Subscriber_Last_Name" DataType="String" Length="75"/>
+	<Field Name="Member_First_Name" DataType="String" Length="35"/>
+	<Field Name="Member_Last_Name" DataType="String" Length="75"/>
+	<Field Name="Provider_Name" DataType="String" Length="75"/>
+	<Field Name="Provider_Address_Line_1" DataType="String" Length="40"/>
+	<Field Name="Provider_Address_Line_2" DataType="String" Length="40"/> 
+	<Field Name="Provider_Address_City" DataType="String" Length="35"/>
+	<Field Name="Provider_Address_State_Code" DataType="String" Length="2"/>
+	<Field Name="Provider_Address_Zip" DataType="String" Length="5"/>
+
+
+</Table>

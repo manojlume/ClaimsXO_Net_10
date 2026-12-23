@@ -1,0 +1,33 @@
+-- 2.WithNoHistory
+	update claim set Processed = 'NOHIST'
+	where processed is null
+	AND Id  in
+		(
+					--todays claims with no history
+					select Id
+					from Claim T1
+					where processed is null --todays claims
+					AND ClaimReceiptType = 'NOT DENIED'
+					AND TPAId='TASC'
+					AND  not exists
+					(
+						-- todays claims which has history before 10/1, or 'N' on/after 10/1 including unprocessed ones
+						select 1 
+						from Claim T2
+						where  ServiceRecordNum in
+									(
+									--todays claims
+									select distinct ServiceRecordNum
+									from Claim
+									where processed is null
+									AND ClaimReceiptType = 'NOT DENIED'
+									AND TPAId='TASC'
+									)
+						and ((CrossOverDate<'2010-10-01' and Processed in ('Y', 'TOTAR')) or (ReimbursementType='N' and CrossOverDate>='2010-10-01'))
+						and (T2.ServiceRecordNum=T1.ServiceRecordNum)
+						AND TPAId='TASC'
+					)
+				  
+		)
+	
+	

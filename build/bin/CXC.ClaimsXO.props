@@ -1,0 +1,833 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup>
+    <!--Environment name should any one of the following value -->
+    <!--QA, Prod, QAFinal-->
+    <Environment>QA</Environment>
+    <!--DO NOT CHANGE PROPERTY APPLICATIONNAME BECAUSE IT IS BEING USED BY CUSTOM LOGGER-->
+    <!--Application name should be ClaimsXO OR HQYSubstantiationXO OR ClaritySubstantiationXO OR GDISTSubstantiationXO OR HQYV5SubstantiationXO OR TASCSTSubstantiationXO-->
+    <ApplicationName>ClaimsXO</ApplicationName>
+    <!-- Git/GitHub credentials: username + Personal Access Token (PAT). Use DecryptUtility to decrypt. -->
+    <GitToken></GitToken>
+    
+  </PropertyGroup>
+    
+
+  <Import Project="CXC.ClaimsXO.QA.props" Condition=" ($(Environment) == 'QA' or $(Environment) == 'QAFinal') and $(ApplicationName) == 'ClaimsXO' "/>
+  <Import Project="CXC.ClaimsXO.Prod.props" Condition="$(Environment) == 'Prod' and $(ApplicationName) == 'ClaimsXO' "/>
+  
+  <Import Project="CXC.SubstantiationXO.QA.props" Condition="($(Environment) == 'QA' or $(Environment) == 'QAFinal')  and $(ApplicationName) == 'SubstantiationXO'  "/>
+  <Import Project="CXC.SubstantiationXO.Prod.props" Condition="$(Environment) == 'Prod' and $(ApplicationName) == 'SubstantiationXO' "/>
+
+  <Import Project="CXC.HQYSubstantiationXO.QA.props" Condition="($(Environment) == 'QA' or $(Environment) == 'QAFinal')  and $(ApplicationName) == 'HQYSubstantiationXO'  "/>
+  <Import Project="CXC.HQYSubstantiationXO.Prod.props" Condition="$(Environment) == 'Prod' and $(ApplicationName) == 'HQYSubstantiationXO' "/>
+
+  <Import Project="CXC.ClaritySubstantiationXO.QA.props" Condition="($(Environment) == 'QA' or $(Environment) == 'QAFinal')  and $(ApplicationName) == 'ClaritySubstantiationXO'  "/>
+  <Import Project="CXC.ClaritySubstantiationXO.Prod.props" Condition="$(Environment) == 'Prod' and $(ApplicationName) == 'ClaritySubstantiationXO' "/>
+  
+  <Import Project="CXC.GDISTSubstantiationXO.QA.props" Condition="($(Environment) == 'QA' or $(Environment) == 'QAFinal')  and $(ApplicationName) == 'GDISTSubstantiationXO'  "/>
+  <Import Project="CXC.GDISTSubstantiationXO.Prod.props" Condition="$(Environment) == 'Prod' and $(ApplicationName) == 'GDISTSubstantiationXO' "/>
+
+  <Import Project="CXC.HQYV5SubstantiationXO.QA.props" Condition="($(Environment) == 'QA' or $(Environment) == 'QAFinal')  and $(ApplicationName) == 'HQYV5SubstantiationXO'  "/>
+  <Import Project="CXC.HQYV5SubstantiationXO.Prod.props" Condition="$(Environment) == 'Prod' and $(ApplicationName) == 'HQYV5SubstantiationXO' "/>
+	
+  <Import Project="CXC.TASCSubstantiationXO.QA.props" Condition="($(Environment) == 'QA' or $(Environment) == 'QAFinal')  and $(ApplicationName) == 'TASCSTSubstantiationXO'  "/>
+  <Import Project="CXC.TASCSubstantiationXO.Prod.props" Condition="$(Environment) == 'Prod' and $(ApplicationName) == 'TASCSTSubstantiationXO' "/>
+
+    
+  <!--DO NOT MODIFY FOLLOWING PROPERTY GROUP-->
+  <PropertyGroup>
+    <MSBuildExeFilePathWithFileName>C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Current\Bin\MSBuild.exe</MSBuildExeFilePathWithFileName>
+    <Configuration>Release</Configuration>
+    <PreviousAssemblyVersionNumber></PreviousAssemblyVersionNumber>
+    <NewAssemblyVersion></NewAssemblyVersion>
+    <DbDeployScriptFolderName>DbDeployScript</DbDeployScriptFolderName>
+    <DbDeployScriptInputFolderName>$(DbDeployScriptFolderName)\Input</DbDeployScriptInputFolderName>
+    <DbDeployScriptOutputFolderName>$(DbDeployScriptFolderName)\Output</DbDeployScriptOutputFolderName>
+    <AppFolderName>App</AppFolderName>
+    <WorkflowScriptFolderName>Workflow</WorkflowScriptFolderName>
+
+    <CurrentDateTime>$([System.DateTime]::Now.ToString(yyyyMMdd_hh_mm_ss))</CurrentDateTime>
+    <CurrentDate>$([System.DateTime]::Now.ToString(yyyyMMdd))</CurrentDate>
+
+    <EmailNotificationFromAddress>xo_alertsqa@lumelight.com</EmailNotificationFromAddress>
+    <EmailNotificationToAddress>manoj.sitapara@lumelight.com</EmailNotificationToAddress>
+    <SendEmailNotification>true</SendEmailNotification>
+
+	<GitUser>Build</GitUser>
+	<GitUserEmail>build.user@lumelight.com</GitUserEmail>
+	<!-- Default branch for Git clone/fetch/push; environment .props may override -->
+	<GitBranchName Condition="'$(GitBranchName)' == ''">main</GitBranchName>
+	  
+    <!-- Specify the path of source code -->
+    <SourceDir>H:\WorkArea\Source</SourceDir>
+    <!--Root directory property has created because in case of source code is in sub directory-->
+    <RootDirForSourceCode>$(SourceDir)\src</RootDirForSourceCode>
+	<!--Specify the Release note file name location which will be append at end of the release note -->
+	<ReleaseNotesFileNameWithPathInSourceDir>$(RootDirForSourceCode)\ReleaseNotes.txt</ReleaseNotesFileNameWithPathInSourceDir>
+    <!-- Specify the path to save build code -->
+    <BuildDir>$(RootDir)\Build</BuildDir>
+   
+    <!-- Specify the path to backup -->
+    <BackupDir>$(RootDir)\Backup</BackupDir>
+    <!-- Specify the path to backup of source code -->
+    <BackupDirForSource>$(BackupDir)\Source</BackupDirForSource>
+    <!-- Specify the path to backup of deployment code -->
+    <BackupDirForDeployment>$(BackupDir)\Deployment</BackupDirForDeployment>
+
+
+    <BuildDirForClaimsXO>$(RootDir)\Build_ClaimsXO</BuildDirForClaimsXO>
+    <BuildDirForClaimsXOApp>$(BuildDirForClaimsXO)\$(AppFolderName)</BuildDirForClaimsXOApp>
+    <BuildDirForClaimsXODbDeployInput>$(BuildDirForClaimsXO)\$(DbDeployScriptInputFolderName)</BuildDirForClaimsXODbDeployInput>
+    <BuildDirForClaimsXODbDeployOutput>$(BuildDirForClaimsXO)\$(DbDeployScriptOutputFolderName)</BuildDirForClaimsXODbDeployOutput>
+    <BuildDirForClaimsXOWorkflowFiles>$(BuildDirForClaimsXO)\$(WorkflowScriptFolderName)</BuildDirForClaimsXOWorkflowFiles>
+    <BuildDirForClaimsXOCommonWorkflowScript>$(BuildDirForClaimsXOWorkflowFiles)\Common</BuildDirForClaimsXOCommonWorkflowScript>
+    <BuildDirForClaimsXOCXCCoreSchemaChangesSql>$(BuildDirForClaimsXODbDeployInput)\CXCCore\1.CXCCore_SchemaChanges</BuildDirForClaimsXOCXCCoreSchemaChangesSql>
+    <BuildDirForClaimsXOCXCCoreMetaChangesSql>$(BuildDirForClaimsXODbDeployInput)\CXCCore\2.CXCCore_Meta</BuildDirForClaimsXOCXCCoreMetaChangesSql>
+    <DeploymentDirForClaimsXO>$(RootDir)\Deployment_ClaimsXO</DeploymentDirForClaimsXO>
+    <DeploymentDirForClaimsXOApp>$(DeploymentDirForClaimsXO)\$(AppFolderName)</DeploymentDirForClaimsXOApp>
+    <DeploymentDirForClaimsXODbDeploy>$(DeploymentDirForClaimsXO)\$(DbDeployScriptFolderName)</DeploymentDirForClaimsXODbDeploy>
+    <DeploymentDirForClaimsXODbDeployOutput>$(DeploymentDirForClaimsXO)\$(DbDeployScriptFolderName)</DeploymentDirForClaimsXODbDeployOutput>
+
+
+    <BuildDirForSubstantiationXO>$(RootDir)\Build_SubstantiationXO</BuildDirForSubstantiationXO>
+    <BuildDirForSubstantiationXOApp>$(BuildDirForSubstantiationXO)\$(AppFolderName)</BuildDirForSubstantiationXOApp>
+    <BuildDirForSubstantiationXODbDeployInput>$(BuildDirForSubstantiationXO)\$(DbDeployScriptInputFolderName)</BuildDirForSubstantiationXODbDeployInput>
+    <BuildDirForSubstantiationXODbDeployOutput>$(BuildDirForSubstantiationXO)\$(DbDeployScriptOutputFolderName)</BuildDirForSubstantiationXODbDeployOutput>
+    <BuildDirForSubstantiationXOWorkflowFiles>$(BuildDirForSubstantiationXO)\$(WorkflowScriptFolderName)</BuildDirForSubstantiationXOWorkflowFiles>
+    <BuildDirForSubstantiationXOCommonWorkflowScript>$(BuildDirForSubstantiationXOWorkflowFiles)\Common</BuildDirForSubstantiationXOCommonWorkflowScript>
+    <BuildDirForSubstantiationXOCXCCoreSchemaChangesSql>$(BuildDirForSubstantiationXODbDeployInput)\CXCCore\1.CXCCore_SchemaChanges</BuildDirForSubstantiationXOCXCCoreSchemaChangesSql>
+    <BuildDirForSubstantiationXOCXCCoreMetaChangesSql>$(BuildDirForSubstantiationXODbDeployInput)\CXCCore\2.CXCCore_Meta</BuildDirForSubstantiationXOCXCCoreMetaChangesSql>
+    <DeploymentDirForSubstantiationXO>$(RootDir)\Deployment_SubstantiationXO</DeploymentDirForSubstantiationXO>
+    <DeploymentDirForSubstantiationXOApp>$(DeploymentDirForSubstantiationXO)\$(AppFolderName)</DeploymentDirForSubstantiationXOApp>
+    <DeploymentDirForSubstantiationXODbDeploy>$(DeploymentDirForSubstantiationXO)\$(DbDeployScriptFolderName)</DeploymentDirForSubstantiationXODbDeploy>
+    <DeploymentDirForSubstantiationDbDeployOutput>$(DeploymentDirForSubstantiationXO)\$(DbDeployScriptFolderName)</DeploymentDirForSubstantiationDbDeployOutput>
+
+    
+
+    <BuildDirForSubstantiationDbExtract>$(RootDir)\Build_SubstantiationXODbExtract</BuildDirForSubstantiationDbExtract>
+    <BuildDirForSubstantiationDbExtractApp>$(BuildDirForSubstantiationDbExtract)\$(AppFolderName)</BuildDirForSubstantiationDbExtractApp>
+    <BuildDirForSubstantiationDbExtractDbDeployInput>$(BuildDirForSubstantiationDbExtract)\$(DbDeployScriptInputFolderName)</BuildDirForSubstantiationDbExtractDbDeployInput>
+    <BuildDirForSubstantiationDbExtractDbDeployOutput>$(BuildDirForSubstantiationDbExtract)\$(DbDeployScriptOutputFolderName)</BuildDirForSubstantiationDbExtractDbDeployOutput>
+    <BuildDirForSubstantiationDbExtractWorkflowFiles>$(BuildDirForSubstantiationDbExtract)\$(WorkflowScriptFolderName)</BuildDirForSubstantiationDbExtractWorkflowFiles>
+    <BuildDirForSubstantiationDbExtractSchemaSqlScript>$(BuildDirForSubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\1.DbExtract_SchemaChanges</BuildDirForSubstantiationDbExtractSchemaSqlScript>
+    <BuildDirForSubstantiationDbExtractMetaSqlScript>$(BuildDirForSubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\2.DbExtract_MetaChanges</BuildDirForSubstantiationDbExtractMetaSqlScript>
+    <BuildDirForSubstantiationDbExtractDataSqlScript>$(BuildDirForSubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\3.DbExtract_DataChanges</BuildDirForSubstantiationDbExtractDataSqlScript>
+    <DeploymentDirForSubstantiationDbExtract>$(RootDir)\Deployment_SubstantiationXODbExtract</DeploymentDirForSubstantiationDbExtract>
+    <DeploymentDirForSubstantiationDbExtractApp>$(DeploymentDirForSubstantiationDbExtract)\$(AppFolderName)</DeploymentDirForSubstantiationDbExtractApp>
+    <DeploymentDirForSubstantiationDbExtractDbDeploy>$(DeploymentDirForSubstantiationDbExtract)\$(DbDeployScriptFolderName)</DeploymentDirForSubstantiationDbExtractDbDeploy>
+    <DeploymentDirForSubstantiationDbExtractDbDeployOutput>$(DeploymentDirForSubstantiationDbExtract)\$(DbDeployScriptFolderName)</DeploymentDirForSubstantiationDbExtractDbDeployOutput>
+
+
+    <BuildDirForHQYSubstantiationXO>$(RootDir)\Build_HQYSubstantiationXO</BuildDirForHQYSubstantiationXO>
+    <BuildDirForHQYSubstantiationXOApp>$(BuildDirForHQYSubstantiationXO)\$(AppFolderName)</BuildDirForHQYSubstantiationXOApp>
+    <BuildDirForHQYSubstantiationXODbDeployInput>$(BuildDirForHQYSubstantiationXO)\$(DbDeployScriptInputFolderName)</BuildDirForHQYSubstantiationXODbDeployInput>
+    <BuildDirForHQYSubstantiationXODbDeployOutput>$(BuildDirForHQYSubstantiationXO)\$(DbDeployScriptOutputFolderName)</BuildDirForHQYSubstantiationXODbDeployOutput>
+    <BuildDirForHQYSubstantiationXOWorkflowFiles>$(BuildDirForHQYSubstantiationXO)\$(WorkflowScriptFolderName)</BuildDirForHQYSubstantiationXOWorkflowFiles>
+    <BuildDirForHQYSubstantiationXOCommonWorkflowScript>$(BuildDirForHQYSubstantiationXOWorkflowFiles)\Common</BuildDirForHQYSubstantiationXOCommonWorkflowScript>
+    <BuildDirForHQYSubstantiationXOCXCCoreSchemaChangesSql>$(BuildDirForHQYSubstantiationXODbDeployInput)\CXCCore\1.CXCCore_SchemaChanges</BuildDirForHQYSubstantiationXOCXCCoreSchemaChangesSql>
+    <BuildDirForHQYSubstantiationXOCXCCoreMetaChangesSql>$(BuildDirForHQYSubstantiationXODbDeployInput)\CXCCore\2.CXCCore_Meta</BuildDirForHQYSubstantiationXOCXCCoreMetaChangesSql>
+    <DeploymentDirForHQYSubstantiationXO>$(RootDir)\Deployment_HQYSubstantiationXO</DeploymentDirForHQYSubstantiationXO>
+    <DeploymentDirForHQYSubstantiationXOApp>$(DeploymentDirForHQYSubstantiationXO)\$(AppFolderName)</DeploymentDirForHQYSubstantiationXOApp>
+    <DeploymentDirForHQYSubstantiationXODbDeploy>$(DeploymentDirForHQYSubstantiationXO)\$(DbDeployScriptFolderName)</DeploymentDirForHQYSubstantiationXODbDeploy>
+    <DeploymentDirForHQYSubstantiationDbDeployOutput>$(DeploymentDirForHQYSubstantiationXO)\$(DbDeployScriptFolderName)</DeploymentDirForHQYSubstantiationDbDeployOutput>
+    
+
+    <BuildDirForHQYSubstantiationDbExtract>$(RootDir)\Build_HQYSubstantiationXODbExtract</BuildDirForHQYSubstantiationDbExtract>
+    <BuildDirForHQYSubstantiationDbExtractApp>$(BuildDirForHQYSubstantiationDbExtract)\$(AppFolderName)</BuildDirForHQYSubstantiationDbExtractApp>
+    <BuildDirForHQYSubstantiationDbExtractDbDeployInput>$(BuildDirForHQYSubstantiationDbExtract)\$(DbDeployScriptInputFolderName)</BuildDirForHQYSubstantiationDbExtractDbDeployInput>
+    <BuildDirForHQYSubstantiationDbExtractDbDeployOutput>$(BuildDirForHQYSubstantiationDbExtract)\$(DbDeployScriptOutputFolderName)</BuildDirForHQYSubstantiationDbExtractDbDeployOutput>
+    <BuildDirForHQYSubstantiationDbExtractWorkflowFiles>$(BuildDirForHQYSubstantiationDbExtract)\$(WorkflowScriptFolderName)</BuildDirForHQYSubstantiationDbExtractWorkflowFiles>
+    <BuildDirForHQYSubstantiationDbExtractSchemaSqlScript>$(BuildDirForHQYSubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\1.DbExtract_SchemaChanges</BuildDirForHQYSubstantiationDbExtractSchemaSqlScript>
+    <BuildDirForHQYSubstantiationDbExtractMetaSqlScript>$(BuildDirForHQYSubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\2.DbExtract_MetaChanges</BuildDirForHQYSubstantiationDbExtractMetaSqlScript>
+    <BuildDirForHQYSubstantiationDbExtractDataSqlScript>$(BuildDirForHQYSubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\3.DbExtract_DataChanges</BuildDirForHQYSubstantiationDbExtractDataSqlScript>
+    <DeploymentDirForHQYSubstantiationDbExtract>$(RootDir)\Deployment_HQYSubstantiationXODbExtract</DeploymentDirForHQYSubstantiationDbExtract>
+    <DeploymentDirForHQYSubstantiationDbExtractApp>$(DeploymentDirForHQYSubstantiationDbExtract)\$(AppFolderName)</DeploymentDirForHQYSubstantiationDbExtractApp>
+    <DeploymentDirForHQYSubstantiationDbExtractDbDeploy>$(DeploymentDirForHQYSubstantiationDbExtract)\$(DbDeployScriptFolderName)</DeploymentDirForHQYSubstantiationDbExtractDbDeploy>
+    <DeploymentDirForHQYSubstantiationDbExtractDbDeployOutput>$(DeploymentDirForHQYSubstantiationDbExtract)\$(DbDeployScriptFolderName)</DeploymentDirForHQYSubstantiationDbExtractDbDeployOutput>
+
+    
+    <BuildDirForClaritySubstantiationXO>$(RootDir)\Build_ClaritySubstantiationXO</BuildDirForClaritySubstantiationXO>
+    <BuildDirForClaritySubstantiationXOApp>$(BuildDirForClaritySubstantiationXO)\$(AppFolderName)</BuildDirForClaritySubstantiationXOApp>
+    <BuildDirForClaritySubstantiationXODbDeployInput>$(BuildDirForClaritySubstantiationXO)\$(DbDeployScriptInputFolderName)</BuildDirForClaritySubstantiationXODbDeployInput>
+    <BuildDirForClaritySubstantiationXODbDeployOutput>$(BuildDirForClaritySubstantiationXO)\$(DbDeployScriptOutputFolderName)</BuildDirForClaritySubstantiationXODbDeployOutput>
+    <BuildDirForClaritySubstantiationXOWorkflowFiles>$(BuildDirForClaritySubstantiationXO)\$(WorkflowScriptFolderName)</BuildDirForClaritySubstantiationXOWorkflowFiles>
+    <BuildDirForClaritySubstantiationXOCommonWorkflowScript>$(BuildDirForClaritySubstantiationXOWorkflowFiles)\Common</BuildDirForClaritySubstantiationXOCommonWorkflowScript>
+    <BuildDirForClaritySubstantiationXOCXCCoreSchemaChangesSql>$(BuildDirForClaritySubstantiationXODbDeployInput)\CXCCore\1.CXCCore_SchemaChanges</BuildDirForClaritySubstantiationXOCXCCoreSchemaChangesSql>
+    <BuildDirForClaritySubstantiationXOCXCCoreMetaChangesSql>$(BuildDirForClaritySubstantiationXODbDeployInput)\CXCCore\2.CXCCore_Meta</BuildDirForClaritySubstantiationXOCXCCoreMetaChangesSql>
+    <DeploymentDirForClaritySubstantiationXO>$(RootDir)\Deployment_ClaritySubstantiationXO</DeploymentDirForClaritySubstantiationXO>
+    <DeploymentDirForClaritySubstantiationXOApp>$(DeploymentDirForClaritySubstantiationXO)\$(AppFolderName)</DeploymentDirForClaritySubstantiationXOApp>
+    <DeploymentDirForClaritySubstantiationXODbDeploy>$(DeploymentDirForClaritySubstantiationXO)\$(DbDeployScriptFolderName)</DeploymentDirForClaritySubstantiationXODbDeploy>
+    <DeploymentDirForClaritySubstantiationDbDeployOutput>$(DeploymentDirForClaritySubstantiationXO)\$(DbDeployScriptFolderName)</DeploymentDirForClaritySubstantiationDbDeployOutput>
+
+
+    <BuildDirForClaritySubstantiationDbExtract>$(RootDir)\Build_ClaritySubstantiationXODbExtract</BuildDirForClaritySubstantiationDbExtract>
+    <BuildDirForClaritySubstantiationDbExtractApp>$(BuildDirForClaritySubstantiationDbExtract)\$(AppFolderName)</BuildDirForClaritySubstantiationDbExtractApp>
+    <BuildDirForClaritySubstantiationDbExtractDbDeployInput>$(BuildDirForClaritySubstantiationDbExtract)\$(DbDeployScriptInputFolderName)</BuildDirForClaritySubstantiationDbExtractDbDeployInput>
+    <BuildDirForClaritySubstantiationDbExtractDbDeployOutput>$(BuildDirForClaritySubstantiationDbExtract)\$(DbDeployScriptOutputFolderName)</BuildDirForClaritySubstantiationDbExtractDbDeployOutput>
+    <BuildDirForClaritySubstantiationDbExtractWorkflowFiles>$(BuildDirForClaritySubstantiationDbExtract)\$(WorkflowScriptFolderName)</BuildDirForClaritySubstantiationDbExtractWorkflowFiles>
+    <BuildDirForClaritySubstantiationDbExtractSchemaSqlScript>$(BuildDirForClaritySubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\1.DbExtract_SchemaChanges</BuildDirForClaritySubstantiationDbExtractSchemaSqlScript>
+    <BuildDirForClaritySubstantiationDbExtractMetaSqlScript>$(BuildDirForClaritySubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\2.DbExtract_MetaChanges</BuildDirForClaritySubstantiationDbExtractMetaSqlScript>
+    <BuildDirForClaritySubstantiationDbExtractDataSqlScript>$(BuildDirForClaritySubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\3.DbExtract_DataChanges</BuildDirForClaritySubstantiationDbExtractDataSqlScript>
+    <DeploymentDirForClaritySubstantiationDbExtract>$(RootDir)\Deployment_ClaritySubstantiationXODbExtract</DeploymentDirForClaritySubstantiationDbExtract>
+    <DeploymentDirForClaritySubstantiationDbExtractApp>$(DeploymentDirForClaritySubstantiationDbExtract)\$(AppFolderName)</DeploymentDirForClaritySubstantiationDbExtractApp>
+    <DeploymentDirForClaritySubstantiationDbExtractDbDeploy>$(DeploymentDirForClaritySubstantiationDbExtract)\$(DbDeployScriptFolderName)</DeploymentDirForClaritySubstantiationDbExtractDbDeploy>
+    <DeploymentDirForClaritySubstantiationDbExtractDbDeployOutput>$(DeploymentDirForClaritySubstantiationDbExtract)\$(DbDeployScriptFolderName)</DeploymentDirForClaritySubstantiationDbExtractDbDeployOutput>
+    
+    <BuildDirForGDISubstantiationXO>$(RootDir)\Build_GDISubstantiationXO</BuildDirForGDISubstantiationXO>
+    <BuildDirForGDISubstantiationXOApp>$(BuildDirForGDISubstantiationXO)\$(AppFolderName)</BuildDirForGDISubstantiationXOApp>
+    <BuildDirForGDISubstantiationXODbDeployInput>$(BuildDirForGDISubstantiationXO)\$(DbDeployScriptInputFolderName)</BuildDirForGDISubstantiationXODbDeployInput>
+    <BuildDirForGDISubstantiationXODbDeployOutput>$(BuildDirForGDISubstantiationXO)\$(DbDeployScriptOutputFolderName)</BuildDirForGDISubstantiationXODbDeployOutput>
+    <BuildDirForGDISubstantiationXOWorkflowFiles>$(BuildDirForGDISubstantiationXO)\$(WorkflowScriptFolderName)</BuildDirForGDISubstantiationXOWorkflowFiles>
+    <BuildDirForGDISubstantiationXOCommonWorkflowScript>$(BuildDirForGDISubstantiationXOWorkflowFiles)\Common</BuildDirForGDISubstantiationXOCommonWorkflowScript>
+    <BuildDirForGDISubstantiationXOCXCCoreSchemaChangesSql>$(BuildDirForGDISubstantiationXODbDeployInput)\CXCCore\1.CXCCore_SchemaChanges</BuildDirForGDISubstantiationXOCXCCoreSchemaChangesSql>
+    <BuildDirForGDISubstantiationXOCXCCoreMetaChangesSql>$(BuildDirForGDISubstantiationXODbDeployInput)\CXCCore\2.CXCCore_Meta</BuildDirForGDISubstantiationXOCXCCoreMetaChangesSql>
+    <DeploymentDirForGDISubstantiationXO>$(RootDir)\Deployment_GDISubstantiationXO</DeploymentDirForGDISubstantiationXO>
+    <DeploymentDirForGDISubstantiationXOApp>$(DeploymentDirForGDISubstantiationXO)\$(AppFolderName)</DeploymentDirForGDISubstantiationXOApp>
+    <DeploymentDirForGDISubstantiationXODbDeploy>$(DeploymentDirForGDISubstantiationXO)\$(DbDeployScriptFolderName)</DeploymentDirForGDISubstantiationXODbDeploy>
+    <DeploymentDirForGDISubstantiationDbDeployOutput>$(DeploymentDirForGDISubstantiationXO)\$(DbDeployScriptFolderName)</DeploymentDirForGDISubstantiationDbDeployOutput>
+
+
+    <BuildDirForGDISubstantiationDbExtract>$(RootDir)\Build_GDISubstantiationXODbExtract</BuildDirForGDISubstantiationDbExtract>
+    <BuildDirForGDISubstantiationDbExtractApp>$(BuildDirForGDISubstantiationDbExtract)\$(AppFolderName)</BuildDirForGDISubstantiationDbExtractApp>
+    <BuildDirForGDISubstantiationDbExtractDbDeployInput>$(BuildDirForGDISubstantiationDbExtract)\$(DbDeployScriptInputFolderName)</BuildDirForGDISubstantiationDbExtractDbDeployInput>
+    <BuildDirForGDISubstantiationDbExtractDbDeployOutput>$(BuildDirForGDISubstantiationDbExtract)\$(DbDeployScriptOutputFolderName)</BuildDirForGDISubstantiationDbExtractDbDeployOutput>
+    <BuildDirForGDISubstantiationDbExtractWorkflowFiles>$(BuildDirForGDISubstantiationDbExtract)\$(WorkflowScriptFolderName)</BuildDirForGDISubstantiationDbExtractWorkflowFiles>
+    <BuildDirForGDISubstantiationDbExtractSchemaSqlScript>$(BuildDirForGDISubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\1.DbExtract_SchemaChanges</BuildDirForGDISubstantiationDbExtractSchemaSqlScript>
+    <BuildDirForGDISubstantiationDbExtractMetaSqlScript>$(BuildDirForGDISubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\2.DbExtract_MetaChanges</BuildDirForGDISubstantiationDbExtractMetaSqlScript>
+    <BuildDirForGDISubstantiationDbExtractDataSqlScript>$(BuildDirForGDISubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\3.DbExtract_DataChanges</BuildDirForGDISubstantiationDbExtractDataSqlScript>
+    <DeploymentDirForGDISubstantiationDbExtract>$(RootDir)\Deployment_GDISubstantiationXODbExtract</DeploymentDirForGDISubstantiationDbExtract>
+    <DeploymentDirForGDISubstantiationDbExtractApp>$(DeploymentDirForGDISubstantiationDbExtract)\$(AppFolderName)</DeploymentDirForGDISubstantiationDbExtractApp>
+    <DeploymentDirForGDISubstantiationDbExtractDbDeploy>$(DeploymentDirForGDISubstantiationDbExtract)\$(DbDeployScriptFolderName)</DeploymentDirForGDISubstantiationDbExtractDbDeploy>
+    <DeploymentDirForGDISubstantiationDbExtractDbDeployOutput>$(DeploymentDirForGDISubstantiationDbExtract)\$(DbDeployScriptFolderName)</DeploymentDirForGDISubstantiationDbExtractDbDeployOutput>
+
+    <BuildDirForHQYV5SubstantiationXO>$(RootDir)\Build_HQYV5SubstantiationXO</BuildDirForHQYV5SubstantiationXO>
+    <BuildDirForHQYV5SubstantiationXOApp>$(BuildDirForHQYV5SubstantiationXO)\$(AppFolderName)</BuildDirForHQYV5SubstantiationXOApp>
+    <BuildDirForHQYV5SubstantiationXODbDeployInput>$(BuildDirForHQYV5SubstantiationXO)\$(DbDeployScriptInputFolderName)</BuildDirForHQYV5SubstantiationXODbDeployInput>
+    <BuildDirForHQYV5SubstantiationXODbDeployOutput>$(BuildDirForHQYV5SubstantiationXO)\$(DbDeployScriptOutputFolderName)</BuildDirForHQYV5SubstantiationXODbDeployOutput>
+    <BuildDirForHQYV5SubstantiationXOWorkflowFiles>$(BuildDirForHQYV5SubstantiationXO)\$(WorkflowScriptFolderName)</BuildDirForHQYV5SubstantiationXOWorkflowFiles>
+    <BuildDirForHQYV5SubstantiationXOCommonWorkflowScript>$(BuildDirForHQYV5SubstantiationXOWorkflowFiles)\Common</BuildDirForHQYV5SubstantiationXOCommonWorkflowScript>
+    <BuildDirForHQYV5SubstantiationXOCXCCoreSchemaChangesSql>$(BuildDirForHQYV5SubstantiationXODbDeployInput)\CXCCore\1.CXCCore_SchemaChanges</BuildDirForHQYV5SubstantiationXOCXCCoreSchemaChangesSql>
+    <BuildDirForHQYV5SubstantiationXOCXCCoreMetaChangesSql>$(BuildDirForHQYV5SubstantiationXODbDeployInput)\CXCCore\2.CXCCore_Meta</BuildDirForHQYV5SubstantiationXOCXCCoreMetaChangesSql>
+    <DeploymentDirForHQYV5SubstantiationXO>$(RootDir)\Deployment_HQYV5SubstantiationXO</DeploymentDirForHQYV5SubstantiationXO>
+    <DeploymentDirForHQYV5SubstantiationXOApp>$(DeploymentDirForHQYV5SubstantiationXO)\$(AppFolderName)</DeploymentDirForHQYV5SubstantiationXOApp>
+    <DeploymentDirForHQYV5SubstantiationXODbDeploy>$(DeploymentDirForHQYV5SubstantiationXO)\$(DbDeployScriptFolderName)</DeploymentDirForHQYV5SubstantiationXODbDeploy>
+    <DeploymentDirForHQYV5SubstantiationDbDeployOutput>$(DeploymentDirForHQYV5SubstantiationXO)\$(DbDeployScriptFolderName)</DeploymentDirForHQYV5SubstantiationDbDeployOutput>
+
+
+    <BuildDirForHQYV5SubstantiationDbExtract>$(RootDir)\Build_HQYV5SubstantiationXODbExtract</BuildDirForHQYV5SubstantiationDbExtract>
+    <BuildDirForHQYV5SubstantiationDbExtractApp>$(BuildDirForHQYV5SubstantiationDbExtract)\$(AppFolderName)</BuildDirForHQYV5SubstantiationDbExtractApp>
+    <BuildDirForHQYV5SubstantiationDbExtractDbDeployInput>$(BuildDirForHQYV5SubstantiationDbExtract)\$(DbDeployScriptInputFolderName)</BuildDirForHQYV5SubstantiationDbExtractDbDeployInput>
+    <BuildDirForHQYV5SubstantiationDbExtractDbDeployOutput>$(BuildDirForHQYV5SubstantiationDbExtract)\$(DbDeployScriptOutputFolderName)</BuildDirForHQYV5SubstantiationDbExtractDbDeployOutput>
+    <BuildDirForHQYV5SubstantiationDbExtractWorkflowFiles>$(BuildDirForHQYV5SubstantiationDbExtract)\$(WorkflowScriptFolderName)</BuildDirForHQYV5SubstantiationDbExtractWorkflowFiles>
+    <BuildDirForHQYV5SubstantiationDbExtractSchemaSqlScript>$(BuildDirForHQYV5SubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\1.DbExtract_SchemaChanges</BuildDirForHQYV5SubstantiationDbExtractSchemaSqlScript>
+    <BuildDirForHQYV5SubstantiationDbExtractMetaSqlScript>$(BuildDirForHQYV5SubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\2.DbExtract_MetaChanges</BuildDirForHQYV5SubstantiationDbExtractMetaSqlScript>
+    <BuildDirForHQYV5SubstantiationDbExtractDataSqlScript>$(BuildDirForHQYV5SubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\3.DbExtract_DataChanges</BuildDirForHQYV5SubstantiationDbExtractDataSqlScript>
+    <DeploymentDirForHQYV5SubstantiationDbExtract>$(RootDir)\Deployment_HQYV5SubstantiationXODbExtract</DeploymentDirForHQYV5SubstantiationDbExtract>
+    <DeploymentDirForHQYV5SubstantiationDbExtractApp>$(DeploymentDirForHQYV5SubstantiationDbExtract)\$(AppFolderName)</DeploymentDirForHQYV5SubstantiationDbExtractApp>
+    <DeploymentDirForHQYV5SubstantiationDbExtractDbDeploy>$(DeploymentDirForHQYV5SubstantiationDbExtract)\$(DbDeployScriptFolderName)</DeploymentDirForHQYV5SubstantiationDbExtractDbDeploy>
+    <DeploymentDirForHQYV5SubstantiationDbExtractDbDeployOutput>$(DeploymentDirForHQYV5SubstantiationDbExtract)\$(DbDeployScriptFolderName)</DeploymentDirForHQYV5SubstantiationDbExtractDbDeployOutput>
+	  
+	  
+	<BuildDirForTASCSubstantiationXO>$(RootDir)\Build_TASCSubstantiationXO</BuildDirForTASCSubstantiationXO>
+    <BuildDirForTASCSubstantiationXOApp>$(BuildDirForTASCSubstantiationXO)\$(AppFolderName)</BuildDirForTASCSubstantiationXOApp>
+    <BuildDirForTASCSubstantiationXODbDeployInput>$(BuildDirForTASCSubstantiationXO)\$(DbDeployScriptInputFolderName)</BuildDirForTASCSubstantiationXODbDeployInput>
+    <BuildDirForTASCSubstantiationXODbDeployOutput>$(BuildDirForTASCSubstantiationXO)\$(DbDeployScriptOutputFolderName)</BuildDirForTASCSubstantiationXODbDeployOutput>
+    <BuildDirForTASCSubstantiationXOWorkflowFiles>$(BuildDirForTASCSubstantiationXO)\$(WorkflowScriptFolderName)</BuildDirForTASCSubstantiationXOWorkflowFiles>
+    <BuildDirForTASCSubstantiationXOCommonWorkflowScript>$(BuildDirForTASCSubstantiationXOWorkflowFiles)\Common</BuildDirForTASCSubstantiationXOCommonWorkflowScript>
+    <BuildDirForTASCSubstantiationXOCXCCoreSchemaChangesSql>$(BuildDirForTASCSubstantiationXODbDeployInput)\CXCCore\1.CXCCore_SchemaChanges</BuildDirForTASCSubstantiationXOCXCCoreSchemaChangesSql>
+    <BuildDirForTASCSubstantiationXOCXCCoreMetaChangesSql>$(BuildDirForTASCSubstantiationXODbDeployInput)\CXCCore\2.CXCCore_Meta</BuildDirForTASCSubstantiationXOCXCCoreMetaChangesSql>
+    <DeploymentDirForTASCSubstantiationXO>$(RootDir)\Deployment_TASCSubstantiationXO</DeploymentDirForTASCSubstantiationXO>
+    <DeploymentDirForTASCSubstantiationXOApp>$(DeploymentDirForTASCSubstantiationXO)\$(AppFolderName)</DeploymentDirForTASCSubstantiationXOApp>
+    <DeploymentDirForTASCSubstantiationXODbDeploy>$(DeploymentDirForTASCSubstantiationXO)\$(DbDeployScriptFolderName)</DeploymentDirForTASCSubstantiationXODbDeploy>
+    <DeploymentDirForTASCSubstantiationDbDeployOutput>$(DeploymentDirForTASCSubstantiationXO)\$(DbDeployScriptFolderName)</DeploymentDirForTASCSubstantiationDbDeployOutput>
+
+
+    <BuildDirForTASCSubstantiationDbExtract>$(RootDir)\Build_TASCSubstantiationXODbExtract</BuildDirForTASCSubstantiationDbExtract>
+    <BuildDirForTASCSubstantiationDbExtractApp>$(BuildDirForTASCSubstantiationDbExtract)\$(AppFolderName)</BuildDirForTASCSubstantiationDbExtractApp>
+    <BuildDirForTASCSubstantiationDbExtractDbDeployInput>$(BuildDirForTASCSubstantiationDbExtract)\$(DbDeployScriptInputFolderName)</BuildDirForTASCSubstantiationDbExtractDbDeployInput>
+    <BuildDirForTASCSubstantiationDbExtractDbDeployOutput>$(BuildDirForTASCSubstantiationDbExtract)\$(DbDeployScriptOutputFolderName)</BuildDirForTASCSubstantiationDbExtractDbDeployOutput>
+    <BuildDirForTASCSubstantiationDbExtractWorkflowFiles>$(BuildDirForTASCSubstantiationDbExtract)\$(WorkflowScriptFolderName)</BuildDirForTASCSubstantiationDbExtractWorkflowFiles>
+    <BuildDirForTASCSubstantiationDbExtractSchemaSqlScript>$(BuildDirForTASCSubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\1.DbExtract_SchemaChanges</BuildDirForTASCSubstantiationDbExtractSchemaSqlScript>
+    <BuildDirForTASCSubstantiationDbExtractMetaSqlScript>$(BuildDirForTASCSubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\2.DbExtract_MetaChanges</BuildDirForTASCSubstantiationDbExtractMetaSqlScript>
+    <BuildDirForTASCSubstantiationDbExtractDataSqlScript>$(BuildDirForTASCSubstantiationDbExtract)\$(DbDeployScriptInputFolderName)\3.DbExtract_DataChanges</BuildDirForTASCSubstantiationDbExtractDataSqlScript>
+    <DeploymentDirForTASCSubstantiationDbExtract>$(RootDir)\Deployment_TASCSubstantiationXODbExtract</DeploymentDirForTASCSubstantiationDbExtract>
+    <DeploymentDirForTASCSubstantiationDbExtractApp>$(DeploymentDirForTASCSubstantiationDbExtract)\$(AppFolderName)</DeploymentDirForTASCSubstantiationDbExtractApp>
+    <DeploymentDirForTASCSubstantiationDbExtractDbDeploy>$(DeploymentDirForTASCSubstantiationDbExtract)\$(DbDeployScriptFolderName)</DeploymentDirForTASCSubstantiationDbExtractDbDeploy>
+    <DeploymentDirForTASCSubstantiationDbExtractDbDeployOutput>$(DeploymentDirForTASCSubstantiationDbExtract)\$(DbDeployScriptFolderName)</DeploymentDirForTASCSubstantiationDbExtractDbDeployOutput>
+
+
+    <SourceDirForSubstantiationDbExtractWorkflowFiles>$(RootDirForSourceCode)\CXC\CXCSubstantiationDataExtractor\Scripts</SourceDirForSubstantiationDbExtractWorkflowFiles>
+    <SourceDirForSubstantiationDbExtractMetaChangeScript>$(RootDirForSourceCode)\CXC\CXCSubstantiationDataExtractor\Build\MetaChanges</SourceDirForSubstantiationDbExtractMetaChangeScript>
+    <SourceDirForSubstantiationDbExtractDataChangeScript>$(RootDirForSourceCode)\CXC\CXCSubstantiationDataExtractor\Build\DataChanges</SourceDirForSubstantiationDbExtractDataChangeScript>
+    <SourceDirForSubstantiationDbExtractSchemaChangeScript>$(RootDirForSourceCode)\CXC\CXCSubstantiationDataExtractor\Build\SchemaChanges</SourceDirForSubstantiationDbExtractSchemaChangeScript>
+
+
+    <BackupPreBuildSourceFile>$(BackupDirForSource)\ClaimXO_PreBuild_$(CurrentDateTime).zip</BackupPreBuildSourceFile>
+    <XmlPreProcessorEnvName>$(ApplicationName)$(Environment)</XmlPreProcessorEnvName>
+
+    <!--Specify the path for deployment directory (i.e. ready to run code) -->
+    <!--<DeploymentDir>$(RootDir)\Deployment</DeploymentDir>-->
+
+    <TempDir>$(RootDir)\temp</TempDir>
+    <FileNameWithPathForAssemblyVersionHolderInTempDir>$(TempDir)\AssemblyVersionNumber.txt</FileNameWithPathForAssemblyVersionHolderInTempDir>
+    <FileNameWithPathForReadMeFileNameHolderInTempDir>$(TempDir)\ReadMeFileName.txt</FileNameWithPathForReadMeFileNameHolderInTempDir>
+    
+    
+    
+    <XmlPreprocessorCleanFile>true</XmlPreprocessorCleanFile>
+    <XmlPreprocessorValidateFile>true</XmlPreprocessorValidateFile>
+
+    <!-- This setting is for command file transformation -->
+    <PropertiesColumnInSettingSpreadsheet>Environment Name</PropertiesColumnInSettingSpreadsheet>
+
+
+    <DatabaseConnectionString Condition="$(IsSqlWindowsAuthentication)=='true'">Server=$(DecryptSqlServerName);Initial Catalog=$(DecryptDbDeployDatabaseName);Integrated Security=SSPI</DatabaseConnectionString>
+    <DatabaseConnectionString Condition="$(IsSqlWindowsAuthentication)=='false'">Server=$(DecryptSqlServerName);Initial Catalog=$(DecryptDbDeployDatabaseName);User Id=$(DecryptSqlServerUserName);Password=$(DecryptSqlServerPassword)</DatabaseConnectionString>
+
+    
+
+
+    <LogDir>..\Log</LogDir>
+    <TempDirForLog>$(LogDir)\temp</TempDirForLog>
+    <LogFilePath>$(RootDir)\log</LogFilePath>
+    
+    <!--DO NOT CHANGE THE FILE EXTENSION OF THE READMEFILE & LOGFILE -->
+    <ReadMeFileName>$(ApplicationName)_ReadMe_$(Environment)_MSBuild_$(CurrentDateTime).txt</ReadMeFileName>
+    <LogFileName>$(ApplicationName)_$(Environment)_MSBuild_Log_$(CurrentDateTime).txt</LogFileName>
+    <LogFileNameWithPath>$(LogFilePath)\$(LogFileName)</LogFileNameWithPath>
+
+
+    <LibDir>$(MSBuildThisFileDirectory)..\lib</LibDir>
+    <MSBuildCommunityTaskstargets>$(LibDir)\MSBuild.Community.Tasks.targets</MSBuildCommunityTaskstargets>
+    <MSBuildExtensionPacktargets>$(LibDir)\MSBuild.Extension.Pack.1.8.0\build\net40\MSBuild.Extension.Pack.targets</MSBuildExtensionPacktargets>
+    <MSBuildDbdeployTaskDbdeploy>$(LibDir)\MSBuild.Dbdeploy.Task.dll</MSBuildDbdeployTaskDbdeploy>
+
+    <FindAndReplaceTaskLibrary>$(LibDir)\ReplaceValueInFile.dll</FindAndReplaceTaskLibrary>
+    <MicrosoftBuildTasks>$(LibDir)\Microsoft.Build.Tasks.v4.0.dll</MicrosoftBuildTasks>
+    <DbDeployTemplateDir>$(LibDir)\Resources</DbDeployTemplateDir>
+    <ConfigValuesSpreadsheetFileLocation>$(MSBuildThisFileDirectory)..\Config\Setting.xls</ConfigValuesSpreadsheetFileLocation>
+    <CommandFileTransformationLibrary>$(LibDir)\CXC.CommandFileTransformation.dll</CommandFileTransformationLibrary>
+    <FileReaderLayoutFile>$(LibDir)\CommandSettingsLayout.xml</FileReaderLayoutFile>
+    <XmlPreProcessorLibrary>$(LibDir)\XmlPreprocess.MSBuildTasks.dll</XmlPreProcessorLibrary>
+
+    <!-- Git is typically on PATH; set GitExeFileNameWithPath if needed e.g. C:\Program Files\Git\bin -->
+	<GitExeFileNameWithPath>git</GitExeFileNameWithPath>
+    <NotepadExeFileNameWithPath>C:\Windows\System32\notepad.exe</NotepadExeFileNameWithPath>
+    <EmailUtilityFileNameWithPath>$(LibDir)\CXC.Utils.SendEmail\CXC.Utils.SendEmail.exe</EmailUtilityFileNameWithPath>
+
+
+    <DecryptSqlServerName></DecryptSqlServerName>
+    <DecryptSqlApplicationDatabaseName></DecryptSqlApplicationDatabaseName>
+    <DecryptSqlApplicationDbExtractDatabaseName></DecryptSqlApplicationDbExtractDatabaseName>
+    <DecryptDbDeployDatabaseName></DecryptDbDeployDatabaseName>
+    
+    <DecryptSqlServerUserName></DecryptSqlServerUserName>
+    <DecryptSqlServerPassword></DecryptSqlServerPassword>
+
+    
+  </PropertyGroup>
+
+  <Choose>
+    <When Condition=" '$(Environment)'=='QA' ">
+      <PropertyGroup>
+        <UpdateBuildNumberInAssemblyInfo>true</UpdateBuildNumberInAssemblyInfo>
+        <InsertBuildNumberInDbDeploy>false</InsertBuildNumberInDbDeploy>
+      </PropertyGroup>
+    </When>
+    <When Condition=" '$(Environment)'=='Prod' ">
+      <PropertyGroup>
+        <UpdateBuildNumberInAssemblyInfo>true</UpdateBuildNumberInAssemblyInfo>
+        <InsertBuildNumberInDbDeploy>true</InsertBuildNumberInDbDeploy>
+      </PropertyGroup>
+    </When>
+    <When Condition=" '$(Environment)'=='QAFinal' ">
+      <PropertyGroup>
+        <UpdateBuildNumberInAssemblyInfo>false</UpdateBuildNumberInAssemblyInfo>
+        <InsertBuildNumberInDbDeploy>true</InsertBuildNumberInDbDeploy>
+        <Environment>QA</Environment>
+        <XmlPreProcessorEnvName>$(ApplicationName)$(Environment)</XmlPreProcessorEnvName>
+      </PropertyGroup>
+    </When>
+    <Otherwise>
+      <PropertyGroup>
+        <UpdateBuildNumberInAssemblyInfo>false</UpdateBuildNumberInAssemblyInfo>
+        <InsertBuildNumberInDbDeploy>false</InsertBuildNumberInDbDeploy>
+      </PropertyGroup>
+    </Otherwise>
+  </Choose>
+
+  <PropertyGroup Condition="$(BuildGDI) == 'true' or $(BuildPrimePay) == 'true' or $(BuildHSABank) == 'true' or $(BuildElevate) == 'true'">
+    <BuildClaimsXOTPASolution>true</BuildClaimsXOTPASolution>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$(BuildSubstantiationDbExtract) == 'true' or $(BuildHQYSubstantiationDbExtract) == 'true' or $(BuildClaritySubstantiationDbExtract) == 'true' or $(BuildGDISTSubstantiationDbExtract) == 'true' or $(BuildHQYV5SubstantiationDbExtract) == 'true' or $(BuildTASCSTSubstantiationDbExtract) == 'true'">
+    <BuildSubstantiationDbExtractSolution>true</BuildSubstantiationDbExtractSolution>
+  </PropertyGroup>
+  
+  
+  <PropertyGroup Condition=" $(BuildPayFlex) == 'true' ">
+    <BackupPreBuildDatabaseFile>$(BackupDirForDatabase)\Substantiation_Application_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFile>
+    <BackupDbDeployDatabaseFilePreBuild >$(BackupDirForDatabase)\Substantiation_DbDeploy_Database_PreBuild_$(CurrentDateTime).bak</BackupDbDeployDatabaseFilePreBuild>
+    <BackupPreBuildDestinationFile>$(BackupDirForDestination)\Substantiation_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFile>
+    <BackupPostBuildDeploymentFile>$(BackupDirForDeployment)\Substantiation_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFile>
+    <DeploymentDir>$(DeploymentDirForSubstantiationXO)</DeploymentDir>
+    
+    
+    <DbDeployUndoOutputFileName>$(BuildDirForSubstantiationXODbDeployOutput)\dbDeploy_undo_$(CurrentDateTime).sql</DbDeployUndoOutputFileName>
+    <DbDeployOutputFileName>$(BuildDirForSubstantiationXODbDeployOutput)\dbDeploy_output_$(CurrentDateTime).sql</DbDeployOutputFileName>
+    
+    <BuildDirForDbDeployOutput>$(BuildDirForSubstantiationXODbDeployOutput)</BuildDirForDbDeployOutput>
+    <DeploymentDirForDbDeployOutput>$(DeploymentDirForSubstantiationDbDeployOutput)</DeploymentDirForDbDeployOutput>
+    <BuildDirForDbDeploy>$(BuildDirForSubstantiationXODbDeployInput)</BuildDirForDbDeploy>
+
+    <BuildDirForDbDeployOutput>$(BuildDirForSubstantiationXODbDeployOutput)</BuildDirForDbDeployOutput>
+
+  </PropertyGroup>
+  
+  
+  <PropertyGroup Condition=" $(BuildHQY) == 'true' ">
+    <BackupPreBuildDatabaseFile>$(BackupDirForDatabase)\HQY_Substantiation_Application_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFile>
+    <BackupDbDeployDatabaseFilePreBuild>$(BackupDirForDatabase)\HQY_Substantiation_DbDeploy_Database_PreBuild_$(CurrentDateTime).bak</BackupDbDeployDatabaseFilePreBuild>
+    <BackupPreBuildDestinationFile>$(BackupDirForDestination)\HQY_Substantiation_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFile>
+    <BackupPostBuildDeploymentFile>$(BackupDirForDeployment)\HQY_Substantiation_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFile>
+    <DeploymentDir>$(DeploymentDirForHQYSubstantiationXO)</DeploymentDir>
+    
+    
+    <DbDeployUndoOutputFileName>$(BuildDirForHQYSubstantiationXODbDeployOutput)\dbDeploy_undo_$(CurrentDateTime).sql</DbDeployUndoOutputFileName>
+    <DbDeployOutputFileName>$(BuildDirForHQYSubstantiationXODbDeployOutput)\dbDeploy_output_$(CurrentDateTime).sql</DbDeployOutputFileName>
+    
+    <BuildDirForDbDeployOutput>$(BuildDirForHQYSubstantiationXODbDeployOutput)</BuildDirForDbDeployOutput>
+    <DeploymentDirForDbDeployOutput>$(DeploymentDirForHQYSubstantiationDbDeployOutput)</DeploymentDirForDbDeployOutput>
+    <BuildDirForDbDeploy>$(BuildDirForHQYSubstantiationXODbDeployInput)</BuildDirForDbDeploy>
+
+    <BuildDirForDbDeployOutput>$(BuildDirForHQYSubstantiationXODbDeployOutput)</BuildDirForDbDeployOutput>
+
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" $(BuildClarity) == 'true' ">
+    <BackupPreBuildDatabaseFile>$(BackupDirForDatabase)\Clarity_Substantiation_Application_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFile>
+    <BackupDbDeployDatabaseFilePreBuild>$(BackupDirForDatabase)\Clarity_Substantiation_DbDeploy_Database_PreBuild_$(CurrentDateTime).bak</BackupDbDeployDatabaseFilePreBuild>
+    <BackupPreBuildDestinationFile>$(BackupDirForDestination)\Clarity_Substantiation_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFile>
+    <BackupPostBuildDeploymentFile>$(BackupDirForDeployment)\Clarity_Substantiation_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFile>
+    <DeploymentDir>$(DeploymentDirForClaritySubstantiationXO)</DeploymentDir>
+
+
+    <DbDeployUndoOutputFileName>$(BuildDirForClaritySubstantiationXODbDeployOutput)\dbDeploy_undo_$(CurrentDateTime).sql</DbDeployUndoOutputFileName>
+    <DbDeployOutputFileName>$(BuildDirForClaritySubstantiationXODbDeployOutput)\dbDeploy_output_$(CurrentDateTime).sql</DbDeployOutputFileName>
+
+    <BuildDirForDbDeployOutput>$(BuildDirForClaritySubstantiationXODbDeployOutput)</BuildDirForDbDeployOutput>
+    <DeploymentDirForDbDeployOutput>$(DeploymentDirForClaritySubstantiationDbDeployOutput)</DeploymentDirForDbDeployOutput>
+    <BuildDirForDbDeploy>$(BuildDirForClaritySubstantiationXODbDeployInput)</BuildDirForDbDeploy>
+
+    <BuildDirForDbDeployOutput>$(BuildDirForClaritySubstantiationXODbDeployOutput)</BuildDirForDbDeployOutput>
+
+  </PropertyGroup>
+  
+  <PropertyGroup Condition=" $(BuildGDIST) == 'true' ">
+    <BackupPreBuildDatabaseFile>$(BackupDirForDatabase)\GDI_Substantiation_Application_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFile>
+    <BackupDbDeployDatabaseFilePreBuild>$(BackupDirForDatabase)\GDI_Substantiation_DbDeploy_Database_PreBuild_$(CurrentDateTime).bak</BackupDbDeployDatabaseFilePreBuild>
+    <BackupPreBuildDestinationFile>$(BackupDirForDestination)\GDI_Substantiation_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFile>
+    <BackupPostBuildDeploymentFile>$(BackupDirForDeployment)\GDI_Substantiation_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFile>
+    <DeploymentDir>$(DeploymentDirForGDISubstantiationXO)</DeploymentDir>
+
+
+    <DbDeployUndoOutputFileName>$(BuildDirForGDISubstantiationXODbDeployOutput)\dbDeploy_undo_$(CurrentDateTime).sql</DbDeployUndoOutputFileName>
+    <DbDeployOutputFileName>$(BuildDirForGDISubstantiationXODbDeployOutput)\dbDeploy_output_$(CurrentDateTime).sql</DbDeployOutputFileName>
+
+    <BuildDirForDbDeployOutput>$(BuildDirForGDISubstantiationXODbDeployOutput)</BuildDirForDbDeployOutput>
+    <DeploymentDirForDbDeployOutput>$(DeploymentDirForGDISubstantiationDbDeployOutput)</DeploymentDirForDbDeployOutput>
+    <BuildDirForDbDeploy>$(BuildDirForGDISubstantiationXODbDeployInput)</BuildDirForDbDeploy>
+
+    <BuildDirForDbDeployOutput>$(BuildDirForGDISubstantiationXODbDeployOutput)</BuildDirForDbDeployOutput>
+
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" $(BuildHQYV5) == 'true' ">
+    <BackupPreBuildDatabaseFile>$(BackupDirForDatabase)\HQYV5_Substantiation_Application_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFile>
+    <BackupDbDeployDatabaseFilePreBuild>$(BackupDirForDatabase)\HQYV5_Substantiation_DbDeploy_Database_PreBuild_$(CurrentDateTime).bak</BackupDbDeployDatabaseFilePreBuild>
+    <BackupPreBuildDestinationFile>$(BackupDirForDestination)\HQYV5_Substantiation_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFile>
+    <BackupPostBuildDeploymentFile>$(BackupDirForDeployment)\HQYV5_Substantiation_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFile>
+    <DeploymentDir>$(DeploymentDirForHQYV5SubstantiationXO)</DeploymentDir>
+
+
+    <DbDeployUndoOutputFileName>$(BuildDirForHQYV5SubstantiationXODbDeployOutput)\dbDeploy_undo_$(CurrentDateTime).sql</DbDeployUndoOutputFileName>
+    <DbDeployOutputFileName>$(BuildDirForHQYV5SubstantiationXODbDeployOutput)\dbDeploy_output_$(CurrentDateTime).sql</DbDeployOutputFileName>
+
+    <BuildDirForDbDeployOutput>$(BuildDirForHQYV5SubstantiationXODbDeployOutput)</BuildDirForDbDeployOutput>
+    <DeploymentDirForDbDeployOutput>$(DeploymentDirForHQYV5SubstantiationDbDeployOutput)</DeploymentDirForDbDeployOutput>
+    <BuildDirForDbDeploy>$(BuildDirForHQYV5SubstantiationXODbDeployInput)</BuildDirForDbDeploy>
+
+    <BuildDirForDbDeployOutput>$(BuildDirForHQYV5SubstantiationXODbDeployOutput)</BuildDirForDbDeployOutput>
+
+  </PropertyGroup>
+	
+  <PropertyGroup Condition=" $(BuildTASCST) == 'true' ">
+    <BackupPreBuildDatabaseFile>$(BackupDirForDatabase)\TASC_Substantiation_Application_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFile>
+    <BackupDbDeployDatabaseFilePreBuild>$(BackupDirForDatabase)\TASC_Substantiation_DbDeploy_Database_PreBuild_$(CurrentDateTime).bak</BackupDbDeployDatabaseFilePreBuild>
+    <BackupPreBuildDestinationFile>$(BackupDirForDestination)\TASC_Substantiation_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFile>
+    <BackupPostBuildDeploymentFile>$(BackupDirForDeployment)\TASC_Substantiation_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFile>
+    <DeploymentDir>$(DeploymentDirForTASCSubstantiationXO)</DeploymentDir>
+
+
+    <DbDeployUndoOutputFileName>$(BuildDirForTASCSubstantiationXODbDeployOutput)\dbDeploy_undo_$(CurrentDateTime).sql</DbDeployUndoOutputFileName>
+    <DbDeployOutputFileName>$(BuildDirForTASCSubstantiationXODbDeployOutput)\dbDeploy_output_$(CurrentDateTime).sql</DbDeployOutputFileName>
+
+    <BuildDirForDbDeployOutput>$(BuildDirForTASCSubstantiationXODbDeployOutput)</BuildDirForDbDeployOutput>
+    <DeploymentDirForDbDeployOutput>$(DeploymentDirForTASCSubstantiationDbDeployOutput)</DeploymentDirForDbDeployOutput>
+    <BuildDirForDbDeploy>$(BuildDirForTASCSubstantiationXODbDeployInput)</BuildDirForDbDeploy>
+
+    <BuildDirForDbDeployOutput>$(BuildDirForTASCSubstantiationXODbDeployOutput)</BuildDirForDbDeployOutput>
+
+  </PropertyGroup>
+  
+  <PropertyGroup Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+    <BackupPreBuildDatabaseFileForSubstantiationDbExract>$(BackupDirForDatabase)\Substantiation_DbExtract_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFileForSubstantiationDbExract>
+    <BackupPreBuildDestinationFileForSubstantiationDbExtract>$(BackupDirForDestination)\Substantiation_DbExtract_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFileForSubstantiationDbExtract>
+    <BackupPostBuildDeploymentFileForSubstantiationDbExtract>$(BackupDirForDeployment)\Substantiation_DbExtract_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFileForSubstantiationDbExtract>
+    <BuildDirForDbDeployOutputForSubstantiationDbExtract>$(BuildDirForSubstantiationDbExtractDbDeployOutput)</BuildDirForDbDeployOutputForSubstantiationDbExtract>
+    <BuildDirForDbDeployForSubstantiationDbExtract>$(BuildDirForSubstantiationDbExtractDbDeployInput)</BuildDirForDbDeployForSubstantiationDbExtract>
+    <BuildDirForWorkflowScriptForSubstantiationDbExtract>$(BuildDirForSubstantiationDbExtractWorkflowFiles)</BuildDirForWorkflowScriptForSubstantiationDbExtract>
+    
+    <DeploymentDirForDbDeployOutputForSubstantiationDbExtract>$(DeploymentDirForSubstantiationDbExtractDbDeployOutput)</DeploymentDirForDbDeployOutputForSubstantiationDbExtract>
+
+    <DbDeployUndoOutputFileNameForSubstantiationDbExtract>$(BuildDirForSubstantiationDbExtractDbDeployOutput)\dbDeploy_dbExtractUndo_$(CurrentDateTime).sql</DbDeployUndoOutputFileNameForSubstantiationDbExtract>
+    <DbDeployOutputFileNameForSubstantiationDbExtract>$(BuildDirForSubstantiationDbExtractDbDeployOutput)\dbDeploy_dbExtractOutput_$(CurrentDateTime).sql</DbDeployOutputFileNameForSubstantiationDbExtract>
+
+  </PropertyGroup>
+  
+  
+  <PropertyGroup Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+    <BackupPreBuildDatabaseFileForSubstantiationDbExract>$(BackupDirForDatabase)\HQY_Substantiation_DbExtract_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFileForSubstantiationDbExract>
+    <BackupPreBuildDestinationFileForSubstantiationDbExtract>$(BackupDirForDestination)\HQY_Substantiation_DbExtract_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFileForSubstantiationDbExtract>
+    <BackupPostBuildDeploymentFileForSubstantiationDbExtract>$(BackupDirForDeployment)\HQY_Substantiation_DbExtract_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFileForSubstantiationDbExtract>
+    <BuildDirForDbDeployOutputForSubstantiationDbExtract>$(BuildDirForHQYSubstantiationDbExtractDbDeployOutput)</BuildDirForDbDeployOutputForSubstantiationDbExtract>
+    <BuildDirForDbDeployForSubstantiationDbExtract>$(BuildDirForHQYSubstantiationDbExtractDbDeployInput)</BuildDirForDbDeployForSubstantiationDbExtract>
+    <BuildDirForWorkflowScriptForSubstantiationDbExtract>$(BuildDirForHQYSubstantiationDbExtractWorkflowFiles)</BuildDirForWorkflowScriptForSubstantiationDbExtract>
+    
+    <DeploymentDirForDbDeployOutputForSubstantiationDbExtract>$(DeploymentDirForHQYSubstantiationDbExtractDbDeployOutput)</DeploymentDirForDbDeployOutputForSubstantiationDbExtract>
+
+    <DbDeployUndoOutputFileNameForSubstantiationDbExtract>$(BuildDirForHQYSubstantiationDbExtractDbDeployOutput)\dbDeploy_dbExtractUndo_$(CurrentDateTime).sql</DbDeployUndoOutputFileNameForSubstantiationDbExtract>
+    <DbDeployOutputFileNameForSubstantiationDbExtract>$(BuildDirForHQYSubstantiationDbExtractDbDeployOutput)\dbDeploy_dbExtractOutput_$(CurrentDateTime).sql</DbDeployOutputFileNameForSubstantiationDbExtract>
+
+  </PropertyGroup>
+
+
+  <PropertyGroup Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+    <BackupPreBuildDatabaseFileForSubstantiationDbExract>$(BackupDirForDatabase)\Clarity_DbExtract_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFileForSubstantiationDbExract>
+    <BackupPreBuildDestinationFileForSubstantiationDbExtract>$(BackupDirForDestination)\Clarity_DbExtract_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFileForSubstantiationDbExtract>
+    <BackupPostBuildDeploymentFileForSubstantiationDbExtract>$(BackupDirForDeployment)\Clarity_DbExtract_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFileForSubstantiationDbExtract>
+    <BuildDirForDbDeployOutputForSubstantiationDbExtract>$(BuildDirForClaritySubstantiationDbExtractDbDeployOutput)</BuildDirForDbDeployOutputForSubstantiationDbExtract>
+    <BuildDirForDbDeployForSubstantiationDbExtract>$(BuildDirForClaritySubstantiationDbExtractDbDeployInput)</BuildDirForDbDeployForSubstantiationDbExtract>
+    <BuildDirForWorkflowScriptForSubstantiationDbExtract>$(BuildDirForClaritySubstantiationDbExtractWorkflowFiles)</BuildDirForWorkflowScriptForSubstantiationDbExtract>
+
+    <DeploymentDirForDbDeployOutputForSubstantiationDbExtract>$(DeploymentDirForClaritySubstantiationDbExtractDbDeployOutput)</DeploymentDirForDbDeployOutputForSubstantiationDbExtract>
+
+    <DbDeployUndoOutputFileNameForSubstantiationDbExtract>$(BuildDirForClaritySubstantiationDbExtractDbDeployOutput)\dbDeploy_dbExtractUndo_$(CurrentDateTime).sql</DbDeployUndoOutputFileNameForSubstantiationDbExtract>
+    <DbDeployOutputFileNameForSubstantiationDbExtract>$(BuildDirForClaritySubstantiationDbExtractDbDeployOutput)\dbDeploy_dbExtractOutput_$(CurrentDateTime).sql</DbDeployOutputFileNameForSubstantiationDbExtract>
+
+  </PropertyGroup>
+  
+  <PropertyGroup Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+    <BackupPreBuildDatabaseFileForSubstantiationDbExract>$(BackupDirForDatabase)\GDI_DbExtract_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFileForSubstantiationDbExract>
+    <BackupPreBuildDestinationFileForSubstantiationDbExtract>$(BackupDirForDestination)\GDI_DbExtract_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFileForSubstantiationDbExtract>
+    <BackupPostBuildDeploymentFileForSubstantiationDbExtract>$(BackupDirForDeployment)\GDI_DbExtract_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFileForSubstantiationDbExtract>
+    <BuildDirForDbDeployOutputForSubstantiationDbExtract>$(BuildDirForGDISubstantiationDbExtractDbDeployOutput)</BuildDirForDbDeployOutputForSubstantiationDbExtract>
+    <BuildDirForDbDeployForSubstantiationDbExtract>$(BuildDirForGDISubstantiationDbExtractDbDeployInput)</BuildDirForDbDeployForSubstantiationDbExtract>
+    <BuildDirForWorkflowScriptForSubstantiationDbExtract>$(BuildDirForGDISubstantiationDbExtractWorkflowFiles)</BuildDirForWorkflowScriptForSubstantiationDbExtract>
+
+    <DeploymentDirForDbDeployOutputForSubstantiationDbExtract>$(DeploymentDirForGDISubstantiationDbExtractDbDeployOutput)</DeploymentDirForDbDeployOutputForSubstantiationDbExtract>
+
+    <DbDeployUndoOutputFileNameForSubstantiationDbExtract>$(BuildDirForGDISubstantiationDbExtractDbDeployOutput)\dbDeploy_dbExtractUndo_$(CurrentDateTime).sql</DbDeployUndoOutputFileNameForSubstantiationDbExtract>
+    <DbDeployOutputFileNameForSubstantiationDbExtract>$(BuildDirForGDISubstantiationDbExtractDbDeployOutput)\dbDeploy_dbExtractOutput_$(CurrentDateTime).sql</DbDeployOutputFileNameForSubstantiationDbExtract>
+
+  </PropertyGroup>
+
+
+  <PropertyGroup Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+    <BackupPreBuildDatabaseFileForSubstantiationDbExract>$(BackupDirForDatabase)\HQYV5_Substantiation_DbExtract_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFileForSubstantiationDbExract>
+    <BackupPreBuildDestinationFileForSubstantiationDbExtract>$(BackupDirForDestination)\HQYV5_Substantiation_DbExtract_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFileForSubstantiationDbExtract>
+    <BackupPostBuildDeploymentFileForSubstantiationDbExtract>$(BackupDirForDeployment)\HQYV5_Substantiation_DbExtract_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFileForSubstantiationDbExtract>
+    <BuildDirForDbDeployOutputForSubstantiationDbExtract>$(BuildDirForHQYV5SubstantiationDbExtractDbDeployOutput)</BuildDirForDbDeployOutputForSubstantiationDbExtract>
+    <BuildDirForDbDeployForSubstantiationDbExtract>$(BuildDirForHQYV5SubstantiationDbExtractDbDeployInput)</BuildDirForDbDeployForSubstantiationDbExtract>
+    <BuildDirForWorkflowScriptForSubstantiationDbExtract>$(BuildDirForHQYV5SubstantiationDbExtractWorkflowFiles)</BuildDirForWorkflowScriptForSubstantiationDbExtract>
+
+    <DeploymentDirForDbDeployOutputForSubstantiationDbExtract>$(DeploymentDirForHQYV5SubstantiationDbExtractDbDeployOutput)</DeploymentDirForDbDeployOutputForSubstantiationDbExtract>
+
+    <DbDeployUndoOutputFileNameForSubstantiationDbExtract>$(BuildDirForHQYV5SubstantiationDbExtractDbDeployOutput)\dbDeploy_dbExtractUndo_$(CurrentDateTime).sql</DbDeployUndoOutputFileNameForSubstantiationDbExtract>
+    <DbDeployOutputFileNameForSubstantiationDbExtract>$(BuildDirForHQYV5SubstantiationDbExtractDbDeployOutput)\dbDeploy_dbExtractOutput_$(CurrentDateTime).sql</DbDeployOutputFileNameForSubstantiationDbExtract>
+
+  </PropertyGroup>
+	
+	
+  <PropertyGroup Condition=" $(BuildTASCSTSubstantiationDbExtract) == 'true' ">
+    <BackupPreBuildDatabaseFileForSubstantiationDbExract>$(BackupDirForDatabase)\TASC_DbExtract_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFileForSubstantiationDbExract>
+    <BackupPreBuildDestinationFileForSubstantiationDbExtract>$(BackupDirForDestination)\TASC_DbExtract_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFileForSubstantiationDbExtract>
+    <BackupPostBuildDeploymentFileForSubstantiationDbExtract>$(BackupDirForDeployment)\TASC_DbExtract_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFileForSubstantiationDbExtract>
+    <BuildDirForDbDeployOutputForSubstantiationDbExtract>$(BuildDirForTASCSubstantiationDbExtractDbDeployOutput)</BuildDirForDbDeployOutputForSubstantiationDbExtract>
+    <BuildDirForDbDeployForSubstantiationDbExtract>$(BuildDirForTASCSubstantiationDbExtractDbDeployInput)</BuildDirForDbDeployForSubstantiationDbExtract>
+    <BuildDirForWorkflowScriptForSubstantiationDbExtract>$(BuildDirForTASCSubstantiationDbExtractWorkflowFiles)</BuildDirForWorkflowScriptForSubstantiationDbExtract>
+
+    <DeploymentDirForDbDeployOutputForSubstantiationDbExtract>$(DeploymentDirForTASCSubstantiationDbExtractDbDeployOutput)</DeploymentDirForDbDeployOutputForSubstantiationDbExtract>
+
+    <DbDeployUndoOutputFileNameForSubstantiationDbExtract>$(BuildDirForTASCSubstantiationDbExtractDbDeployOutput)\dbDeploy_dbExtractUndo_$(CurrentDateTime).sql</DbDeployUndoOutputFileNameForSubstantiationDbExtract>
+    <DbDeployOutputFileNameForSubstantiationDbExtract>$(BuildDirForTASCSubstantiationDbExtractDbDeployOutput)\dbDeploy_dbExtractOutput_$(CurrentDateTime).sql</DbDeployOutputFileNameForSubstantiationDbExtract>
+
+  </PropertyGroup>
+
+
+  <PropertyGroup Condition=" $(BuildClaimsXOTPASolution) == 'true' ">
+    <BackupPreBuildDatabaseFile>$(BackupDirForDatabase)\ClaimsXO_Application_Database_PreBuild_$(CurrentDateTime).bak</BackupPreBuildDatabaseFile>
+    <BackupDbDeployDatabaseFilePreBuild>$(BackupDirForDatabase)\ClaimsXO_DbDeploy_Database_PreBuild_$(CurrentDateTime).bak</BackupDbDeployDatabaseFilePreBuild>
+    <BackupPreBuildDestinationFile>$(BackupDirForDestination)\ClaimXO_PreBuild_$(CurrentDateTime).zip</BackupPreBuildDestinationFile>
+    <BackupPostBuildDeploymentFile>$(BackupDirForDeployment)\ClaimXO_PostBuild_$(CurrentDateTime).zip</BackupPostBuildDeploymentFile>
+    <DeploymentDir>$(DeploymentDirForClaimsXO)</DeploymentDir>
+    
+    
+    <DbDeployUndoOutputFileName>$(BuildDirForClaimsXODbDeployOutput)\dbDeploy_undo_$(CurrentDateTime).sql</DbDeployUndoOutputFileName>
+    <DbDeployOutputFileName>$(BuildDirForClaimsXODbDeployOutput)\dbDeploy_output_$(CurrentDateTime).sql</DbDeployOutputFileName>
+
+    <BuildDirForDbDeployOutput>$(BuildDirForClaimsXODbDeployOutput)</BuildDirForDbDeployOutput>
+    <DeploymentDirForDbDeployOutput>$(DeploymentDirForClaimsXODbDeployOutput)</DeploymentDirForDbDeployOutput>
+    <DbDeployOutputFolder>$(BuildDirForClaimsXODbDeployOutput)</DbDeployOutputFolder>
+    <BuildDirForDbDeploy>$(BuildDirForClaimsXODbDeployInput)</BuildDirForDbDeploy>
+
+    <BuildDirForDbDeployOutput>$(BuildDirForClaimsXODbDeployOutput)</BuildDirForDbDeployOutput>
+  </PropertyGroup>
+
+
+
+  <ItemGroup>
+
+    <SolutionName Include="$(RootDirForSourceCode)\TPA\GDI\CXCGDI.sln"  Condition="$(BuildGDI)=='true' ">
+      
+      <TPAName>GDI</TPAName>
+
+      <SourceDirTPAMetaChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\GDI\GDI\Build\MetaChanges</SourceDirTPAMetaChangesFolderNameWithPath>
+      <SourceDirTPADataChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\GDI\GDI\Build\DataChanges</SourceDirTPADataChangesFolderNameWithPath>
+      <SourceDirTPAWorkflowScriptFolderNameWithPath>$(RootDirForSourceCode)\TPA\GDI\GDI\Scripts</SourceDirTPAWorkflowScriptFolderNameWithPath>
+      <SourceDirTPAConfigFolderNameWithPath>$(RootDirForSourceCode)\TPA\GDI\GDI\Config</SourceDirTPAConfigFolderNameWithPath>
+      <SourceDirTPALayoutFolderNameWithPath>$(RootDirForSourceCode)\TPA\GDI\GDI\layout</SourceDirTPALayoutFolderNameWithPath>
+      
+      <BuildDirTPADataChangesFolderNameWithPath>$(BuildDirForClaimsXO)\$(DbDeployScriptInputFolderName)\GDI\3.GDI_DataChanges</BuildDirTPADataChangesFolderNameWithPath>
+      <BuildDirTPAMetaChangesFolderNameWithPath>$(BuildDirForClaimsXO)\$(DbDeployScriptInputFolderName)\GDI\4.GDI_MetaChanges</BuildDirTPAMetaChangesFolderNameWithPath>
+      <BuildDirTPAWorkflowScriptFolderNameWithPath>$(BuildDirForClaimsXOWorkflowFiles)\GDI</BuildDirTPAWorkflowScriptFolderNameWithPath>
+      <BuildDirTPAConfigFolderNameWithPath>$(BuildDirForClaimsXOApp)\GDI\Config</BuildDirTPAConfigFolderNameWithPath>
+      <BuildDirTPALayoutFolderNameWithPath>$(BuildDirForClaimsXOApp)\GDI\layout</BuildDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPAStateParamsXmlFileNameWithPath>$(BuildDirForClaimsXOApp)\GDI\config\StateParams.xml</BuildDirTPAStateParamsXmlFileNameWithPath>
+      
+    </SolutionName>
+
+    
+    <SolutionName Include="$(RootDirForSourceCode)\TPA\PrimePay\CXCPrimePay.sln"  Condition="$(BuildPrimePay)=='true' ">
+      
+      <TPAName>PrimePay</TPAName>
+
+      <SourceDirTPAMetaChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\PrimePay\CXCPrimePay\Build\MetaChanges</SourceDirTPAMetaChangesFolderNameWithPath>
+      <SourceDirTPADataChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\PrimePay\CXCPrimePay\Build\DataChanges</SourceDirTPADataChangesFolderNameWithPath>
+      <SourceDirTPAWorkflowScriptFolderNameWithPath>$(RootDirForSourceCode)\TPA\PrimePay\CXCPrimePay\Scripts</SourceDirTPAWorkflowScriptFolderNameWithPath>
+      <SourceDirTPAConfigFolderNameWithPath>$(RootDirForSourceCode)\TPA\PrimePay\CXCPrimePay\Config</SourceDirTPAConfigFolderNameWithPath>
+      <SourceDirTPALayoutFolderNameWithPath>$(RootDirForSourceCode)\TPA\PrimePay\CXCPrimePay\layout</SourceDirTPALayoutFolderNameWithPath>
+      
+      <BuildDirTPADataChangesFolderNameWithPath>$(BuildDirForClaimsXO)\$(DbDeployScriptInputFolderName)\PrimePay\3.PrimePay_DataChanges</BuildDirTPADataChangesFolderNameWithPath>
+      <BuildDirTPAMetaChangesFolderNameWithPath>$(BuildDirForClaimsXO)\$(DbDeployScriptInputFolderName)\PrimePay\4.PrimePay_MetaChanges</BuildDirTPAMetaChangesFolderNameWithPath>
+      <BuildDirTPAWorkflowScriptFolderNameWithPath>$(BuildDirForClaimsXOWorkflowFiles)\PrimePay</BuildDirTPAWorkflowScriptFolderNameWithPath>
+      <BuildDirTPAConfigFolderNameWithPath>$(BuildDirForClaimsXOApp)\PrimePay\Config</BuildDirTPAConfigFolderNameWithPath>
+      <BuildDirTPALayoutFolderNameWithPath>$(BuildDirForClaimsXOApp)\PrimePay\layout</BuildDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPAStateParamsXmlFileNameWithPath>$(BuildDirForClaimsXOApp)\PrimePay\config\StateParams.xml</BuildDirTPAStateParamsXmlFileNameWithPath>
+      
+    </SolutionName>
+
+
+    <SolutionName Include="$(RootDirForSourceCode)\TPA\HSABank\CXCHSABank.sln"  Condition="$(BuildHSABank)=='true' ">
+
+      <TPAName>HSABank</TPAName>
+
+      <SourceDirTPAMetaChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\HSABank\CXCHSABank\Build\MetaChanges</SourceDirTPAMetaChangesFolderNameWithPath>
+      <SourceDirTPADataChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\HSABank\CXCHSABank\Build\DataChanges</SourceDirTPADataChangesFolderNameWithPath>
+      <SourceDirTPAWorkflowScriptFolderNameWithPath>$(RootDirForSourceCode)\TPA\HSABank\CXCHSABank\Scripts</SourceDirTPAWorkflowScriptFolderNameWithPath>
+      <SourceDirTPAConfigFolderNameWithPath>$(RootDirForSourceCode)\TPA\HSABank\CXCHSABank\Config</SourceDirTPAConfigFolderNameWithPath>
+      <SourceDirTPALayoutFolderNameWithPath>$(RootDirForSourceCode)\TPA\HSABank\CXCHSABank\layout</SourceDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPADataChangesFolderNameWithPath>$(BuildDirForClaimsXO)\$(DbDeployScriptInputFolderName)\HSABank\3.HSABank_DataChanges</BuildDirTPADataChangesFolderNameWithPath>
+      <BuildDirTPAMetaChangesFolderNameWithPath>$(BuildDirForClaimsXO)\$(DbDeployScriptInputFolderName)\HSABank\4.HSABank_MetaChanges</BuildDirTPAMetaChangesFolderNameWithPath>
+      <BuildDirTPAWorkflowScriptFolderNameWithPath>$(BuildDirForClaimsXOWorkflowFiles)\HSABank</BuildDirTPAWorkflowScriptFolderNameWithPath>
+      <BuildDirTPAConfigFolderNameWithPath>$(BuildDirForClaimsXOApp)\HSAB\Config</BuildDirTPAConfigFolderNameWithPath>
+      <BuildDirTPALayoutFolderNameWithPath>$(BuildDirForClaimsXOApp)\HSAB\layout</BuildDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPAStateParamsXmlFileNameWithPath>$(BuildDirForClaimsXOApp)\HSAB\config\StateParams.xml</BuildDirTPAStateParamsXmlFileNameWithPath>
+
+    </SolutionName>
+
+
+    <SolutionName Include="$(RootDirForSourceCode)\TPA\Elevate\CXCElevate.sln"  Condition="$(BuildElevate)=='true' ">
+
+      <TPAName>Elevate</TPAName>
+
+      <SourceDirTPAMetaChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\Elevate\CXCElevate\Build\MetaChanges</SourceDirTPAMetaChangesFolderNameWithPath>
+      <SourceDirTPADataChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\Elevate\CXCElevate\Build\DataChanges</SourceDirTPADataChangesFolderNameWithPath>
+      <SourceDirTPAWorkflowScriptFolderNameWithPath>$(RootDirForSourceCode)\TPA\Elevate\CXCElevate\Scripts</SourceDirTPAWorkflowScriptFolderNameWithPath>
+      <SourceDirTPAConfigFolderNameWithPath>$(RootDirForSourceCode)\TPA\Elevate\CXCElevate\Config</SourceDirTPAConfigFolderNameWithPath>
+      <SourceDirTPALayoutFolderNameWithPath>$(RootDirForSourceCode)\TPA\Elevate\CXCElevate\layout</SourceDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPADataChangesFolderNameWithPath>$(BuildDirForClaimsXO)\$(DbDeployScriptInputFolderName)\Elevate\3.Elevate_DataChanges</BuildDirTPADataChangesFolderNameWithPath>
+      <BuildDirTPAMetaChangesFolderNameWithPath>$(BuildDirForClaimsXO)\$(DbDeployScriptInputFolderName)\Elevate\4.Elevate_MetaChanges</BuildDirTPAMetaChangesFolderNameWithPath>
+      <BuildDirTPAWorkflowScriptFolderNameWithPath>$(BuildDirForClaimsXOWorkflowFiles)\Elevate</BuildDirTPAWorkflowScriptFolderNameWithPath>
+      <BuildDirTPAConfigFolderNameWithPath>$(BuildDirForClaimsXOApp)\Elevate\Config</BuildDirTPAConfigFolderNameWithPath>
+      <BuildDirTPALayoutFolderNameWithPath>$(BuildDirForClaimsXOApp)\Elevate\layout</BuildDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPAStateParamsXmlFileNameWithPath>$(BuildDirForClaimsXOApp)\Elevate\config\StateParams.xml</BuildDirTPAStateParamsXmlFileNameWithPath>
+
+    </SolutionName>
+
+
+    <!-- NOTE: Added BuildPayFlexAsADependency property to build PayFlex solution because Clarity, HQY & HQYV5 solution has refrence of PayFlex.dll -->
+    <SolutionName Include="$(RootDirForSourceCode)\TPA\PayFlex\CXCPayFlex.sln"  Condition="$(BuildPayFlex)=='true' " >
+           
+      <TPAName>PayFlex</TPAName>
+
+      <SourceDirTPAMetaChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\PayFlex\PayFlex\Build\MetaChanges</SourceDirTPAMetaChangesFolderNameWithPath>
+      <SourceDirTPADataChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\PayFlex\PayFlex\Build\DataChanges</SourceDirTPADataChangesFolderNameWithPath>
+      <SourceDirTPAWorkflowScriptFolderNameWithPath>$(RootDirForSourceCode)\TPA\PayFlex\PayFlex\Scripts</SourceDirTPAWorkflowScriptFolderNameWithPath>
+      <SourceDirTPAConfigFolderNameWithPath>$(RootDirForSourceCode)\TPA\PayFlex\PayFlex\Config</SourceDirTPAConfigFolderNameWithPath>
+      <SourceDirTPALayoutFolderNameWithPath>$(RootDirForSourceCode)\TPA\PayFlex\PayFlex\layout</SourceDirTPALayoutFolderNameWithPath>
+      
+      <BuildDirTPADataChangesFolderNameWithPath>$(BuildDirForSubstantiationXO)\$(DbDeployScriptInputFolderName)\PayFlex\3.PayFlex_DataChanges</BuildDirTPADataChangesFolderNameWithPath>
+      <BuildDirTPAMetaChangesFolderNameWithPath>$(BuildDirForSubstantiationXO)\$(DbDeployScriptInputFolderName)\PayFlex\4.PayFlex_MetaChanges</BuildDirTPAMetaChangesFolderNameWithPath>
+      <BuildDirTPAWorkflowScriptFolderNameWithPath>$(BuildDirForSubstantiationXOWorkflowFiles)\PayFlex</BuildDirTPAWorkflowScriptFolderNameWithPath>
+      <BuildDirTPAConfigFolderNameWithPath>$(BuildDirForSubstantiationXOApp)\PayFlex\Config</BuildDirTPAConfigFolderNameWithPath>
+      <BuildDirTPALayoutFolderNameWithPath>$(BuildDirForSubstantiationXOApp)\PayFlex\layout</BuildDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPAStateParamsXmlFileNameWithPath>$(BuildDirForSubstantiationXOApp)\PayFlex\config\StateParams.xml</BuildDirTPAStateParamsXmlFileNameWithPath>
+      
+    </SolutionName>
+
+    <SolutionName Include="$(RootDirForSourceCode)\TPA\HQY\CXCHQY.sln"  Condition="$(BuildHQY)=='true' " >
+
+      <TPAName>HQY</TPAName>
+
+      <SourceDirTPAMetaChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\HQY\HQY\Build\MetaChanges</SourceDirTPAMetaChangesFolderNameWithPath>
+      <SourceDirTPADataChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\HQY\HQY\Build\DataChanges</SourceDirTPADataChangesFolderNameWithPath>
+      <SourceDirTPAWorkflowScriptFolderNameWithPath>$(RootDirForSourceCode)\TPA\HQY\HQY\Scripts</SourceDirTPAWorkflowScriptFolderNameWithPath>
+      <SourceDirTPAConfigFolderNameWithPath>$(RootDirForSourceCode)\TPA\HQY\HQY\Config</SourceDirTPAConfigFolderNameWithPath>
+      <SourceDirTPALayoutFolderNameWithPath>$(RootDirForSourceCode)\TPA\HQY\HQY\layout</SourceDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPADataChangesFolderNameWithPath>$(BuildDirForHQYSubstantiationXO)\$(DbDeployScriptInputFolderName)\HQY\3.HQY_DataChanges</BuildDirTPADataChangesFolderNameWithPath>
+      <BuildDirTPAMetaChangesFolderNameWithPath>$(BuildDirForHQYSubstantiationXO)\$(DbDeployScriptInputFolderName)\HQY\4.HQY_MetaChanges</BuildDirTPAMetaChangesFolderNameWithPath>
+      <BuildDirTPAWorkflowScriptFolderNameWithPath>$(BuildDirForHQYSubstantiationXOWorkflowFiles)\HQY</BuildDirTPAWorkflowScriptFolderNameWithPath>
+      <BuildDirTPAConfigFolderNameWithPath>$(BuildDirForHQYSubstantiationXOApp)\HQY\Config</BuildDirTPAConfigFolderNameWithPath>
+      <BuildDirTPALayoutFolderNameWithPath>$(BuildDirForHQYSubstantiationXOApp)\HQY\layout</BuildDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPAStateParamsXmlFileNameWithPath>$(BuildDirForHQYSubstantiationXOApp)\HQY\config\StateParams.xml</BuildDirTPAStateParamsXmlFileNameWithPath>
+
+    </SolutionName>
+
+
+    <SolutionName Include="$(RootDirForSourceCode)\TPA\Clarity\CXCClarity.sln"  Condition="$(BuildClarity)=='true' " >
+
+      <TPAName>Clarity</TPAName>
+
+      <SourceDirTPAMetaChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\Clarity\CXCClarity\Build\MetaChanges</SourceDirTPAMetaChangesFolderNameWithPath>
+      <SourceDirTPADataChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\Clarity\CXCClarity\Build\DataChanges</SourceDirTPADataChangesFolderNameWithPath>
+      <SourceDirTPAWorkflowScriptFolderNameWithPath>$(RootDirForSourceCode)\TPA\Clarity\CXCClarity\Scripts</SourceDirTPAWorkflowScriptFolderNameWithPath>
+      <SourceDirTPAConfigFolderNameWithPath>$(RootDirForSourceCode)\TPA\Clarity\CXCClarity\Config</SourceDirTPAConfigFolderNameWithPath>
+      <SourceDirTPALayoutFolderNameWithPath>$(RootDirForSourceCode)\TPA\Clarity\CXCClarity\layout</SourceDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPADataChangesFolderNameWithPath>$(BuildDirForClaritySubstantiationXO)\$(DbDeployScriptInputFolderName)\Clarity\3.Clarity_DataChanges</BuildDirTPADataChangesFolderNameWithPath>
+      <BuildDirTPAMetaChangesFolderNameWithPath>$(BuildDirForClaritySubstantiationXO)\$(DbDeployScriptInputFolderName)\Clarity\4.Clarity_MetaChanges</BuildDirTPAMetaChangesFolderNameWithPath>
+      <BuildDirTPAWorkflowScriptFolderNameWithPath>$(BuildDirForClaritySubstantiationXOWorkflowFiles)\Clarity</BuildDirTPAWorkflowScriptFolderNameWithPath>
+      <BuildDirTPAConfigFolderNameWithPath>$(BuildDirForClaritySubstantiationXOApp)\Clarity\Config</BuildDirTPAConfigFolderNameWithPath>
+      <BuildDirTPALayoutFolderNameWithPath>$(BuildDirForClaritySubstantiationXOApp)\Clarity\layout</BuildDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPAStateParamsXmlFileNameWithPath>$(BuildDirForClaritySubstantiationXOApp)\Clarity\config\StateParams.xml</BuildDirTPAStateParamsXmlFileNameWithPath>
+
+    </SolutionName>
+    
+    <SolutionName Include="$(RootDirForSourceCode)\TPA\GDIST\CXCGDIST.sln"  Condition="$(BuildGDIST)=='true' " >
+
+      <TPAName>GDIST</TPAName>
+
+      <SourceDirTPAMetaChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\GDIST\CXCGDIST\Build\MetaChanges</SourceDirTPAMetaChangesFolderNameWithPath>
+      <SourceDirTPADataChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\GDIST\CXCGDIST\Build\DataChanges</SourceDirTPADataChangesFolderNameWithPath>
+      <SourceDirTPAWorkflowScriptFolderNameWithPath>$(RootDirForSourceCode)\TPA\GDIST\CXCGDIST\Scripts</SourceDirTPAWorkflowScriptFolderNameWithPath>
+      <SourceDirTPAConfigFolderNameWithPath>$(RootDirForSourceCode)\TPA\GDIST\CXCGDIST\Config</SourceDirTPAConfigFolderNameWithPath>
+      <SourceDirTPALayoutFolderNameWithPath>$(RootDirForSourceCode)\TPA\GDIST\CXCGDIST\layout</SourceDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPADataChangesFolderNameWithPath>$(BuildDirForGDISubstantiationXO)\$(DbDeployScriptInputFolderName)\CXCGDIST\3.GDIST_DataChanges</BuildDirTPADataChangesFolderNameWithPath>
+      <BuildDirTPAMetaChangesFolderNameWithPath>$(BuildDirForGDISubstantiationXO)\$(DbDeployScriptInputFolderName)\CXCGDIST\4.GDIST_MetaChanges</BuildDirTPAMetaChangesFolderNameWithPath>
+      <BuildDirTPAWorkflowScriptFolderNameWithPath>$(BuildDirForGDISubstantiationXOWorkflowFiles)\GDIST</BuildDirTPAWorkflowScriptFolderNameWithPath>
+      <BuildDirTPAConfigFolderNameWithPath>$(BuildDirForGDISubstantiationXOApp)\GDIST\Config</BuildDirTPAConfigFolderNameWithPath>
+      <BuildDirTPALayoutFolderNameWithPath>$(BuildDirForGDISubstantiationXOApp)\GDIST\layout</BuildDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPAStateParamsXmlFileNameWithPath>$(BuildDirForGDISubstantiationXOApp)\GDIST\config\StateParams.xml</BuildDirTPAStateParamsXmlFileNameWithPath>
+
+    </SolutionName>
+
+    <SolutionName Include="$(RootDirForSourceCode)\TPA\HQYV5\CXCHQYV5.sln"  Condition="$(BuildHQYV5)=='true' " >
+
+      <TPAName>HQYV5</TPAName>
+
+      <SourceDirTPAMetaChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\HQYV5\HQYV5\Build\MetaChanges</SourceDirTPAMetaChangesFolderNameWithPath>
+      <SourceDirTPADataChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\HQYV5\HQYV5\Build\DataChanges</SourceDirTPADataChangesFolderNameWithPath>
+      <SourceDirTPAWorkflowScriptFolderNameWithPath>$(RootDirForSourceCode)\TPA\HQYV5\HQYV5\Scripts</SourceDirTPAWorkflowScriptFolderNameWithPath>
+      <SourceDirTPAConfigFolderNameWithPath>$(RootDirForSourceCode)\TPA\HQYV5\HQYV5\Config</SourceDirTPAConfigFolderNameWithPath>
+      <SourceDirTPALayoutFolderNameWithPath>$(RootDirForSourceCode)\TPA\HQYV5\HQYV5\layout</SourceDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPADataChangesFolderNameWithPath>$(BuildDirForHQYV5SubstantiationXO)\$(DbDeployScriptInputFolderName)\HQYV5\3.HQYV5_DataChanges</BuildDirTPADataChangesFolderNameWithPath>
+      <BuildDirTPAMetaChangesFolderNameWithPath>$(BuildDirForHQYV5SubstantiationXO)\$(DbDeployScriptInputFolderName)\HQYV5\4.HQYV5_MetaChanges</BuildDirTPAMetaChangesFolderNameWithPath>
+      <BuildDirTPAWorkflowScriptFolderNameWithPath>$(BuildDirForHQYV5SubstantiationXOWorkflowFiles)\HQYV5</BuildDirTPAWorkflowScriptFolderNameWithPath>
+      <BuildDirTPAConfigFolderNameWithPath>$(BuildDirForHQYV5SubstantiationXOApp)\HQYV5\Config</BuildDirTPAConfigFolderNameWithPath>
+      <BuildDirTPALayoutFolderNameWithPath>$(BuildDirForHQYV5SubstantiationXOApp)\HQYV5\layout</BuildDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPAStateParamsXmlFileNameWithPath>$(BuildDirForHQYV5SubstantiationXOApp)\HQYV5\config\StateParams.xml</BuildDirTPAStateParamsXmlFileNameWithPath>
+
+    </SolutionName>
+	  
+    <SolutionName Include="$(RootDirForSourceCode)\TPA\TASCST\CXCTASCST.sln"  Condition="$(BuildTASCST)=='true' " >
+
+      <TPAName>TASCST</TPAName>
+
+      <SourceDirTPAMetaChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\TASCST\CXCTASCST\Build\MetaChanges</SourceDirTPAMetaChangesFolderNameWithPath>
+      <SourceDirTPADataChangesFolderNameWithPath>$(RootDirForSourceCode)\TPA\TASCST\CXCTASCST\Build\DataChanges</SourceDirTPADataChangesFolderNameWithPath>
+      <SourceDirTPAWorkflowScriptFolderNameWithPath>$(RootDirForSourceCode)\TPA\TASCST\CXCTASCST\Scripts</SourceDirTPAWorkflowScriptFolderNameWithPath>
+      <SourceDirTPAConfigFolderNameWithPath>$(RootDirForSourceCode)\TPA\TASCST\CXCTASCST\Config</SourceDirTPAConfigFolderNameWithPath>
+      <SourceDirTPALayoutFolderNameWithPath>$(RootDirForSourceCode)\TPA\TASCST\CXCTASCST\layout</SourceDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPADataChangesFolderNameWithPath>$(BuildDirForTASCSubstantiationXO)\$(DbDeployScriptInputFolderName)\CXCTASCST\3.TASCST_DataChanges</BuildDirTPADataChangesFolderNameWithPath>
+      <BuildDirTPAMetaChangesFolderNameWithPath>$(BuildDirForTASCSubstantiationXO)\$(DbDeployScriptInputFolderName)\CXCTASCST\4.TASCST_MetaChanges</BuildDirTPAMetaChangesFolderNameWithPath>
+      <BuildDirTPAWorkflowScriptFolderNameWithPath>$(BuildDirForTASCSubstantiationXOWorkflowFiles)\TASCST</BuildDirTPAWorkflowScriptFolderNameWithPath>
+      <BuildDirTPAConfigFolderNameWithPath>$(BuildDirForTASCSubstantiationXOApp)\TASCST\Config</BuildDirTPAConfigFolderNameWithPath>
+      <BuildDirTPALayoutFolderNameWithPath>$(BuildDirForTASCSubstantiationXOApp)\TASCST\layout</BuildDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPAStateParamsXmlFileNameWithPath>$(BuildDirForTASCSubstantiationXOApp)\TASCST\config\StateParams.xml</BuildDirTPAStateParamsXmlFileNameWithPath>
+
+    </SolutionName>
+
+  </ItemGroup>
+ 
+
+  <ItemGroup>
+    <CommandFileName Include="$(BuildDirForSubstantiationXOWorkflowFiles)\PayFlex\PayFlex_SetEnv.cmd"  Condition="$(BuildPayFlex)=='true' " />
+    <CommandFileName Include="$(BuildDirForSubstantiationXOWorkflowFiles)\PayFlex\PayFlexFTP_SetEnv.cmd"  Condition="$(BuildPayFlex)=='true' " />
+    
+    <CommandFileName Include="$(BuildDirForHQYSubstantiationXOWorkflowFiles)\HQY\HQY_SetEnv.cmd"  Condition="$(BuildHQY)=='true' " />
+    <CommandFileName Include="$(BuildDirForHQYSubstantiationXOWorkflowFiles)\HQY\HQYFTP_SetEnv.cmd"  Condition="$(BuildHQY)=='true' " />
+    
+    <CommandFileName Include="$(BuildDirForClaritySubstantiationXOWorkflowFiles)\Clarity\Clarity_SetEnv.cmd"  Condition="$(BuildClarity)=='true' " />
+    <CommandFileName Include="$(BuildDirForClaritySubstantiationXOWorkflowFiles)\Clarity\ClarityFTP_SetEnv.cmd"  Condition="$(BuildClarity)=='true' " />
+    
+    <CommandFileName Include="$(BuildDirForGDISubstantiationXOWorkflowFiles)\GDIST\GDIST_SetEnv.cmd"  Condition="$(BuildGDIST)=='true' " />
+    <CommandFileName Include="$(BuildDirForGDISubstantiationXOWorkflowFiles)\GDIST\GDISTFTP_SetEnv.cmd"  Condition="$(BuildGDIST)=='true' " />
+
+    <CommandFileName Include="$(BuildDirForHQYV5SubstantiationXOWorkflowFiles)\HQYV5\HQYV5_SetEnv.cmd"  Condition="$(BuildHQYV5)=='true' " />
+    <CommandFileName Include="$(BuildDirForHQYV5SubstantiationXOWorkflowFiles)\HQYV5\HQYV5FTP_SetEnv.cmd"  Condition="$(BuildHQYV5)=='true' " />
+  
+    <CommandFileName Include="$(BuildDirForTASCSubstantiationXOWorkflowFiles)\TASCST\TASCST_SetEnv.cmd"  Condition="$(BuildTASCST)=='true' " />
+    <CommandFileName Include="$(BuildDirForTASCSubstantiationXOWorkflowFiles)\TASCST\TASCSTFTP_SetEnv.cmd"  Condition="$(BuildTASCST)=='true' " />
+  </ItemGroup>
+
+
+</Project>

@@ -1,0 +1,31 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false">
+<Field Name="HPHC_Subscriber_ID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Subscriber_SSN" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Subscriber_First_Name" DataType="String" Quoted="false" Length="30"/>
+<Field Name="Subscriber_Last_Name" DataType="String" Quoted="false" Length="30"/>
+<Field Name="HPHC_Member_ID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Member_First_Name" DataType="String" Quoted="false" Length="30"/>
+<Field Name="Member_Last_Name" DataType="String" Quoted="false" Length="30"/>
+<Field Name="Member_SSN" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Relationship_to_Subscriber_Code" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Relationship_to_Subscriber_Code2" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Relationship_to_Subscriber_Description" DataType="String" Quoted="false" Length="100"/>
+<Field Name="Carrier_ID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="External_Account_ID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="HPHC_Account_Number" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Division_Number" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Claim_Number" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Claim_Reversal_Reference_Number" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Adjustment_Type" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Adjustment_Type2" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Pharmacy_Name" DataType="String" Quoted="false" Length="50"/>
+<Field Name="Pharmacy_Name2" DataType="String" Quoted="false" Length="310"/>
+<Field Name="Pharmacy_Number" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Fill_Date" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Payment_Date" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Coinsurance_Amount" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Copay_Amount" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Deductible_Amount" DataType="String" Quoted="false" Length="20"/>
+</Table>
+
+

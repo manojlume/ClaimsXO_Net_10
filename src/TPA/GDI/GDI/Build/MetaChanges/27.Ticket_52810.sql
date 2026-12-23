@@ -1,0 +1,2 @@
+﻿update LifeCycle set CycleState='INSERT_CLAIM' where CycleId='GDIBSNENYPharmaClaim_ClaimIns' and CycleState='INSERT_PHARMA_CLAIM' 
+update LifeCycle set CycleState='INSERT_CLAIM' where CycleId='GDIBSNENYMedicalClaim_ClaimIns' and CycleState='INSERT_MEDICAL_CLAIM' 

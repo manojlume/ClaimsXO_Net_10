@@ -1,0 +1,386 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<StateParams>
+
+
+  <TPA Id="PrimePay">
+
+    <Carrier Id="Default">
+
+      <TRUNCATE>
+
+        <PROVIDER_MASTER>
+          <TABLE_NAME>PROVIDERMASTER</TABLE_NAME>
+        </PROVIDER_MASTER>
+
+        <ELIGIBILITY_FILTER>
+          <TABLE_NAME>Eligibility</TABLE_NAME>
+          <COLUMN_NAME>FilterType</COLUMN_NAME>
+          <COLUMN_VALUE>Eligibility</COLUMN_VALUE>
+        </ELIGIBILITY_FILTER>
+
+        <SUBSTANTIATION_FILTER>
+          <TABLE_NAME>Eligibility</TABLE_NAME>
+          <COLUMN_NAME>FilterType</COLUMN_NAME>
+          <COLUMN_VALUE>Substantiation</COLUMN_VALUE>
+        </SUBSTANTIATION_FILTER>
+
+        <EMPLOYER_RULE>
+          <TABLE_NAME>EmployerRule</TABLE_NAME>
+        </EMPLOYER_RULE>
+        
+      </TRUNCATE>
+
+      
+      <INSERT_SUBSTANTIATION_FILTER>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>CSV</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>YYYYmmdd</DATE_FORMAT>
+        </SOURCE_INFO>
+        <DEFAULT_VALUES>
+          <DATA_TYPE>Substantiation</DATA_TYPE>
+        </DEFAULT_VALUES>
+      </INSERT_SUBSTANTIATION_FILTER>
+
+      
+      <INSERT_PROVIDER_MASTER>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>CSV</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>mm/dd/YYYY</DATE_FORMAT>
+        </SOURCE_INFO>
+      </INSERT_PROVIDER_MASTER>
+
+      
+      <INSERT_ELIGIBILITY_FILTER>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <DATA_TYPE>Eligibility</DATA_TYPE>
+        </DEFAULT_VALUES>
+      </INSERT_ELIGIBILITY_FILTER>
+
+      
+      <GEN_ALG_PROVIDERS>
+        <TARGET_INFO>
+          <FILE_NAME>PrimePay_ALG_Providers_CURRENTDATETIME.mbi</FILE_NAME>
+          <SORT_ORDER>GeneratedId</SORT_ORDER>
+        </TARGET_INFO>
+        
+        <FOR_DATE></FOR_DATE>
+        <DATE_COLUMN></DATE_COLUMN>
+      </GEN_ALG_PROVIDERS>
+
+      
+      <ALEGEUS_HEADER>
+	    <!-- #ifdef _xml_preprocess -->
+        <!-- <IMPORT_EXPORT_PASSWORD>${PrimePayAlegeusHeaderImportExportPassword}</IMPORT_EXPORT_PASSWORD>  -->
+        <!-- #else -->
+        <IMPORT_EXPORT_PASSWORD>DUMMYPASSWORD</IMPORT_EXPORT_PASSWORD>
+        <!-- #endif -->
+        <IMPORT_EXPORT_TEMPLATE>CXC Import Template</IMPORT_EXPORT_TEMPLATE>
+        <RESULT_TEMPLATE_NAME>CXC Result Template</RESULT_TEMPLATE_NAME>
+        <EXPORT_TEMPLATE_NAME>CXC Export Template</EXPORT_TEMPLATE_NAME>
+      </ALEGEUS_HEADER>
+
+      
+      <ALEGEUS_DATA>
+        <PRIMEPAY_INTERNAL_TPA_ID>T00026</PRIMEPAY_INTERNAL_TPA_ID>
+      </ALEGEUS_DATA>
+
+
+      <GEN_ALGCLAIM>
+        <TARGET_INFO>
+          <FILE_NAME>PrimePay_ALG_Claims_CURRENTDATETIME.mbi</FILE_NAME>
+          <FORMAT>DELIMITED</FORMAT>
+          <SORT_ORDER>EmployerCode, SubscriberId, MemberId, ClaimNumber, ClaimRecordNum</SORT_ORDER>
+        </TARGET_INFO>
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>False</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+      </GEN_ALGCLAIM>
+
+      
+      <GEN_ALGCLAIM_REPROCESS>
+        <TARGET_INFO>
+          <FILE_NAME>PrimePay_REPROCESS_ALG_Claims_CURRENTDATETIME.mbi</FILE_NAME>
+          <FORMAT>DELIMITED</FORMAT>
+          <SORT_ORDER>EmployerCode, SubscriberId, MemberId, ClaimNumber, ClaimRecordNum</SORT_ORDER>
+        </TARGET_INFO>
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>False</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+      </GEN_ALGCLAIM_REPROCESS>
+
+
+      <GEN_MANUALCLAIM>
+        <TARGET_INFO>
+          <FILE_NAME>PrimePay_MANUAL_CURRENTDATETIME.csv</FILE_NAME>
+          <FORMAT>DELIMITED</FORMAT>
+          <SORT_ORDER>Processed, EIN, ServiceType, PayorId, PatientFirstName, PatientLastName, ClaimNumber</SORT_ORDER>
+        </TARGET_INFO>
+
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>True</SET_PROCESSED_DATE_ONLY>
+
+        </FLAGS>
+
+      </GEN_MANUALCLAIM>
+
+
+      <GEN_MANUAL_ADJUSTMENT_CLAIM>
+        <TARGET_INFO>
+          <FILE_NAME>PrimePay_MANUAL_ADJUSTMENTS_CURRENTDATETIME.csv</FILE_NAME>
+          <FORMAT>DELIMITED</FORMAT>
+          <SORT_ORDER>Processed, EIN, ServiceType, PayorId, PatientFirstName, PatientLastName, ClaimNumber</SORT_ORDER>
+        </TARGET_INFO>
+
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>True</SET_PROCESSED_DATE_ONLY>
+
+        </FLAGS>
+
+      </GEN_MANUAL_ADJUSTMENT_CLAIM>
+      
+
+      <GEN_MANUALCLAIM_REPROCESS>
+        <TARGET_INFO>
+          <FILE_NAME>PrimePay_REPROCESS_MANUAL_CURRENTDATETIME.csv</FILE_NAME>
+          <FORMAT>DELIMITED</FORMAT>
+          <SORT_ORDER>Processed, EIN, ServiceType, PayorId, PatientFirstName, PatientLastName, ClaimNumber</SORT_ORDER>
+        </TARGET_INFO>
+
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>True</SET_PROCESSED_DATE_ONLY>
+
+        </FLAGS>
+
+      </GEN_MANUALCLAIM_REPROCESS>
+
+
+      <GEN_MANUAL_ADJUSTMENT_CLAIM_REPROCESS>
+        <TARGET_INFO>
+          <FILE_NAME>PrimePay_REPROCESS_MANUAL_ADJUSTMENTS_CURRENTDATETIME.csv</FILE_NAME>
+          <FORMAT>DELIMITED</FORMAT>
+          <SORT_ORDER>Processed, EIN, ServiceType, PayorId, PatientFirstName, PatientLastName, ClaimNumber</SORT_ORDER>
+        </TARGET_INFO>
+
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>True</SET_PROCESSED_DATE_ONLY>
+
+        </FLAGS>
+
+      </GEN_MANUAL_ADJUSTMENT_CLAIM_REPROCESS>
+
+
+      <PREPARE_TO_REPROCESS_CLAIM>
+        <REPROCESS_CLAIM>true</REPROCESS_CLAIM>
+        <PROCESSED_FLAGS>INVPART,INVGRP,SDF,NOTCOV,INVELIG </PROCESSED_FLAGS>
+      </PREPARE_TO_REPROCESS_CLAIM>
+
+    
+      <CXCAUDIT>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${PrimePayToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>alertsqa@cxcnetwork.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+      </CXCAUDIT>
+
+
+      <CXCAUDIT_REPROCESS>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${PrimePayToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>alertsqa@cxcnetwork.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+      </CXCAUDIT_REPROCESS>
+	  
+	  
+	  <ALERT_TPA>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${PrimePayAlertsToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>alertsqa@cxcnetwork.com</TO_ADDR>
+        <!-- #endif -->
+      </ALERT_TPA>
+	  
+    </Carrier>
+
+    
+    <Carrier Id="CtCare">
+      
+      <TRUNCATE>
+        <MEMBER_MAP>
+          <TABLE_NAME>MemberMap</TABLE_NAME>
+        </MEMBER_MAP>
+      </TRUNCATE>
+      
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>True</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N </REIMBURSEMENT_TYPE>
+          <TARGET_SYSTEM>ALG </TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+
+      <INSERT_FACETS_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>True</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N </REIMBURSEMENT_TYPE>
+          <TARGET_SYSTEM>ALG </TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+      </INSERT_FACETS_CLAIM>
+
+      <INSERT_UBH_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>xls</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+          <CLAIM_NUMBER_IS_UNIQUE>false</CLAIM_NUMBER_IS_UNIQUE>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>True</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N </REIMBURSEMENT_TYPE>
+          <TARGET_SYSTEM>ALG </TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+          <FLAGS>
+          <UPDATE_SSN_BASED_ON_MEMBERID>True</UPDATE_SSN_BASED_ON_MEMBERID>
+        </FLAGS>
+        
+      </INSERT_UBH_CLAIM>
+
+    </Carrier>
+
+    
+    <Carrier Id="CoxHealth">
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>xls</CLAIM_FILE_EXTENSION>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <DATE_FORMAT>M/d/yyyy</DATE_FORMAT>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+
+        <FLAGS>
+          <UPDATE_EIN_BASED_ON_GROUP>True</UPDATE_EIN_BASED_ON_GROUP>
+        </FLAGS>
+
+      </INSERT_CLAIM>
+    </Carrier>
+
+
+    <Carrier Id="ExcellusBCBS">
+      <INSERT_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+
+        <FLAGS>
+          <UPDATE_EIN_BASED_ON_GROUP>True</UPDATE_EIN_BASED_ON_GROUP>
+        </FLAGS>
+      </INSERT_MEDICAL_CLAIM>
+    </Carrier>
+
+    <Carrier Id="Oxford">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>CSV</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>           
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+ 
+      </INSERT_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="HighMark">
+
+      <INSERT_MEDICAL_CLAIM>
+        
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+       
+
+      </INSERT_MEDICAL_CLAIM>
+
+      <INSERT_PHARMA_CLAIM>
+        
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+       
+        
+      </INSERT_PHARMA_CLAIM>
+
+    </Carrier>
+
+  </TPA>
+</StateParams>

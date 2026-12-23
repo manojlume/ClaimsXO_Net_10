@@ -1,0 +1,8 @@
+﻿update cxcmap set ColumnName='Billing_Provider_Address_Line_1'	where TableColumnName='ProviderAddress1' and MapId='UHCMedicalClaim' and ColumnName='Rendering_Provider_Address_Line_1' 
+update cxcmap set ColumnName='Billing_Provider_Address_Line_2' where TableColumnName='ProviderAddress2' and MapId='UHCMedicalClaim' and ColumnName='Rendering_Provider_Address_Line_2'
+update cxcmap set ColumnName='Billing_Provider_City'  where TableColumnName='ProviderCity' and MapId='UHCMedicalClaim' and ColumnName='Rendering_Provider_City'
+update cxcmap set ColumnName='Billing_Provider_Tax_Identification_Number' where TableColumnName='ProviderId' and MapId='UHCMedicalClaim' and ColumnName='Rendering_Provider_Tax_Identification_Number'
+update cxcmap set ColumnName='Billing_Provider_Name' where TableColumnName='ProviderName' and MapId='UHCMedicalClaim' and ColumnName='Rendering_Provider_Name'
+update cxcmap set ColumnName='Billing_Provider_NPI' where TableColumnName='ProviderNum' and MapId='UHCMedicalClaim' and ColumnName='Rendering_Provider_NPI'
+update cxcmap set ColumnName='Billing_Provider_State' where TableColumnName='ProviderState' and MapId='UHCMedicalClaim' and ColumnName='Rendering_Provider_State'
+update cxcmap set ColumnName='Billing_Provider_ZIP_Code' where TableColumnName='ProviderZip' and MapId='UHCMedicalClaim' and ColumnName='Rendering_Provider_ZIP_Code'

@@ -1,0 +1,118 @@
+﻿using System;
+using System.Text;
+using CXCCore.Enterprise.Implementation;
+using CXCCore.Enterprise.Interface;
+using CXCCore.Utility;
+using CXCSecurity.Source.Implementation;
+using log4net;
+using CXCCore.Utility.CustomException;
+
+namespace CXCCore.StateExecutor.Implementation
+{
+    public class ValidateClaimState : LifeCycleStateExecutor
+    {
+
+        private static readonly ILog log = LogManager.GetLogger(typeof(ValidateClaimState));
+
+        protected override int Run()
+        {
+            int updateStatus = 0;
+            IDataHandler dh = DataHandler.Instance;
+            string tpaId = this.LifeCycle.TPAId;
+            StringBuilder msg = new StringBuilder("TPAId= ").Append(tpaId);
+            log.Info(msg.ToString());
+
+            try
+            {
+
+                if (String.IsNullOrEmpty(tpaId))
+                {
+                    throw new CXCConfigException(CoreConstants.MSG_TPAID_NOT_SPECIFIED_IN_LIFECYCLE);
+                }
+
+                PreValidate(tpaId);
+
+                int updatedRecordCount = dh.UpdateData(SQLSource.GenUpdateProcessedSqlFoZeroAmtClaims(this.LifeCycle.TPAId));
+                string processedMsg = "Set Processed to " + ClaimConstants.CLAIM_PROCESSED_ZERO_AMOUNT + " for " + updatedRecordCount + " claims.";
+                Console.WriteLine(processedMsg);
+                log.Info(processedMsg);
+
+                updatedRecordCount = dh.UpdateData(SQLSource.GenUpdateProcessedSqlForMissingEINInClaims(tpaId));
+                processedMsg = "Set Processed to " + ClaimConstants.CLAIM_PROCESSED_MISSING_EIN + " for " + updatedRecordCount + " claims.";
+                Console.WriteLine(processedMsg);
+                log.Info(processedMsg);
+
+                updatedRecordCount = dh.UpdateData(SQLSource.GenUpdateProcessedSqlForInvalidParticipantInClaims(tpaId));
+                processedMsg = "Set Processed to " + ClaimConstants.CLAIM_PROCESSED_INVALID_PARTICIPANT + " for " + updatedRecordCount + "  claims.";
+                Console.WriteLine(processedMsg);
+                log.Info(processedMsg);
+
+
+                updatedRecordCount = dh.UpdateData(SQLSource.GenUpdateProcessedSqlForInvalidTPAParticipantInClaims(tpaId));
+                processedMsg = "Set Processed to " + ClaimConstants.CLAIM_PROCESSED_INVALID_TPA_PARTICIPANT + " for " + updatedRecordCount + " claims.";
+                Console.WriteLine(processedMsg);
+                log.Info(processedMsg);
+
+
+                updatedRecordCount = dh.UpdateData(SQLSource.GenUpdateProcessedSqlForExpiredPlanClaims(tpaId));
+                processedMsg = "Set Processed to " + ClaimConstants.CLAIM_PROCESSED_SERVICEDATEFILTER + " for " + updatedRecordCount + " claims.";
+                Console.WriteLine(processedMsg);
+                log.Info(processedMsg);
+
+
+
+                updatedRecordCount = dh.UpdateData(SQLSource.GenUpdateProcessedSqlForNonAutoReimbursementClaims(tpaId));
+                processedMsg = "Set Processed to " + ClaimConstants.CLAIM_PROCESSED_NOTAUTOREIMBURSEMENT + " for " + updatedRecordCount + " claims.";
+                Console.WriteLine(processedMsg);
+                log.Info(processedMsg);
+
+
+                updatedRecordCount = dh.UpdateData(SQLSource.GenUpdateProcessedSqlForReversalForDeniedClaims(tpaId));
+                processedMsg = "Set Processed to " + ClaimConstants.CLAIM_PROCESSED_REVERSAL_FOR_DENIED + " for " + updatedRecordCount + " claims.";
+                Console.WriteLine(processedMsg);
+                log.Info(processedMsg);
+
+
+                updatedRecordCount = dh.UpdateData(SQLSource.GenUpdateProcessedSqlForOtherPR(tpaId));
+                processedMsg = "Set Processed to " + ClaimConstants.CLAIM_PROCESSED_OTHERPR + " for " + updatedRecordCount + " claims.";
+                Console.WriteLine(processedMsg);
+                log.Info(processedMsg);
+
+  
+                updatedRecordCount = dh.UpdateData(SQLSource.GenUpdateProcessedSqlForNoHistory(tpaId));
+                processedMsg = "Set Processed to " + ClaimConstants.CLAIM_PROCESSED_NOHISTORY + " for " + updatedRecordCount + " claims.";
+                Console.WriteLine(processedMsg);
+                log.Info(processedMsg);
+
+  
+                updatedRecordCount = dh.UpdateData(SQLSource.GenUpdateProcessedSqlForDeniedClaim(tpaId));
+                processedMsg = "No. of Denied Claims To Be Processed = " + updatedRecordCount;
+                Console.WriteLine(processedMsg);
+                log.Info(processedMsg);
+
+                PostValidate(tpaId);
+
+
+            }
+            catch (Exception ex)
+            {
+                Helper.LogAndSendEmailAlertForException(log, ex, this.LifeCycle);
+                updateStatus = -1;
+            }
+
+            return updateStatus;
+        }
+
+
+        protected virtual void PreValidate(string tpaId)
+        {
+        }
+
+
+        protected virtual void PostValidate(string tpaId)
+        {
+        }
+
+
+    }
+}

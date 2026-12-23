@@ -1,0 +1,36 @@
+@echo off
+echo %DATE%_%TIME%: Running %~n0
+setlocal enableextensions enabledelayedexpansion
+call GDIST_SetEnv.cmd
+
+
+set stateParamsXmlWithPath=GDIST\config\StateParams.xml
+set stateParamsXmlTemplateWithPath=GDIST\config\StateParamsTemplate.xml
+
+
+del /f !stateParamsXmlWithPath!
+for /f "tokens=* delims=" %%f in ('type !stateParamsXmlTemplateWithPath!') do call :DOREPLACE "%%f"
+if errorlevel 1 goto ERRORUPDATINGSTATEPARAMS
+echo Set email addresses in StateParams to CXC email addresses
+goto TPAEND
+
+
+
+:DOREPLACE
+set INPUT=%*
+set OUTPUT=!INPUT:^<TO_ADDR^>%CXC_TPA_EMAIL_ADDRESSES_IN_STATEPARAMS%^</TO_ADDR^>=^<TO_ADDR^>%CXC_CXC_EMAIL_ADDRESS_IN_STATEPARAMS%^</TO_ADDR^>!
+for /f "tokens=* delims=" %%g in ('echo %OUTPUT%') do echo.%%~g>>!stateParamsXmlWithPath!
+exit /b
+ 
+
+
+
+
+:ERRORUPDATINGSTATEPARAMS
+echo Error setting email addresses in StateParams to CXC email addresses
+%CXC_SENDEMAIL_EXE_WITH_PATH% -f %CXC_FROM_EMAIL_ADDRESS%  -t %CXC_TO_EMAIL_ADDRESS% -u "%CXC_ENV_NAME%: Error - Unable to modify %TPA_ID% State Params" -m "Error setting email addresses in StateParams to CXC email addresses" !CXC_SMTP_CONN_STRING!
+goto TPAEND	
+
+
+
+:TPAEND

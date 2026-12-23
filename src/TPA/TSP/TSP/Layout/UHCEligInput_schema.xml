@@ -1,0 +1,39 @@
+<Table Name="Eligibility" FileFormat="Delimited" Delimiter="|" HasHeaderRow="false">
+
+
+ <Field Name="VersionIndicator" DataType="String"/>
+ <Field Name="GroupID" DataType="String"/>
+ <Field Name="RelationshipCode" DataType="String"/>
+ <Field Name="EmployeeID" DataType="String"/>
+ <Field Name="MemberSSN" DataType="String"/>
+ <Field Name="RetireeEmploymentDate" DataType="String"/>
+ <Field Name="MemberLastName" DataType="String"/>
+ <Field Name="MemberFirstName" DataType="String"/>
+ <Field Name="MemberDOB" DataType="String"/>
+ <Field Name="MemberGender" DataType="String"/>
+ <Field Name="MemberMaritalStatus" DataType="String"/>
+ <Field Name="StreetAddress1" DataType="String"/>
+ <Field Name="StreetAddress2" DataType="String"/>
+ <Field Name="City" DataType="String"/>
+ <Field Name="State" DataType="String"/>
+ <Field Name="Zip" DataType="String"/>
+ <Field Name="RetirementDate" DataType="String"/>
+ <Field Name="MedicareType" DataType="String"/>
+ <Field Name="MedicareStartDate" DataType="String"/>
+ <Field Name="IneligibleMedicareIndicator" DataType="String"/>
+ <Field Name="MedicareEntitlementIndicator" DataType="String"/>
+ <Field Name="CoverageType" DataType="String"/>
+ <Field Name="CoverageStartDate" DataType="String"/>
+ <Field Name="CoverageEndDate" DataType="String"/>
+ <Field Name="CoverageStructureField1" DataType="String"/>
+ <Field Name="CoverageStructureField2" DataType="String"/>
+ <Field Name="CoverageStructureField3" DataType="String"/>
+ <Field Name="CoverageStructureField4" DataType="String"/>
+ <Field Name="PayeeIndicator" DataType="String"/>
+ <Field Name="PayeeLastName" DataType="String"/>
+ <Field Name="PayeeFirstName" DataType="String"/>
+ <Field Name="PayeeSSN" DataType="String"/>
+        
+ </Table>
+
+

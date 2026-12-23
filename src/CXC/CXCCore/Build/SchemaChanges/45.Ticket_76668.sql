@@ -1,0 +1,1 @@
+﻿ALTER TABLE dbo.DebitCardTransaction ALTER COLUMN ServiceDate date null;

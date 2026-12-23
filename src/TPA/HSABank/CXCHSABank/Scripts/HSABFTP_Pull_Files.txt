@@ -1,0 +1,68 @@
+option batch on
+option confirm off
+open %CXC_HSAB_FTP_CONNECTION%
+
+cd "/OUTBOUND/OptIn"
+get -delete HSAB_202162_STDELIG_*.csv.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\xofilter\
+
+
+
+cd "../Claims"
+get -delete PROD_*_AETNA_263842_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\AETNA\
+
+get -delete PROD_*_Ameritas_275323_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\AMERITAS\
+
+get -delete PROD_*_Anthem_699086_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\ANTHEM\
+
+get -delete PROD_*_BCBSKC_403294_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\BCBSKC\
+
+get -delete PROD_*_BCBSMN_437847_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\BCBSMN\
+
+get -delete PROD_NationalAlliance_904533_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\BCBSSC\
+
+get -delete PROD_BCBSRI_562099_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\BCBSRI\
+
+get -delete PROD_*_Decare_303879_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\ANTHEMDECARE\
+
+get -delete PROD_*_CAREFIRST_589312_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\CAREFIRST\
+
+get -delete PROD_MED_COLLECTIVEHEALTH_349332_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\COLLHLTH\
+get -delete PROD_RX_COLLECTIVEHEALTH_349332_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\COLLHLTH\
+
+get -delete PROD_*_Cigna_538332_HSAB_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\CIGNA\
+
+get -delete PROD_*_DDInsCo_201670_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\DELTADENTAL\
+
+get -delete PROD_*_DeltaDentalCA_113955_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\DELTADENTALCA\
+
+get -delete PROD_*_DDKS_521306_HSAB_*_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\DELTADENTALKS\
+
+get -delete PROD_*_DDMA_139388_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\DELTADENTALMA\
+
+get -delete PROD_*_DeltaDentalOfMI_591831_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\DELTADENTALMI\
+
+get -delete PROD_*_DDMN_407526_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\DELTADENTALMN\
+
+get -delete PROD_*_DDVA_209261_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\DELTADENTALVA\
+
+get -delete PROD_ADR601_DDIL_954259_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\DELTADENTALIL\
+
+get -delete PROD_*_EyeMed_895452_HSAB_Claims_*.csv.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\EYEMED\
+
+get -delete PROD_*_HorizonBCBSNJ_173699_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\HBCBCBSNJ\
+
+get -delete PROD_*_Kaiser_374512_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\KP\
+
+get -delete PROD_Luminare_463015_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\LUMINARE\
+
+get -delete PROD_Medica_884758_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\MEDICA\
+
+get -delete PROD_*_ModaHealth_*_HSAB_Claims_*.csv.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\MODAHEALTH\
+
+get -delete PROD_CAMBIA_940655_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\REGENCE\
+
+get -delete PROD_*_UHC_102266_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\UHC\
+
+get -delete PROD_VSP_624745_HSAB_Claims_*.txt.pgp %CXC_HSAB_CXCFTP_FOLDER%\encrypted\toCXC\claims\VSP\
+
+exit

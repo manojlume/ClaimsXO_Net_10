@@ -1,0 +1,22 @@
+ -- Cancel HPPharma Claims 2&3 if both exists, and 4&5 
+ UPDATE Claim  SET Processed='C', ProcessedDate=getDate() 
+  from Claim a
+  WHERE a.Processed IS NULL  
+  AND a.ServiceType ='P' 
+  and a.CarrierId='HPHC'
+  AND TPAId='TASC'
+  and  (
+		(a.AdjustmentType='3'
+			and exists( select * from claim b
+				WHERE Processed IS NULL  
+				AND ServiceType ='P' 
+				and CarrierId='HPHC'
+				and AdjustmentType='2'
+				and b.ClaimNumber=a.claimnumber)
+				
+		)
+		
+		or 
+
+		(AdjustmentType in ('2','4','5'))
+	)

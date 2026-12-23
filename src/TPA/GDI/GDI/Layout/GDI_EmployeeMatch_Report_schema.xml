@@ -1,0 +1,16 @@
+<Table Name="EmployeeNameMatch" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+  
+  <Field  Name="Carrier in Claim" />
+  <Field  Name="ExternalId in Claim" />
+  <Field  Name="SSN in Claim" />
+  <Field  Name="First Name in Claim" />  
+  <Field  Name="Last Name in Claim" />
+  <Field  Name="SSN in Elig" />
+  <Field  Name="First Name in Elig" />
+  <Field  Name="Last Name in Elig" />
+  <Field  Name="Employer Name in Elig" />  
+  
+</Table>
+
+
+

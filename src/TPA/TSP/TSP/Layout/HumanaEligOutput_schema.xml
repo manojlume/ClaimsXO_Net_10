@@ -1,0 +1,101 @@
+<Table Name="Eligibility" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false" DateFormat="yyyy-MM-dd" >
+
+
+<Field Name="FileCreationDate" DataType="DateTime" Quoted="false" Length="10"/>
+<Field Name="FileCreationTime" DataType="String" Quoted="false" Length="8"/>
+<Field Name="TransactionType" DataType="String" Quoted="false" Length="1" />
+<Field Name="TransactionCreationDate" DataType="DateTime" Quoted="false" Length="10"/>
+<Field Name="TransactionCreationTime" DataType="String" Quoted="false" Length="8"/>
+<Field Name="SubscriberSocSecNum" DataType="String" Quoted="false" Length="9"/>
+<Field Name="MemberFirstName" DataType="String" Quoted="false" Length="20"/>
+<Field Name="MemberMiddleName" DataType="String" Quoted="false" Length="20"/>
+<Field Name="MemberLastName" DataType="String" Quoted="false" Length="40"/>
+<Field Name="MemberDateOfBirth" DataType="DateTime" Quoted="false" Length="10" />
+<Field Name="MemberMailingAddressLine1" DataType="String" Quoted="false" Length="32"/>
+<Field Name="MemberMailingAddressLine2" DataType="String" Quoted="false" Length="32"/>
+<Field Name="MemberMailingCity" DataType="String" Quoted="false" Length="15"/>
+<Field Name="MemberMailingState" DataType="String" Quoted="false" Length="2"/>
+<Field Name="MemberMailingZipCode" DataType="String" Quoted="false" Length="5"/>
+<Field Name="MemberMailingZipCodePlus" DataType="String" Quoted="false" Length="4"/>
+<Field Name="MemberMailingCountryCode" DataType="String" Quoted="false" Length="3"/>
+<Field Name="MemberResidentialAddressLine1" DataType="String" Quoted="false" Length="32"/>
+<Field Name="MemberResidentialAddressLine2" DataType="String" Quoted="false" Length="32"/>
+<Field Name="MemberResidentialAddressCity" DataType="String" Quoted="false" Length="15"/>
+<Field Name="MemberResidentialAddressState" DataType="String" Quoted="false" Length="2"/>
+<Field Name="MemberResidentialAddressZipCode" DataType="String" Quoted="false" Length="5"/>
+<Field Name="MemberResidentialAddressZipCodePlus" DataType="String" Quoted="false" Length="4"/>
+<Field Name="MemberResidentialAddressCountryCode" DataType="String" Quoted="false" Length="3"/>
+<Field Name="MemberHomePhone" DataType="String" Quoted="false" Length="12"/>
+<Field Name="MemberWorkPhone" DataType="String" Quoted="false" Length="17"/>
+<Field Name="MemberEmailAddress" DataType="String" Quoted="false" Length="60"/>
+<Field Name="MemberMaritalStatus" DataType="String" Quoted="false" Length="1"/>
+<Field Name="MemberGenderCode" DataType="String" Quoted="false" Length="1"/>
+<Field Name="WrittenLanguagePreference" DataType="String" Quoted="false" Length="3"/>
+<Field Name="VerbalLanguagePreference" DataType="String" Quoted="false" Length="3"/> 
+<Field Name="MemberContactFirstName" DataType="String" Quoted="false" Length="15"/>
+<Field Name="MemberContactLastName" DataType="String" Quoted="false" Length="20"/>
+<Field Name="MemberContactMiddleInitial" DataType="String" Quoted="false" Length="1"/>
+<Field Name="MemberContactPhone1" DataType="String" Quoted="false" Length="12"/>
+<Field Name="MemberContactPhone2" DataType="String" Quoted="false" Length="17"/>
+<Field Name="AffiliationType" DataType="String" Quoted="false" Length="4"/>
+<Field Name="GroupID" DataType="String" Quoted="false" Length="14" />
+<Field Name="BenefitID" DataType="String" Quoted="false" Length="12" />
+<Field Name="CategoryID" DataType="String" Quoted="false" Length="10" />
+<Field Name="BenefitEffectiveDate" DataType="DateTime" Quoted="false" Length="10"/>
+<Field Name="SignatureDate" DataType="DateTime" Quoted="false" Length="10"/>
+<Field Name="MarketReceiptDate" DataType="DateTime" Quoted="false" Length="10" />
+<Field Name="BenefitTerminationDate" DataType="DateTime" Quoted="false" Length="10"/>
+<Field Name="BenefitTerminationReason" DataType="String" Quoted="false" Length="3"/>
+<Field Name="PCPNumber" DataType="String" Quoted="false" Length="12"/>
+<Field Name="PCPName" DataType="String" Quoted="false" Length="30"/>
+<Field Name="OtherCoverageGroupCoverageIndicator" DataType="String" Quoted="false" Length="1"/>
+<Field Name="AdditionalOtherCoverageProductTypeCode" DataType="String" Quoted="false" Length="3"/>
+<Field Name="AdditionalOtherCoverageInsuranceCarrier" DataType="String" Quoted="false" Length="60"/>
+<Field Name="AdditionalOtherCoveragePolicyID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="AdditionalOtherCoverageInsuredID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="AdditionalOtherCoverageEffectiveDate" DataType="DateTime" Quoted="false" Length="10"/>
+<Field Name="CustomerComment" DataType="String" Quoted="false" Length="60"/>
+<Field Name="AgentOrBrokerName" DataType="String" Quoted="false" Length="24"/>
+<Field Name="AgentOrBrokerSSN" DataType="String" Quoted="false" Length="9"/>
+<Field Name="AgentOrBrokerType" DataType="String" Quoted="false" Length="2"/>
+<Field Name="MedicaidID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="MedicareID" DataType="String" Quoted="false" Length="12"/>
+<Field Name="MedicarePartAIndicator" DataType="String" Quoted="false" Length="1"/>
+<Field Name="MedicarePartAEnrollmentDate" DataType="DateTime" Quoted="false" Length="10"/>
+<Field Name="MedicarePartBIndicator" DataType="String" Quoted="false" Length="1"/>
+<Field Name="MedicarePartBEnrollmentDate" DataType="DateTime" Quoted="false" Length="10" />
+<Field Name="ESRDIndicator" DataType="String" Quoted="false" Length="1"/>
+<Field Name="PowerOfAttorneyFirstName" DataType="String" Quoted="false" Length="15"/>
+<Field Name="PowerOfAttorneyLastName" DataType="String" Quoted="false" Length="20"/>
+<Field Name="PowerOfAttorneyTypeCode" DataType="String" Quoted="false" Length="1"/>
+<Field Name="PowerOfAttorneyRelationshipTypeText" DataType="String" Quoted="false" Length="11"/>
+<Field Name="PowerOfAttorneyAddressLineOne" DataType="String" Quoted="false" Length="32"/>
+<Field Name="PowerOfAttorneyAddressLineTwo" DataType="String" Quoted="false" Length="32"/>
+<Field Name="PowerOfAttorneyCity" DataType="String" Quoted="false" Length="15"/>
+<Field Name="PowerOfAttorneyState" DataType="String" Quoted="false" Length="2"/>
+<Field Name="PowerOfAttorneyZipCode" DataType="String" Quoted="false" Length="5"/>
+<Field Name="PowerOfAttorneyZipPlus4" DataType="String" Quoted="false" Length="4"/>
+<Field Name="PowerOfAttorneyPhoneNumber" DataType="String" Quoted="false" Length="12"/>
+<Field Name="PaymentMonthlyPremium" DataType="String" Quoted="false" Length="6"/>
+<Field Name="OngoingPaymentOptionIndicator" DataType="String" Quoted="false" Length="1"/>
+<Field Name="OngoingPaymentBankName" DataType="String" Quoted="false" Length="17"/>
+<Field Name="OngoingPaymentAccountNumber" DataType="String" Quoted="false" Length="17"/>
+<Field Name="OngoingPaymentAccountTypeCode" DataType="String" Quoted="false" Length="1"/>
+<Field Name="OngoingPaymentRoutingNumber" DataType="String" Quoted="false" Length="9"/>
+<Field Name="OngoingCreditCardExpirationDate" DataType="DateTime" Quoted="false" Length="10"/>
+<Field Name="OngoingPaymentOptionEffectiveDate" DataType="DateTime" Quoted="false" Length="10"/>
+<Field Name="OngoingPaymentOptionEndDate" DataType="DateTime" Quoted="false" Length="10"/>
+<Field Name="InitialPaymentOption Indicator" DataType="String" Quoted="false" Length="1"/>
+<Field Name="InitialPaymentBankName" DataType="String" Quoted="false" Length="17"/>
+<Field Name="InitialPaymentAccountNumber" DataType="String" Quoted="false" Length="17"/>
+<Field Name="InitialPaymentAccountTypeCode" DataType="String" Quoted="false" Length="1"/>
+<Field Name="InitialPaymentRoutingNumber" DataType="String" Quoted="false" Length="9"/>
+<Field Name="InitialCreditCardExpirationDate" DataType="DateTime" Quoted="false" Length="10"/>
+<Field Name="PaymentCheckNumber" DataType="String" Quoted="false" Length="5"/>
+<Field Name="PaymentMoneyOrderNumber" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Filler" DataType="String" Quoted="false" Length="327"/>
+
+
+</Table>
+
+

@@ -1,0 +1,47 @@
+﻿<Table Name="Enrollment" FileFormat="Delimited" Delimiter="|" HasHeaderRow="true" HasTrailerRow="true" >
+	
+   <Field Name="PLAN_NAME" DataType="String"/>"  
+   <Field Name="GROUP_NBR" DataType="String"/>
+   <Field Name="DIVISION_NBR" DataType="String"/>
+   <Field Name="BENEFIT_PLAN_CODE" DataType="String"/>"  
+   <Field Name="PLAN_EIN" DataType="String"/>
+   <Field Name="PLAN_ADDRESS1" DataType="String"/>
+   <Field Name="PLAN_ADDRESS2" DataType="String"/>
+   <Field Name="PLAN_CITY" DataType="String"/>
+   <Field Name="PLAN_STATE" DataType="String"/>
+   <Field Name="PLAN_ZIP" DataType="String"/>
+   <Field Name="LOCATION" DataType="String"/>
+   <Field Name="PRODUCT_TYPE" DataType="String"/>
+   <Field Name="CONTRACT_ID" DataType="String"/>
+   <Field Name="CONTRACT_SSN" DataType="String"/>
+   <Field Name="MEMBER_ID" DataType="String"/>
+   <Field Name="MEMBER_SSN" DataType="String"/>
+   <Field Name="MEMBER_NAME_FIRST" DataType="String"/>
+   <Field Name="MEMBER_NAME_MIDDLE_INITIAL" DataType="String"/>
+   <Field Name="MEMBER_NAME_LAST" DataType="String"/>"  
+   <Field Name="MEMBER_NAME_SUFFIX" DataType="String"/>
+   <Field Name="MEMBER_GENDER_CODE" DataType="String"/>
+   <Field Name="MEMBER_DATE_OF_BIRTH" DataType="String"/>
+   <Field Name="RELATIONSHIP_TO_CONTRACT_HOLDER" DataType="String"/>
+   <Field Name="MEMBER_ADDRESS1" DataType="String"/>
+   <Field Name="MEMBER_ADDRESS2" DataType="String"/>
+   <Field Name="MEMBER_CITY" DataType="String"/>
+   <Field Name="MEMBER_STATE" DataType="String"/>
+   <Field Name="MEMBER_ZIP" DataType="String"/>
+   <Field Name="MEMBER_PHONE" DataType="String"/>
+   <Field Name="MEMBER_ADDRESS1_ALT" DataType="String"/>
+   <Field Name="MEMBER_ADDRESS2_ALT" DataType="String"/>
+   <Field Name="MEMBER_CITY_ALT" DataType="String"/>
+   <Field Name="MEMBER_STATE_ALT" DataType="String"/>
+   <Field Name="MEMBER_ZIP_ALT" DataType="String"/>
+   <Field Name="MEMBER_PHONE_ALT" DataType="String"/>
+   <Field Name="MEMBER_BENEFIT_EFFECTIVE_DATE" DataType="String"/>
+   <Field Name="MEMBER_BENEFIT_END_DATE" DataType="String"/>
+   <Field Name="BENEFIT_COVERAGE_TYPE" DataType="String"/>
+   <Field Name="BENEFIT_DEDUCTIBLE_AMT" DataType="String"/>
+   <Field Name="PROTECTED_MEMBER_IND" DataType="String"/>
+   <Field Name="VOIDED_RECORD_IND" DataType="String"/>
+
+</Table>
+
+

@@ -1,0 +1,17 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false">
+  
+  <Field Name="Affiliate_Number" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="ID_Number" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="Privacy_ID" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="Employee_Last_Name" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="Employee_First_Name" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="Filler1" DataType="String" Quoted="false" Length="54"/>
+  <Field Name="Type_Of_Coverage" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Provider_Name" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="Date_Of_Service" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Filler2" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Copay" DataType="String" Quoted="false" Length="9"/>
+  
+</Table>
+
+

@@ -1,0 +1,15 @@
+<Table Name="Participant" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false" >
+
+  <Field  Name="RecordID"  DataType="String" Quoted="false" Length="2" />
+  <Field  Name="ClaimType"  DataType="String" Quoted="false" Length="1"/>
+  <Field  Name="ServiceStartDate"  DataType="Date" Quoted="false" Length="8"/>
+  <Field  Name="CardholderID" DataType="String" Quoted="false" Length="20"/>
+  <Field  Name="TotalAmount"  DataType="Double" Quoted="false" Length="12" Justification="right"/>
+  <Field  Name="CopayAmount"  DataType="Double" Quoted="false" Length="12" Justification="right"/>
+  <Field  Name="Co-insuranceAmount" DataType="Double" Quoted="false" Length="12"  Justification="right"/>
+  <Field  Name="DeductibleAmount"  DataType="Double" Quoted="false" Length="12" Justification="right"/>
+  <Field  Name="OtherAmount"  DataType="Double" Quoted="false" Length="12" Justification="right"/>
+          
+</Table>
+
+

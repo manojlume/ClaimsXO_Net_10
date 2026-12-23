@@ -1,0 +1,27 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="true" DateFormat="yyyyMMdd">
+
+	<Field Name="Recordtype" DataType="String" Length="2"/>
+	<Field Name="ClaimNumber" DataType="String" Length="13"/>
+	<Field Name="ClaimGen" DataType="String" Length="1"/>
+	<Field Name="AdjustmentIndicator" DataType="String" Length="1"/>
+	<Field Name="PatientFirstName" DataType="String" Length="15"/>
+	<Field Name="PatientMiddleInitial" DataType="String" Length="1"/>
+	<Field Name="PatientLastName" DataType="String" Length="20"/>
+	<Field Name="PatientRelationship" DataType="String" Length="1"/>
+	<Field Name="WDSGroupNumber" DataType="String" Length="10"/>
+	<Field Name="SubscriberID" DataType="String" Length="10"/>
+	<Field Name="SubscriberSSN" DataType="String" Length="9"/>
+	<Field Name="SubscriberFirstName" DataType="String" Length="15"/>
+	<Field Name="SubscriberMiddleInitial" DataType="String" Length="1"/>
+	<Field Name="SubscriberLastName" DataType="String" Length="20"/>
+	<Field Name="ProviderName" DataType="String" Length="36"/>
+	<Field Name="ProcedureCode" DataType="String" Length="5"/>
+	<Field Name="DateofService" DataType="String" Length="8"/>
+	<Field Name="PatientOwesAmount" DataType="String" Length="7"/>
+	<Field Name="ProcedureDescription" DataType="String" Length="20"/>
+	<Field Name="ClaimType" DataType="String" Length="1"/>
+	<Field Name="ClaimLineNumber" DataType="String" Length="3"/>
+	<Field Name="Filler" DataType="String" Length="51"/>
+
+
+</Table>

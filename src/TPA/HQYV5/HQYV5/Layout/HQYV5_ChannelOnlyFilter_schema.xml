@@ -1,0 +1,4 @@
+﻿<Table Name="ChannelOnlyMatching" FileFormat="Delimited" Delimiter="|" HasHeaderRow="true">
+  <Field Name="EIN" DataType="String" Quoted="false"  />
+  <Field Name="EmployerName" DataType="String" Quoted="false"  />
+</Table>

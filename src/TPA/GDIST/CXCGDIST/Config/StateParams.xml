@@ -1,0 +1,799 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<StateParams>
+
+
+  <TPA Id="GDIST">
+
+    <Carrier Id="Default">
+
+      <TRUNCATE>
+        <GROUP_MAP>
+          <TABLE_NAME>Groupmap</TABLE_NAME>
+        </GROUP_MAP>
+
+        <EMPLOYER_RULE>
+          <TABLE_NAME>EmployerRule</TABLE_NAME>
+        </EMPLOYER_RULE>
+
+        <ELIGIBILITY_FILTER>
+          <TABLE_NAME>Eligibility</TABLE_NAME>
+          <COLUMN_NAME>FilterType</COLUMN_NAME>
+          <COLUMN_VALUE>Substantiation</COLUMN_VALUE>
+        </ELIGIBILITY_FILTER>
+      </TRUNCATE>
+
+
+      <INSERT_GROUP_MAP>
+        <SOURCE_INFO>
+          <FILE_EXTENSION>csv</FILE_EXTENSION>
+        </SOURCE_INFO>
+      </INSERT_GROUP_MAP>
+
+		
+      <INSERT_EMPLOYER_RULE>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>CSV</CLAIM_FILE_EXTENSION>
+        </SOURCE_INFO>
+      </INSERT_EMPLOYER_RULE>
+      
+		      
+      <INSERT_ELIGIBILITY_FILTER>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <DATA_TYPE>Eligibility</DATA_TYPE>
+        </DEFAULT_VALUES>
+      </INSERT_ELIGIBILITY_FILTER>
+
+ 
+	  <UPDATE_MISSING_OR_UNKNOWN_EMPLOYEE_SSN>
+	    <!-- #ifdef _xml_preprocess -->
+	    <!-- <NO_OF_INITIAL_CHARS_OF_FIRST_NAME_TO_MATCH>${GDISTNoOfInitialCharsToBeConsideredForNameMatch}</NO_OF_INITIAL_CHARS_OF_FIRST_NAME_TO_MATCH>  -->
+	    <!-- #else -->
+			<NO_OF_INITIAL_CHARS_OF_FIRST_NAME_TO_MATCH>4</NO_OF_INITIAL_CHARS_OF_FIRST_NAME_TO_MATCH>
+	    <!-- #endif -->
+
+	    <!-- #ifdef _xml_preprocess -->
+	    <!-- <MONTHS_IN_HISTORY>${GDISTMonthsToGoBackInHistoryForEmployeeNameMatch}</MONTHS_IN_HISTORY>  -->
+	    <!-- #else -->
+			<MONTHS_IN_HISTORY>15</MONTHS_IN_HISTORY>
+	    <!-- #endif -->
+
+	    <!-- #ifdef _xml_preprocess -->
+	    <!-- <UNKNOWN_SSNS>${GDISTListOfUnknownSSNForNameMatch}</UNKNOWN_SSNS>  -->
+	    <!-- #else -->
+			<UNKNOWN_SSNS>UNK,UNKNOWN,*,,000000000,999999999,NA</UNKNOWN_SSNS>
+	    <!-- #endif -->
+	  </UPDATE_MISSING_OR_UNKNOWN_EMPLOYEE_SSN>
+		
+
+      <CONSOLIDATE_CLAIM>
+        <FLAGS>
+          <IGNORE_COPAY>false</IGNORE_COPAY>
+        </FLAGS>
+      </CONSOLIDATE_CLAIM>
+
+
+      <VALIDATE_CONSOLIDATED_CLAIM>
+        <FLAGS>
+          <FLAG_FOR_ONLY_COPAY>false</FLAG_FOR_ONLY_COPAY>
+        </FLAGS>
+      </VALIDATE_CONSOLIDATED_CLAIM>
+
+
+	  <GEN_MANUALEMPLOYEE>
+
+			<TARGET_INFO>
+				<FILE_NAME>CXC_GDIST_MANUAL_EMPLOYEE_CURRENTDATETIME.csv</FILE_NAME>
+				<SORT_ORDER> Status, ParticipantSSN  </SORT_ORDER>
+				<FORMAT>DELIMITED</FORMAT>
+			</TARGET_INFO>
+
+			<UPDATE_COUNT_OF_EMPLOYEES_PER_BATCH>2000</UPDATE_COUNT_OF_EMPLOYEES_PER_BATCH>
+
+			<FLAGS>
+				<UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+				<HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+				<SET_PROCESSED_DATE_ONLY>True</SET_PROCESSED_DATE_ONLY>
+			</FLAGS>
+	  </GEN_MANUALEMPLOYEE>	
+		
+
+      <CXCCLAIMAUDIT>
+        <SUBJECT>AUDITREPORTDATE TPAID Claims Audit Report</SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${STXOTPAToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>alertsqa@cxcnetwork.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+      </CXCCLAIMAUDIT>
+
+	
+      <INSERT_TRANSACTION>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <FLAGS>
+          <CHECK_FOR_DUPLICATES>False</CHECK_FOR_DUPLICATES>
+        </FLAGS>
+      </INSERT_TRANSACTION>
+
+
+      <MATCH_CLAIM>
+		<RULES>A4,A5_15,A5_45,A5_90,A5_130,A5_180,A5_230,A5_280,A5_330,A5_380,A5_430,A5_480,A5_530,A5_580,A5_630,A5_680,A5_730,A5_750,A7,A8_5,A8_10,C1_15,C1_45,C1_90,C1_130,C1_180,C1_230,C1_280,C1_330,C1_380,C1_430,C1_480,C1_530,C1_580,C1_630,C1_680,C1_730,C1_750,C2_15,C2_45,C2_90,C2_130,C2_180,C2_230,C2_280,C2_330,C2_380,C2_430,C2_480,C2_530,C2_580,C2_630,C2_680,C2_730,C2_750</RULES>
+
+
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <BEFORE_COVERAGEEND_RUN_UNTIL_RULEPERIOD>${MatchClaimBeforeCoverageEndRunUntilRulePeriod}</BEFORE_COVERAGEEND_RUN_UNTIL_RULEPERIOD>  -->
+        <!-- #else -->
+        <BEFORE_COVERAGEEND_RUN_UNTIL_RULEPERIOD>230</BEFORE_COVERAGEEND_RUN_UNTIL_RULEPERIOD>
+        <!-- #endif -->
+
+
+
+        <PLAN_END_RULE_CATEGORIES>X</PLAN_END_RULE_CATEGORIES>
+        <RULE_DAYS_INCREMENT>50</RULE_DAYS_INCREMENT>
+
+        <SEQUENTIALLY>False</SEQUENTIALLY>
+        <!-- #ifdef _xml_preprocess -->
+        <!--<MAX_THREAD_COUNT>${MaxThreadCount}</MAX_THREAD_COUNT>-->
+        <!-- #else -->
+        <MAX_THREAD_COUNT>4</MAX_THREAD_COUNT>
+        <!-- #endif -->
+
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <MAX_PARTICIPANT_COUNT>${MaxParticipantCount}</MAX_PARTICIPANT_COUNT>  -->
+        <!-- #else -->
+        <MAX_PARTICIPANT_COUNT></MAX_PARTICIPANT_COUNT>
+        <!-- #endif -->
+        <CARRIER></CARRIER>
+        <EIN></EIN>
+        <NOT_IN_EINS></NOT_IN_EINS>
+        <CHANNEL></CHANNEL>
+        <PARTICIPANT_SSN></PARTICIPANT_SSN>
+        <TPA_TRANSACTION_ID></TPA_TRANSACTION_ID>
+        <RESET_ALL_UNSUBSTANTIATED_TRANSACTIONS>True</RESET_ALL_UNSUBSTANTIATED_TRANSACTIONS>
+
+      </MATCH_CLAIM>
+
+		
+		
+      <APPLY_PLAN_END>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <DAYS_AFTER_COVERAGE_PERIOD>${ApplyPlanEndDaysAfterCoveragePeriod}</DAYS_AFTER_COVERAGE_PERIOD>  -->
+        <!-- #else -->
+        <DAYS_AFTER_COVERAGE_PERIOD>70</DAYS_AFTER_COVERAGE_PERIOD>
+        <!-- #endif -->
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <XOUT_INVGRP_AND_NOSUBSTANT_DAYS_AFTER_SERVICE_DATE>${ApplyPlanEndXoutInvgrpNoSubstantDaysAfterServiceDate}</XOUT_INVGRP_AND_NOSUBSTANT_DAYS_AFTER_SERVICE_DATE>  -->
+        <!-- #else -->
+        <XOUT_INVGRP_AND_NOSUBSTANT_DAYS_AFTER_SERVICE_DATE>600</XOUT_INVGRP_AND_NOSUBSTANT_DAYS_AFTER_SERVICE_DATE>
+        <!-- #endif -->
+      </APPLY_PLAN_END>
+		
+		
+			
+
+      <GEN_SUBSTANT_TRANSACTION>
+
+        <TARGET_INFO>
+          <FILE_NAME>CXC_GDIST_MAT_CURRENTDATETIME.csv</FILE_NAME>
+          <DATETIME_FORMAT_IN_FILENAME>yyyyMMdd_HHmmss</DATETIME_FORMAT_IN_FILENAME>
+        </TARGET_INFO>
+        <UPDATE_COUNT_OF_TRANSACTIONS_PER_BATCH>500</UPDATE_COUNT_OF_TRANSACTIONS_PER_BATCH>
+        <TRANSACTION_TYPE>DCS</TRANSACTION_TYPE>
+        <FLAGS>
+          <INCLUDE_NOTE_DETAILS>True</INCLUDE_NOTE_DETAILS>
+        </FLAGS>
+      </GEN_SUBSTANT_TRANSACTION>
+
+
+      <CXCTRANSACTIONAUDIT>
+        <SUBJECT>AUDITREPORTDATE TPAID Substantiation Audit Report</SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${STXOTPAToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>alertsqa@cxcnetwork.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+        <FLAGS>
+          <SHOW_SUBSTANTIATION_PERCENT>False</SHOW_SUBSTANTIATION_PERCENT>
+        </FLAGS>
+
+      </CXCTRANSACTIONAUDIT>
+
+
+
+      <ALERT_TPA>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${STXOTPAAlertsToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>alertsqa@cxcnetwork.com</TO_ADDR>
+        <!-- #endif -->
+      </ALERT_TPA>
+    
+	</Carrier>
+
+
+
+    <Carrier Id="Aetna">
+
+
+      <INSERT_STD_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>MM/dd/yyyy</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>False</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_STD_MEDICAL_CLAIM>
+
+      <INSERT_STD_PHARMA_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>MM/dd/yyyy</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>True</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_STD_PHARMA_CLAIM>
+
+
+    </Carrier>
+
+
+    <Carrier Id="AFI">
+
+      <INSERT_MEDICARE_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>M/d/yyyy</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+          <HAS_CLAIM_NUMBER>false</HAS_CLAIM_NUMBER>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>true</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+        <FLAGS>
+          <CHECK_FOR_DUPLICATES>false</CHECK_FOR_DUPLICATES>
+        </FLAGS>
+
+      </INSERT_MEDICARE_CLAIM>
+    </Carrier>
+
+
+    <Carrier Id="Allways">
+
+      <INSERT_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_MEDICAL_CLAIM>
+
+
+      <INSERT_BEHAVIORAL_HEALTH_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_BEHAVIORAL_HEALTH_CLAIM>
+
+
+      <INSERT_PHARMA_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>MM/dd/yyyy</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_PHARMA_CLAIM>
+    </Carrier>
+
+
+    <Carrier Id="Anthem">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+
+      </INSERT_CLAIM>
+    </Carrier>
+
+
+    <Carrier Id="AnthemMEABT">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+    </Carrier>
+
+
+    <Carrier Id="AnthemWithSG">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+    </Carrier>
+
+
+    <Carrier Id="BSNENY">
+
+      <INSERT_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_MEDICAL_CLAIM>
+
+      <INSERT_PHARMA_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_PHARMA_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="Cigna">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+
+      <INSERT_DENTAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_DENTAL_CLAIM>
+    </Carrier>
+
+
+    <Carrier Id="CHO">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>False</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="CtCare">
+
+      
+      <INSERT_FACETS_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>True</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+          <TARGET_SYSTEM>ALG </TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+      </INSERT_FACETS_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="Fallon">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>MMddyyyy</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+    </Carrier>
+
+
+    <Carrier Id="HealthPlans">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>True</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+    </Carrier>
+
+
+    <Carrier Id="HNE">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+
+      </INSERT_CLAIM>
+    </Carrier>
+
+
+    <Carrier Id="HPHC">
+
+      <INSERT_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+      </INSERT_MEDICAL_CLAIM>
+
+
+      <INSERT_PHARMA_CLAIM>
+        <SOURCE_INFO>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_PHARMA_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="MMS">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+        </SOURCE_INFO>
+
+
+      </INSERT_CLAIM>
+    </Carrier>
+
+
+    <Carrier Id="MVP">
+
+      <INSERT_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>False</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_MEDICAL_CLAIM>
+
+      <INSERT_PHARMA_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+        </SOURCE_INFO>
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+      </INSERT_PHARMA_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="PatAdv">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>MMddyyyy</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>True</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+
+      <INSERT_PHARMA_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>True</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_PHARMA_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="Tufts">
+
+      <INSERT_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>lst</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>MMddyyyy</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+        <PROVIDER_TAX_IDS_WITH_PROVIDER_DISCOUNT>020222150,020423799,208146980</PROVIDER_TAX_IDS_WITH_PROVIDER_DISCOUNT>
+
+      </INSERT_MEDICAL_CLAIM>
+
+
+      <INSERT_TEMP_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>MM/dd/yyyy</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>False</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_TEMP_MEDICAL_CLAIM>
+
+      <INSERT_PHARMA_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>lst</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>MMddyyyy</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>True</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+      </INSERT_PHARMA_CLAIM>
+
+    </Carrier>
+	
+	
+	<Carrier Id="UB">
+
+      <INSERT_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+
+      </INSERT_MEDICAL_CLAIM>
+    </Carrier>
+
+
+    <Carrier Id="UHC">
+
+      <INSERT_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>False</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_MEDICAL_CLAIM>
+
+      <INSERT_PHARMA_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>False</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_PHARMA_CLAIM>
+
+      <INSERT_MEDICAL_CDD_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>False</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_MEDICAL_CDD_CLAIM>
+
+      <INSERT_PHARMA_CDD_CLAIM>
+
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <SERVICE_TYPE>P</SERVICE_TYPE>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_PHARMA_CDD_CLAIM>
+      
+    </Carrier>
+
+
+    <Carrier Id="Valence">
+
+      <INSERT_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>False</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_MEDICAL_CLAIM>
+
+      <INSERT_PHARMA_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>False</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_PHARMA_CLAIM>
+
+    </Carrier>
+
+  </TPA>
+
+</StateParams>

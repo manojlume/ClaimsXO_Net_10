@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<StateParams>
+
+
+  <TPA Id="ABG">
+
+    <Carrier Id="Default">
+      <INSERT_EMPLOYER_PLAN>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>CSV</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+        </SOURCE_INFO>
+        
+        <DEFAULT_VALUES>
+          <TARGET_SYSTEM>ALG</TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+        
+      </INSERT_EMPLOYER_PLAN>
+
+
+      <TRUNCATE>
+        <EMPLOYER_PLAN>
+          <TABLE_NAME>Client</TABLE_NAME>
+        </EMPLOYER_PLAN>
+      </TRUNCATE>
+
+      <ALERT_TPA>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ABGAlertsToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>alertsqa@cxcnetwork.com</TO_ADDR>
+        <!-- #endif -->
+      </ALERT_TPA>
+
+
+      <ALEGEUS_HEADER>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <IMPORT_EXPORT_PASSWORD>${ABGAlegeusHeaderImportExportPassword}</IMPORT_EXPORT_PASSWORD>  -->
+        <!-- #else -->
+        <IMPORT_EXPORT_PASSWORD>fleX866393</IMPORT_EXPORT_PASSWORD>
+        <!-- #endif -->
+        <IMPORT_EXPORT_TEMPLATE>CXC Import Template</IMPORT_EXPORT_TEMPLATE>
+        <RESULT_TEMPLATE_NAME>CXC Result Template</RESULT_TEMPLATE_NAME>
+        <EXPORT_TEMPLATE_NAME>CXC Export Template</EXPORT_TEMPLATE_NAME>
+      </ALEGEUS_HEADER>
+      
+
+
+      <ALEGEUS_DATA>
+        <ABG_INTERNAL_TPA_ID>T00916</ABG_INTERNAL_TPA_ID>
+      </ALEGEUS_DATA>
+
+
+      <GEN_ALGCLAIM>
+        <TARGET_INFO>
+          <FILE_NAME>ABG_ALG_Claims_CURRENTDATETIME.mbi</FILE_NAME>
+          <FORMAT>DELIMITED</FORMAT>
+          <SORT_ORDER>EmployerCode, SubscriberId, ClaimNumber, ClaimRecordNum</SORT_ORDER>
+
+        </TARGET_INFO>
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>False</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+      </GEN_ALGCLAIM>
+
+
+      <CXCAUDIT>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ABGToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>alertsqa@cxcnetwork.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+      </CXCAUDIT>
+
+    </Carrier>
+
+    <Carrier Id="HPHC">
+
+      <INSERT_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+      </INSERT_MEDICAL_CLAIM>
+
+
+      <INSERT_PHARMA_CLAIM>
+        <SOURCE_INFO>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>True</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+      </INSERT_PHARMA_CLAIM>
+
+    </Carrier>
+
+
+
+  </TPA>
+</StateParams>

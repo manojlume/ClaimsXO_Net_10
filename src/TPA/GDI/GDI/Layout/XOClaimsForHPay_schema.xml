@@ -1,0 +1,54 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+
+  <Field Name="CXCId" DataType="String"  />
+  <Field Name="CrossoverDate" DataType="String"  />
+
+  <Field Name="TPAId" DataType="String"  />
+  <Field Name="CarrierId" DataType="String"  />
+  <Field Name="Channel" DataType="String"  />
+
+
+  <Field Name="ClaimNumber" DataType="String"  />
+  <Field Name="ServiceLineNumber" DataType="String"  />
+  <Field Name="SourceClaimNumber" DataType="String"  />
+  <Field Name="ServiceDate" DataType="String" />
+  <Field Name="ProcedureCode" DataType="String"  />
+
+
+  <Field Name="SubscriberSSN" DataType="String" />
+  <Field Name="SubscriberFirstName" DataType="String" />
+  <Field Name="SubscriberLastName" DataType="String"  />
+
+  <Field Name="PatientSSN" DataType="String" />
+  <Field Name="PatientFirstName" DataType="String" />
+  <Field Name="PatientMiddleName" DataType="String" />
+  <Field Name="PatientLastName" DataType="String" />
+  <Field Name="RelationshipCode" DataType="String" />
+
+  <Field Name="ProviderChargedAmt" DataType="String" />
+  <Field Name="CarrierAllowedAmt" DataType="String" />
+  <Field Name="CarrierPaidAmt" DataType="String"  />
+  <Field Name="CopayAmt" DataType="String"  />
+  <Field Name="DeductibleAmt" DataType="String"  />
+  <Field Name="CoinsAmt" DataType="String"  />
+  <Field Name="TPAApprovedAmt" DataType="String"  />
+
+  <Field Name="ProviderTaxId" DataType="String"  />
+  <Field Name="ProviderName" DataType="String" />
+  <Field Name="ProviderFirstName" DataType="String" />
+  <Field Name="ProviderLastName" DataType="String" />
+  <Field Name="ProviderAddress1" DataType="String" />
+  <Field Name="ProviderAddress2" DataType="String" />
+  <Field Name="ProviderCity" DataType="String" />
+  <Field Name="ProviderState" DataType="String" />
+  <Field Name="ProviderZip" DataType="String" />
+
+
+  <Field Name="CardNumber" DataType="String"  />
+  <Field Name="PaymentReferenceNumber" DataType="String"  />
+  <Field Name="CardIssuedDate" DataType="String"  />
+  <Field Name="PaymentCanceled" DataType="String"  />
+</Table>
+
+
+

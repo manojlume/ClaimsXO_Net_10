@@ -1,0 +1,16 @@
+<Table Name="ProviderMaster" FileFormat="Delimited" Delimiter="," HasHeaderRow="False">
+  <Field Name="RECORD_ID" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="TPA_ID" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="PROVIDER_NAME" DataType="String" Quoted="false" Length="100"/>
+  <Field Name="PROVIDER_ID" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="ADDRESS_LINE_1" DataType="String" Quoted="false" Length="36"/>
+  <Field Name="ADDRESS_LINE_2" DataType="String" Quoted="false" Length="36"/>
+  <Field Name="PROVIDER_CITY" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="PROVIDER_STATE" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="PROVIDER_ZIP" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="PROVIDER_PHONE" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="PROVIDER_TAX_ID" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="PROVIDER_STATUS" DataType="String" Quoted="false" Length="1"/>
+ </Table>
+
+

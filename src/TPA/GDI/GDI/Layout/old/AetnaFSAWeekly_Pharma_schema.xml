@@ -1,0 +1,30 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false">
+
+  <Field Name="SourceClaimNumber" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="EmployeeSSNNumber" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="MemberRelationshiptoEmployee" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MemberDateOfBirth" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Filler1" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="ClaimCategory" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="OutOfPocketAmount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="DateServiceStarted" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Filler2" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="CreationDate" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="DateProcessed" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Filler3" DataType="String" Quoted="false" Length="80"/>
+  <Field Name="TotalPaidAmount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="AetnaHealthFundTotalPayableAmount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="NonSSNEmployeeId" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="Filler4" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="HierarchyLevel3" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="HierarchyLevel1" DataType="String" Quoted="false" Length="16"/>
+  <Field Name="PatientLastName" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="PatientFirstName" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="MemberLastName" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="MemberFirstName" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="Deductible" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Filler5" DataType="String" Quoted="false" Length="426"/>
+ 
+ </Table>
+
+

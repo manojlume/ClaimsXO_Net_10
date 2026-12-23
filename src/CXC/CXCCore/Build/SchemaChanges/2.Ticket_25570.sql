@@ -1,0 +1,5 @@
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER TABLE Job ALTER COLUMN [Name] nvarchar(100) not null;
+ALTER TABLE Job ALTER COLUMN [Command] nvarchar(100) null;

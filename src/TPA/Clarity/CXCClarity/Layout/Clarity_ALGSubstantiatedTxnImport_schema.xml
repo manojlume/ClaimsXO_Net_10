@@ -1,0 +1,20 @@
+﻿<Table Name="SubstantiatedTransaction" FileFormat="ALG" Delimiter=",">
+  <Header>
+    <Field Name="NUMBER_OF_RECORDS" />
+    <Field Name="IMPORT_EXPORT_PASSWORD" />
+    <Field Name="IMPORT_EXPORT_TEMPLATE" />
+    <Field Name="RESULT_TEMPLATE_NAME" />
+    <Field Name="EXPORT_TEMPLATE_NAME" />
+  </Header>
+
+  <AdjudicatedTransaction>
+    <Field Name="TPAId" DataType="String" Quoted="false"  />
+    <Field Name="SettlementDate" DataType="String" Quoted="false"  />
+    <Field Name="SettlementSequenceNumber" DataType="String" Quoted="false"  />
+    <Field Name="TransactionStatus" DataType="String" Quoted="false"  />
+    <Field Name="IneligibleAmount" DataType="String" Quoted="false"  />
+    <Field Name="DenialCode" DataType="String" Quoted="false"  />
+  </AdjudicatedTransaction>
+</Table>
+
+

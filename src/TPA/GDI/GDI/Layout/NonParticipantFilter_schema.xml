@@ -1,0 +1,18 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true">
+
+  <Field Name="Carrier" DataType="String" Quoted="false"  />
+  <Field Name="Channel" DataType="String" Quoted="false"  />
+  <Field Name="ExternalID" DataType="String" Quoted="false"  />
+
+  <Field Name="EmployeeSSN" DataType="String" Quoted="false"  />
+  <Field Name="EmployeeFirstName" DataType="String" Quoted="false"  />
+  <Field Name="EmployeeLastName" DataType="String" Quoted="false"  />
+  <Field Name="DependantSSN" DataType="String" Quoted="false"  />
+  <Field Name="DependantFirstName" DataType="String" Quoted="false"  />
+  <Field Name="DependantLastName" DataType="String" Quoted="false"  />
+  
+  <Field Name="ExclusionFlag" DataType="String" Quoted="false"  />
+  <Field Name="EmployerName" DataType="String" Quoted="false"  />
+ 
+</Table>
+

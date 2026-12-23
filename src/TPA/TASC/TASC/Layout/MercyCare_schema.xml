@@ -1,0 +1,29 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false">
+  <Field Name="clmid"  DataType="String" Length="20"/> 
+  <Field Name="lineno" DataType="String" Length="2"/> 
+  <Field Name="dedamt" DataType="String" Length="10"/> 
+  <Field Name="copamt" DataType="String" Length="10"/> 
+  <Field Name="coiamt" DataType="String" Length="10"/> 
+  <Field Name="nonamt" DataType="String" Length="10"/> 
+  <Field Name="claamt" DataType="String" Length="10"/> 
+  <Field Name="svcdat" DataType="String" Length="10"/> 
+  <Field Name="npinum" DataType="String" Length="10"/> 
+  <Field Name="provnam" DataType="String" Length="50"/> 
+  <Field Name="adrln1" DataType="String" Length="80"/> 
+  <Field Name="adrln2" DataType="String" Length="80"/> 
+  <Field Name="citycd" DataType="String" Length="38"/> 
+  <Field Name="stacod" DataType="String" Length="2"/> 
+  <Field Name="zipcod" DataType="String" Length="10"/> 
+  <Field Name="socsec" DataType="String" Length="9"/> 
+  <Field Name="fstnam" DataType="String" Length="14"/> 
+  <Field Name="lstnam" DataType="String" Length="20"/> 
+  <Field Name="midnam" DataType="String" Length="1"/> 
+  <Field Name="subsoc" DataType="String" Length="9"/> 
+  <Field Name="subfst" DataType="String" Length="15"/> 
+  <Field Name="sublst" DataType="String" Length="20"/> 
+  <Field Name="submid" DataType="String" Length="1"/>
+  <Field Name="carrgeneratedein" DataType="String" Length="10"/>
+  <Field Name="fednum" DataType="String" Length="9"/>
+</Table>
+
+

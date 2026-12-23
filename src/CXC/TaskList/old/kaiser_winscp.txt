@@ -1,0 +1,7 @@
+option batch on
+option confirm off
+open kaiser
+cd /wmqfte/prod/CXC/data/outbound
+get Alere*.txt
+rm Alere*.txt
+exit

@@ -1,0 +1,2 @@
+-- delete mapping for RecordID field in Alegeus Claims Import file since the data for this field is not pulled from Database
+delete from CXCMap where MapId='ALGClaimsImport' and TableColumnName='ReportType' and ColumnName='ReportID';

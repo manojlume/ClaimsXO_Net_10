@@ -1,0 +1,50 @@
+<Table Name="Participant" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+  
+  <Field  Name="CarrierId" />
+  <Field  Name="ServiceType" />
+  <Field  Name="EIN"  NumberAsText="true"/>
+  <Field  Name="GroupId"  NumberAsText="true"/>
+  <Field  Name="GroupName"  />
+  <Field  Name="TPAParticipantID"  />
+  <Field  Name="ParticipantSSN" NumberAsText="true" />
+  <Field  Name="PatientLastName" />
+  <Field  Name="PatientFirstName" />
+  <Field  Name="PatientMiddleName" />
+  <Field  Name="PatientSuffix" />
+  <Field  Name="PatientSSN" NumberAsText="true"/>
+  <Field  Name="PatientId" />
+  <Field  Name="PatientDOB" />
+  <Field  Name="DependencyCode" />
+  <Field  Name="ClaimNumber" />
+  <Field  Name="ServiceNumber" />
+  <Field  Name="ReimbursementType" />
+  <Field  Name="ServiceDateStart" />
+  <Field  Name="ServiceDateEnd" />
+  <Field  Name="ProcedureCode" />
+  <Field  Name="CrossoverDate" />
+  <Field  Name="TotalPatientLiability" />
+  <Field  Name="AmountCoInsurance" />
+  <Field  Name="AmountDeductible" />
+  <Field  Name="AmountCoPay" />
+  <Field  Name="AmountOverAndBeyond" />
+  <Field  Name="AmountNotCovered" />
+  <Field  Name="AmountCharged" />
+  <Field  Name="AmountAllowed" />
+  <Field  Name="AmountPaid" />
+  <Field  Name="ServiceProviderTaxID" />
+  <Field  Name="ServiceProviderCompName" />
+  <Field  Name="ServiceProviderFirstName" />
+  <Field  Name="ServiceProviderLastName" />
+  <Field  Name="ServiceProviderAddress1" />
+  <Field  Name="ServiceProviderAddress2" />
+  <Field  Name="ServiceProviderCity" />
+  <Field  Name="ServiceProviderState" />
+  <Field  Name="ServiceProviderZip" />
+  <Field  Name="PayTheProvider" />
+  <Field  Name="DisallowedReasonCode" />
+  <Field  Name="CXCId" />
+  
+</Table>
+
+
+

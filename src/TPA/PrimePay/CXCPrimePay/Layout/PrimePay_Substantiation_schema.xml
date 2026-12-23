@@ -1,0 +1,6 @@
+﻿<Table Name="Eligibility" FileFormat="Delimited" Delimiter="," HasHeaderRow="true">
+  <Field Name="EmployerId" DataType="String" /> 
+  <Field Name="EmployerName" DataType="String" />
+  <Field Name="GroupId" DataType="String" />  
+  <Field Name="LastUpdatedDate" DataType="String" />  
+</Table>

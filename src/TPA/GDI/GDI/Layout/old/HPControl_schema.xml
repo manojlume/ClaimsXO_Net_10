@@ -1,0 +1,24 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true">
+<Field Name="Pay_Thru_Date" DataType="DateTime" Quoted="false"  />
+<Field Name="Company" DataType="String" Quoted="true"  />
+<Field Name="Pharmacy_File" DataType="String" Quoted="false"  />
+<Field Name="HPHC_Number" DataType="String" Quoted="false"  />
+<Field Name="PPDB_Number" DataType="String" Quoted="false"  />
+<Field Name="Plan_ID" DataType="String" Quoted="false"  />
+<Field Name="Has_Coinsurance" DataType="String" Quoted="false"  />
+<Field Name="Plan_Is_Based_On_Coinsurance" DataType="String" Quoted="false"  />
+<Field Name="Plan_Is_Based_On_Division" DataType="String" Quoted="false"  />
+<Field Name="SSN_Is_Embedded" DataType="String" Quoted="false"  />
+<Field Name="Plan_Name" DataType="String" Quoted="false"  />
+<Field Name="Plan_Division" DataType="String" Quoted="false"  />
+<Field Name="Filler" DataType="String" Quoted="false"  />
+<Field Name="PPDB_Begin_Date" DataType="DateTime" Quoted="false"  />
+<Field Name="Has_Med_Copay" DataType="String" Quoted="false"  />
+<Field Name="Has_Pharma_Copay" DataType="String" Quoted="false"  />
+<Field Name="Plan_Is_Based_On_Copay" DataType="String" Quoted="false"  />
+<Field Name="Copay_Reduction_Amount" DataType="String" Quoted="false"  />
+<Field Name="Pay_To_Provider" DataType="String" Quoted="false"  />
+<Field Name="Has_Deductible" DataType="String" Quoted="false"  />
+</Table>
+
+

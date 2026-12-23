@@ -1,0 +1,14 @@
+<Table Name="Participant" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false">
+  
+  <Field  Name="PPDBNumber"  Length="8"/>
+  <Field  Name="EmployeeID"  Length="9"/>
+  <Field  Name="PlanType"  Length="1"/>
+  <Field  Name="FSATransactionCode"  Length="3"/>
+  <Field  Name="FromDate"  Length="8"/>
+  <Field  Name="RequestedAmount"  Length="11" Justification="right"/>
+  <Field  Name="ClaimDescription"  Length="20"/>
+  <Field  Name="ClaimReleaseFlag" Length="1" />
+     
+</Table>
+
+

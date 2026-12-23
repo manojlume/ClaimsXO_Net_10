@@ -1,0 +1,30 @@
+﻿<Table Name="Participant" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+
+  <Field  Name="Reason" />
+  <Field  Name="EIN" />
+  <Field  Name="Channel" />
+  <Field  Name="EmployeeFirstName" />
+  <Field  Name="EmployeeLastName" />
+  <Field  Name="EmployeeSSN" />
+  <Field  Name="PatientFirstName" />
+  <Field  Name="PatientLastName" />
+  <Field  Name="PatientSSN" />
+  <Field  Name="ClaimNumber" />
+  <Field  Name="ServiceLineNumber" />
+  <Field  Name="AdjustmentNumber" />
+  <Field  Name="ReimbursementType" />  
+  <Field  Name="ServiceFromDate" />
+  <Field  Name="ServiceEndDate" />
+  <Field  Name="Copay" />
+  <Field  Name="Deductible" />
+  <Field  Name="Coins" />
+  <Field  Name="ProviderName" />
+  <Field  Name="CrossoverDate" />
+  <Field  Name="FileName" />  
+  <Field  Name="Carrier" />
+  <Field  Name="CXCId" />
+
+</Table>
+
+
+

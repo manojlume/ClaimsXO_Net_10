@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Executors>
+
+  <TPA Id="ABG">
+
+    <Carrier Id="Default">
+     
+      <State>
+        <INSERT_EMPLOYER_PLAN>CXC.ABG.StateExecutor.Implementation.InsertEmployerPlanState, CXCCore.dll</INSERT_EMPLOYER_PLAN>
+        <Validate_Claim>CXC.ABG.StateExecutor.Implementation.ValidateClaimState, CXCABG.dll</Validate_Claim>
+        <GEN_ALGCLAIM>CXC.ABG.StateExecutor.Implementation.GenerateALGClaimState, CXCABG.dll</GEN_ALGCLAIM>
+        <Update_PostAgg>CXC.ABG.StateExecutor.Implementation.UpdateClaimPostAggregateState, CXCABG.dll</Update_PostAgg>
+        <GEN_MANUALCLAIM>CXC.ABG.StateExecutor.Implementation.GenerateManualClaimState, CXCABG.dll</GEN_MANUALCLAIM>
+        <GEN_MANUAL_ADJUSTMENT_CLAIM>CXC.ABG.StateExecutor.Implementation.GenerateManualAdjustmentClaimState, ABG.dll</GEN_MANUAL_ADJUSTMENT_CLAIM>
+        <METRIC_UPDATE>CXCCore.StateExecutor.Implementation.UpdateMetricState, CXCCore.dll</METRIC_UPDATE>
+      </State>
+      
+    </Carrier>
+
+    <Carrier Id="HPHC">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.ABG.StateExecutor.Implementation.InsertHPMedicalClaimState, CXCABG.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.ABG.StateExecutor.Implementation.InsertHPPharmaClaimState, CXCABG.dll</INSERT_PHARMA_CLAIM>
+        
+      </State>
+
+    </Carrier>
+
+
+
+
+  </TPA>
+
+
+
+</Executors>

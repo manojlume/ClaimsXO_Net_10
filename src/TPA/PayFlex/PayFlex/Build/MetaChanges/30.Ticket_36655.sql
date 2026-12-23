@@ -1,0 +1,2 @@
+﻿update LifeCycle set [Pattern] = 'PF_PayFlex_*_HCSC-CC.psv' where CycleId = 'PayFlexHCSC_ClaimIns' and CycleStateSeq = '1'
+update LifeCycle set [Pattern] = 'PF_PayFlex_*_HCSC-CC.psv' where CycleId = 'PayFlexHCSC_ClaimIns' and CycleStateSeq = '3'

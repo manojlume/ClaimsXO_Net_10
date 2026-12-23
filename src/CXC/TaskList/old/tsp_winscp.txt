@@ -1,0 +1,8 @@
+option batch on
+option confirm off
+open TSP
+cd to_cxc
+cd gat
+get *.csv
+rm *.csv
+exit

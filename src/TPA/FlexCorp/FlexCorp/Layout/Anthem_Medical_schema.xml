@@ -1,0 +1,64 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="false">
+  <Field Name="SUB_ID" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="DEP_ID" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="BRTH_DT" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="GNDR_CD" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="REL_CD" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="PROD_TYP_CD" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="CLM_TYP" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="CLM_ID" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="LINE_NBR" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="ADJ_NBR" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="ADJ_TYP" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="BILL_TYP" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="PRIM_DIAG_CD" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="SEC_DIAG_CD" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="PROC_CD_IND" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="PROC_CD_1" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="PROC_CD_MOD_1" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="PLACE_SERV_CD" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="Filler" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="PD_DT" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="SERV_STRT_DT" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="SERV_END_DT" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="DISCHRG_STAT" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="PROV_TAX_ID" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="ZIP2_CD" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="Filler" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="PROV_TYP" DataType="String" Quoted="false" Length="17"/>
+  <Field Name="IN_OUT_NTWK_IND" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="CAP_SERV_IND" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="SERV_PD_AMT" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="COPAY_REDUC_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="DEDUC_REDUC_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="COINS_REDUC_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="MED_IND" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="GRP_ID" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="SUBGRP_ID" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="DEPT_NBR" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="PKG_NBR" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="PERSONID" DataType="String" Quoted="false" Length="42"/>
+  <Field Name="COB_REDUC_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="COB_CD" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="EMP_BRTH_DT" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="EMP_GNDR_CD" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="RATE_STRUC_CD" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="EMP_ZIP_CD" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="BILL_CHRG_AMT" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="EXCL_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="EXCL_RSN_CD" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="UNDISC_COV_AMT" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="DISC_COV_AMT" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="TRTRY_DIAG_CD" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="PCP_IND" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="PCP_TAX_ID" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="PCP_ZIP2_CD" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="F_PLACE_SERV_CD" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="PROC_CD_2" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="PROC_IND_2" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="PROVSPEC" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="SERV_QTY" DataType="String" Quoted="false" Length="9"/>
+
+</Table>
+
+

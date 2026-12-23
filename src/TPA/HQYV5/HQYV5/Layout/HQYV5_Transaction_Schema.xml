@@ -1,0 +1,16 @@
+﻿<Table Name="Transaction" FileFormat="Delimited" Delimiter="|" HasHeaderRow="false">
+  <Field Name="ClaimId" DataType="String" Quoted="false"  />
+  <Field Name="TransactionId" DataType="String" Quoted="false"  />
+  <Field Name="ServiceDate" DataType="String" Quoted="false"  />
+  <Field Name="TransactionDate" DataType="String" Quoted="false"  />
+  <Field Name="Amount" DataType="String" Quoted="false"  />
+  <Field Name="ProviderName" DataType="String" Quoted="false"  />
+  <Field Name="SubsriberSSN" DataType="String" Quoted="false"  />
+  <Field Name="ParticipantId" DataType="String" Quoted="false"  />
+  <Field Name="ParticipantFirstName" DataType="String" Quoted="false"  />
+  <Field Name="ParticipantMiddleInitial" DataType="String" Quoted="false"  />
+  <Field Name="ParticipantLastName" DataType="String" Quoted="false"  />
+  <Field Name="Channel" DataType="String" Quoted="false"  />
+  <Field Name="EmployerId" DataType="String" Quoted="false"  />
+  <Field Name="EmployerName" DataType="String" Quoted="false"  />
+</Table>

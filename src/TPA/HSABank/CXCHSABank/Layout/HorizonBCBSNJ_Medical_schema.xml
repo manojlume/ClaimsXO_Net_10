@@ -1,0 +1,17 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false" DateFormat="yyyyMMdd">
+
+	<Field Name="MainGroup" DataType="String" Length="5"/>
+	<Field Name="SubscriberID" DataType="String" Length="9"/>
+	<Field Name="Filler" DataType="String" Length="3"/>
+	<Field Name="DateOfService" DataType="DateTime" Length="8"/>
+	<Field Name="ClaimID" DataType="String" Length="14"/>
+	<Field Name="Copay" DataType="String" Length="9"/>
+	<Field Name="Coinsurance" DataType="String" Length="9"/>
+	<Field Name="Deductible" DataType="String" Length="9"/>
+	<Field Name="TotalMemberLiability" DataType="String" Length="9"/>
+	<Field Name="SubscriberSSN" DataType="String" Length="9"/>
+	<Field Name="PatientName" DataType="String" Length="20"/>
+	<Field Name="ProcedureCode" DataType="String" Length="5"/>
+	<Field Name="ProviderName" DataType="String" Length="30"/>
+
+</Table>

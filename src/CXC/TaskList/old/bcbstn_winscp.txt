@@ -1,0 +1,7 @@
+option batch on
+option confirm off
+open TASC1@mftsftp.bcbst.com
+cd Outbox
+get *.txt
+rm *.txt
+exit

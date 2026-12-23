@@ -1,0 +1,13 @@
+option batch on
+option confirm off
+open CXCShare@filetransfer.primepay.com
+
+lcd \ftp\PrimePay\fromCXC\alegeus
+cd "To PrimePay\alegeus"
+put *.mbi
+
+lcd \ftp\PrimePay\fromCXC\manual
+cd ..\manual
+put *.csv
+
+exit

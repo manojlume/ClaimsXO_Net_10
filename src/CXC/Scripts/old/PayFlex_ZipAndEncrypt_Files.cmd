@@ -1,0 +1,4 @@
+
+call PayFlex_ZipAndEncrypt_SubstantiatedTransactions.cmd
+
+call PayFlex_ZipAndEncrypt_ManualFiles.cmd

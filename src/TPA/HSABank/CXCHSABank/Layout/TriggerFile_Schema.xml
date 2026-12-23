@@ -1,0 +1,16 @@
+﻿<Table Name="TriggerFile" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false" DateFormat="yyMMdd">
+	<Field Name="FSAXSSN" DataType="String" Length="9"/>
+	<Field Name="FSAXEffectiveYear" DataType="String" Length="2"/>
+	<Field Name="FSAXGroupNumber" DataType="String" Length="6"/>
+	<Field Name="FSAXSectionNumber" DataType="String" Length="4"/>
+	<Field Name="FSAXLastName" DataType="String" Length="20"/>
+	<Field Name="FSAXFirstName" DataType="String" Length="15"/>
+	<Field Name="FSAXMiddleInitial" DataType="String" Length="1"/>
+	<Field Name="FSAXEOBEffectiveDate" DataType="Date" Length="6"/>
+	<Field Name="FSAXEOBStopDate" DataType="Date" Length="6"/>
+	<Field Name="FSAXBenEndDate" DataType="Date" Length="6"/>
+	<Field Name="FSAXDirectory" DataType="String" Length="2"/>
+	<Field Name="FSAXSystemCode" DataType="String" Length="1"/>
+	<Field Name="FSAXFiller" DataType="String" Length="16"/>
+	<Field Name="FSAXDLC" DataType="String" Length="6"/>
+</Table>

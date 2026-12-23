@@ -1,0 +1,21 @@
+﻿<Table Name="DebitCardTransaction" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" DateFormat="MM/dd/yyyy">
+
+	<Field Name="ClaimId" DataType="String" Quoted="false"  />
+	<Field Name="TransactionId" DataType="String" Quoted="false"  />
+	<Field Name="DateOfService" DataType="DateTime" Quoted="false"  />
+	<Field Name="TransactionDate" DataType="DateTime" Quoted="false"  />
+	<Field Name="Amount" DataType="String" Quoted="false"  />
+	<Field Name="ReceipStatus" DataType="String" Quoted="false"  />
+	<Field Name="ProviderName" DataType="String" Quoted="false"  />
+	<Field Name="ParticipantSSN" DataType="String" Quoted="false"  />
+	<Field Name="ParticipantId" DataType="String" Quoted="false"  />
+	<Field Name="ParticipantFirstName" DataType="String" Quoted="false"  />
+	<Field Name="ParticipantMI" DataType="String" Quoted="false"  />
+	<Field Name="ParticipantLastName" DataType="String" Quoted="false"  />
+	<Field Name="Channel" DataType="String" Quoted="false"  />
+	<Field Name="EmployerId" DataType="String" Quoted="false"  />
+	<Field Name="EmployerName" DataType="String" Quoted="false"  />
+
+
+
+</Table>

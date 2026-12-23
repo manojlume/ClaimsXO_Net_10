@@ -1,0 +1,40 @@
+<Table Name="Claim" FileFormat="FixedWidth"  HasHeaderRow="true" HasTrailerRow="true">
+
+
+
+  <Field Name="FSA-DTL-SUBS-SSN" DataType="String" Length="9"/>
+  <Field Name="FSA-DTL-EE-LAST-NM" DataType="String" Length="15"/>
+  <Field Name="FSA-DTL-EE-FIRST-NM" DataType="String" Length="20"/>
+  <Field Name="FSA-DTL-MBR-FIRST-NM" DataType="String" Length="10"/>
+  <Field Name="FSA-DTL-MBR-RELATION-CD" DataType="String" Length="2"/>
+  <Field Name="FSA-DTL-MBR-DOB" DataType="String" Length="8"/>
+  <Field Name="FSA-DTL-MBR-IDCARD-ID" DataType="String" Length="20"/>
+  <Field Name="FSA-DTL-SERVICE-FROM" DataType="String" Length="8"/>
+  <Field Name="FSA-DTL-SERVICE-TO" DataType="String" Length="8"/>
+  <Field Name="FSA-DTL-CAUSE-SERV-CODE" DataType="String" Length="5"/>
+  <Field Name="FSA-DTL-COPAY-AMT" DataType="String" Length="13"/>
+  <Field Name="FSA-DTL-DEDUCT-AMT" DataType="String" Length="13"/>
+  <Field Name="FSA-DTL-COINS-AMT" DataType="String" Length="13"/>
+  <Field Name="FSA-DTL-CUST-NBR" DataType="String" Length="7"/>
+  <Field Name="FSA-DTL-CARRIER-CLM-NBR" DataType="String" Length="15"/>
+  <Field Name="FSA-DTL-CLM-LINE-NBR" DataType="String" Length="3"/>
+  <Field Name="FSA-DTL-UCR-AMT" DataType="String" Length="13"/>
+  <Field Name="FSA-DTL-MBR-RESP-AMT" DataType="String" Length="13"/>
+  <Field Name="FSA-DTL-PROV-TAX-ID" DataType="String" Length="10"/>
+  <Field Name="FSA-DTL-PROV-NAME" DataType="String" Length="60"/>
+  <Field Name="FSA-DTL-PROV-ADDR-LINE1" DataType="String" Length="32"/>
+  <Field Name="FSA-DTL-PROV-ADDR-LINE2" DataType="String" Length="32"/>
+  <Field Name="FSA-DTL-PROV-CITY" DataType="String" Length="30"/>
+  <Field Name="FSA-DTL-PROV-STATE" DataType="String" Length="2"/>
+  <Field Name="FSA-DTL-PROV-ZIP" DataType="String" Length="9"/>
+  <Field Name="FSA-DTL-PROV-PHONE" DataType="String" Length="10"/>
+  <Field Name="FSA-KC-MTV-SEQ-NBR" DataType="String" Length="3"/>
+  <Field Name="FSA-KC-MBR-LAST-NAME" DataType="String" Length="20"/>
+  <Field Name="FILLER" DataType="String" Length="17"/>
+         
+         
+         
+
+</Table>
+
+

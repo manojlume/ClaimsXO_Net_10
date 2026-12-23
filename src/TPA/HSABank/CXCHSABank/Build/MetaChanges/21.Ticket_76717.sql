@@ -1,0 +1,1 @@
+﻿update CXCMap set TableColumnName='EmployerCode' where MapId='HSABankEligibilityFilter' and ColumnName='EmployerId'

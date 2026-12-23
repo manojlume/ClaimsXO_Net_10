@@ -1,0 +1,35 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true">
+
+  <Field Name="EmployeeSSN" DataType="String" Length="9"/>
+  <Field Name="EmployeeID" DataType="String" Length="9"/>
+  <Field Name="EmployeeFirstName" DataType="String" Length="30"/>
+  <Field Name="EmployeeLastName" DataType="String" Length="30"/>
+  <Field Name="PatientSSN" DataType="String" Length="9"/>
+  <Field Name="PatientFirstName" DataType="String" Length="30"/>
+  <Field Name="PatientLastName" DataType="String" Length="30"/>
+  <Field Name="RelationshipToEmployeeCode" DataType="String" Length="2"/>
+  <Field Name="EmployerID" DataType="String" Length="20"/>
+  <Field Name="ClaimNumber" DataType="String" Length="15"/>
+  <Field Name="ServiceLineNumber" DataType="String" Length="2"/>
+  <Field Name="AdjustmentType" DataType="String" Length="2"/>
+  <Field Name="ServiceBeginDate" DataType="String" Length="10"/>
+  <Field Name="ServiceEndDate" DataType="String" Length="10"/>
+  <Field Name="CopayAmount" DataType="String" Length="20"/>
+  <Field Name="DeductibleAmount" DataType="String" Length="20"/>
+  <Field Name="CoinsuranceAmount" DataType="String" Length="20"/>
+  <Field Name="TotalOutOfPocketAmount" DataType="String" Length="20"/>
+  <Field Name="FSAOnlyAmount" DataType="String" Length="20"/>
+  <Field Name="Channel" DataType="String" Length="1"/>
+  <Field Name="ProviderFacilityName" DataType="String" Length="30"/>
+  <Field Name="ProviderFirstName" DataType="String" Length="30"/>
+  <Field Name="ProviderLastName" DataType="String" Length="30"/>
+  <Field Name="ProviderTaxID" DataType="String" Length="9"/>
+  <Field Name="ProviderAddress1" DataType="String" Length="30"/>
+  <Field Name="ProviderAddress2" DataType="String" Length="30"/>
+  <Field Name="ProviderCity" DataType="String" Length="30"/>
+  <Field Name="ProviderState" DataType="String" Length="2"/>
+  <Field Name="ProviderZip" DataType="String" Length="10"/>
+  <Field Name="ProcedureCode" DataType="String" Length="10"/>
+  <Field Name="ExpenseTypeId" DataType="String" Length="10"/>
+
+</Table>

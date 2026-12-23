@@ -1,0 +1,16 @@
+1) 1) Geetha - on 04/17/2012 - applied the patch that fixed the issue reading xlsx with multiple spreadsheet
+
+
+2) Geetha - on 04/17/2012 - applied the patch for issue with datetime & currency because they were getting converted to the other - in
+Enum.cs
+ExcelBinaryReader.cs
+ExcelOpenXmlReader.cs
+Helpers.cs
+XlsBiffFormatString.cs
+XlsBiffRecord.cs
+XlsWorkboolGlobals.cs
+
+
+3) Geetha - on 04/17/2012 - fixed the cast error in - ExcelOpenXmlReader.cs
+
+4) Geetha - on 01/19/2016 - upgraded to VS2013 solution and .Net 4.5.2 framework

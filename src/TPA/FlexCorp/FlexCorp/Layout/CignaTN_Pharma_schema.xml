@@ -1,0 +1,88 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false">
+  <Field Name="MBR_NO" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="SUB_SSN" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="FIRST NAME OF INSURED" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="LAST NAME OF INSURED" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="PAT_DOB" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="PAT_SEX" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="RX_ACCT_NUM" DataType="String" Quoted="false" Length="7"/>
+  <Field Name="FILL_DT" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="NDC_NUM" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="NDC_GENRC_IND" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="NDC_PRODT_IND" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="DEA_NUM" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="FRMLRY_IND" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="RX_REFILL_NO" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="DISP_IND" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MAIL" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="METRC_QTY" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="DAYS_SUP_QTY" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="COPAY_AMT" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="COINS_AMT" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="DEDCT_APPLD_AMT" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="TOT_PD_AMT" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="CLM_NUM" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="PAID_DT" DataType="String" Quoted="false" Length="10"/>
+
+
+  <!-- Old Layout-->
+  <!--<Table Name="Claim" FileFormat="Delimited" Delimiter="  " HasHeaderRow="false" HasTrailerRow="false">
+   
+  <Field Name="MBR_NO" DataType="String" Quoted="false" />
+  <Field Name="EMP_ID" DataType="String" Quoted="false" />
+  <Field Name="SEX_CD" DataType="String" Quoted="false" />
+  <Field Name="RELTN_CD" DataType="String" Quoted="false" />
+  <Field Name="FILL_DT" DataType="String" Quoted="false" /> 
+  <Field Name="CUST_NUM" DataType="String" Quoted="false" />
+  <Field Name="CLNT_NUM" DataType="String" Quoted="false" />
+  <Field Name="RX_ACCT_NUM" DataType="String" Quoted="false" />
+  <Field Name="BRNCH_CD" DataType="String" Quoted="false" />
+  <Field Name="PLAN_OF_BEN" DataType="String" Quoted="false" />
+  <Field Name="NT_ID" DataType="String" Quoted="false" />
+  <Field Name="STE_CD" DataType="String" Quoted="false" />
+  <Field Name="ACCT_NUM" DataType="String" Quoted="false" />
+  <Field Name="SUB_ACCT_NUM" DataType="String" Quoted="false" />
+  <Field Name="HMO_CD" DataType="String" Quoted="false" />
+  <Field Name="NABP_PHARMCY_NUM" DataType="String" Quoted="false" />
+  <Field Name="NDC_NUM" DataType="String" Quoted="false" />
+  <Field Name="NDC_GENRC_IND" DataType="String" Quoted="false" />
+  <Field Name="NDC_PRODT_IND" DataType="String" Quoted="false" />
+  <Field Name="DISP_IND" DataType="String" Quoted="false" />
+  <Field Name="METRC_QTY" DataType="String" Quoted="false" />
+  <Field Name="DAYS_SUP_QTY" DataType="String" Quoted="false" />
+  <Field Name="BRND_NM" DataType="String" Quoted="false" />
+  <Field Name="FRMLRY_IND" DataType="String" Quoted="false" />
+  <Field Name="LABEL_NM" DataType="String" Quoted="false" />
+  <Field Name="MANUFCTR_NM" DataType="String" Quoted="false" />
+  <Field Name="GENRC_THRPDC_CLSS" DataType="String" Quoted="false" />
+  <Field Name="AWP_INGRD_CST_AMT" DataType="String" Quoted="false" />
+  <Field Name="INGRD_CST_AMT" DataType="String" Quoted="false" />
+  <Field Name="DISP_FEE_AMT" DataType="String" Quoted="false" />
+  <Field Name="SALES_TAX_AMT" DataType="String" Quoted="false" />
+  <Field Name="COPAY_AMT" DataType="String" Quoted="false" />
+  <Field Name="DEDCT_APPLD_AMT" DataType="String" Quoted="false" />
+  <Field Name="ACT_MAC_DIF_AMT" DataType="String" Quoted="false" />
+  <Field Name="TOT_PD_AMT" DataType="String" Quoted="false" />
+  <Field Name="UNC_AMT" DataType="String" Quoted="false" />
+  <Field Name="ADJCD" DataType="String" Quoted="false" />
+  <Field Name="CLM_NUM" DataType="String" Quoted="false" />
+  <Field Name="COINSAMT" DataType="String" Quoted="false" />
+  <Field Name="PATDOB" DataType="String" Quoted="false" />
+  <Field Name="PAID_DT" DataType="String" Quoted="false" />
+  <Field Name="OUT_OF_NETWRK_IND" DataType="String" Quoted="false" />
+  <Field Name="REC_SRC_FLG" DataType="String" Quoted="false" />
+  <Field Name="PRESC_PHYSN_ID" DataType="String" Quoted="false" />
+  <Field Name="MAIL" DataType="String" Quoted="false" />
+  <Field Name="RX_REFLL_NO" DataType="String" Quoted="false" />
+  <Field Name="ZIP CODE" DataType="String" Quoted="false" />
+  <Field Name="PREAUTH_SFX" DataType="String" Quoted="false" />
+  <Field Name="MEMBER AGE" DataType="String" Quoted="false" />
+  <Field Name="FIRST NAME OF INSURED" DataType="String" Quoted="false" />
+  <Field Name="LAST NAME OF INSURED" DataType="String" Quoted="false" />
+  <Field Name="PRICE_SOURCE" DataType="String" Quoted="false" />
+ -->
+  
+  
+</Table>
+
+

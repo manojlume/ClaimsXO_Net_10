@@ -1,0 +1,5 @@
+﻿<Table Name="GroupMap" FileFormat="Delimited" Delimiter="," HasHeaderRow="true">
+  <Field Name="CarrierId" DataType="String" Quoted="false"  />
+  <Field Name="EIN" DataType="String" Quoted="false"  />
+  <Field Name="GroupId" DataType="String" Quoted="false"  />
+</Table>

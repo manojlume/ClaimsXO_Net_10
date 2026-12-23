@@ -1,0 +1,33 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="false" DateFormat="MMddyyyy">
+
+  <Field Name="ClaimNumber" DataType="String" Length="50"/>
+  <Field Name="MemberID" DataType="String" Length="70"/>
+  <Field Name="GroupNumber" DataType="String" Length="55"/>
+  <Field Name="GroupName" DataType="String" Length="60"/>
+  <Field Name="PlanVariationCode" DataType="String" Length="8"/>
+  <Field Name="SubscriberSSN" DataType="String" Length="9"/>
+  <Field Name="MemberDependentCode" DataType="String" Length="2"/>
+  <Field Name="MemberDateofBirth" DataType="DateTime" Length="8"/>
+  <Field Name="MemberFirstName" DataType="String" Length="30"/>
+  <Field Name="MemberLastName" DataType="String" Length="30"/>
+  <Field Name="SubscriberFirstName" DataType="String" Length="30"/>
+  <Field Name="SubscriberLastName" DataType="String" Length="30"/>
+  <Field Name="StartingDateofService" DataType="DateTime" Length="8"/>
+  <Field Name="EndingDateofService" DataType="DateTime" Length="8"/>
+  <Field Name="PaidDate" DataType="DateTime" Length="8"/>
+  <Field Name="ProviderName" DataType="String" Length="60"/>
+  <Field Name="ProviderAddress1" DataType="String" Length="60"/>
+  <Field Name="ProviderAddress2" DataType="String" Length="60"/>
+  <Field Name="ProviderCity" DataType="String" Length="50"/>
+  <Field Name="ProviderState" DataType="String" Length="2"/>
+  <Field Name="ProviderZIPCode" DataType="String" Length="5"/>
+  <Field Name="DeductibleAmount" DataType="String" Length="14"/>
+  <Field Name="CopaymentAmount" DataType="String" Length="14"/>
+  <Field Name="CoinsuranceAmount" DataType="String" Length="14"/>
+  <Field Name="ClaimType" DataType="String" Length="10"/>
+  <Field Name="ProviderNPI" DataType="String" Length="10"/>
+  <Field Name="PatientAccountNumber" DataType="String" Length="20"/>
+  <Field Name="OriginalorAdjustedClaim" DataType="String" Length="3"/>
+  <Field Name="CoordinationofBenefitsFlag" DataType="String" Length="1"/>
+
+</Table>

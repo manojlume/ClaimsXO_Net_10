@@ -1,0 +1,18 @@
+ClaimsXO
+========================
+1. Manually create empty database
+2. Run Initial_XO_Db_Schema.sql
+3. Run Initial_ClaimsXO_Db_Meta.sql
+4. Run ChangeLog_ClaimsXO_Meta.sql
+
+
+SubstantiationXO (For All TPAs)
+========================
+1. Manually create empty WIP database
+2. Run Initial_XO_Db_Schema.sql on wip db
+3. Run Initial_SubstantiationXO_Db_Meta.sql on wip db(Only for PayFlex) 
+4. Run ChangeLog_SubstantiationXO_Meta.sql for wip db (Only for PayFlex) 
+5. Manually create empty Portal database
+6. Run Initial_ST_Portal_Db_Schema.sql on portal db (So no entry is required for schema changes in changelog table) 
+7. Manually run the latest meta on portal db (Only for PayFlex)
+

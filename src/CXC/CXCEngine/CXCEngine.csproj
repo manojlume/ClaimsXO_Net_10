@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutputPath></OutputPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	<EnableDefaultItems>false</EnableDefaultItems>
+	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+	<GenerateDependencyFile>true</GenerateDependencyFile>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="log4net">
+      <HintPath>..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="core.cs" />
+    <Compile Include="Model\FileInstance.cs" />
+    <Compile Include="Model\FileLifeCycle.cs" />
+    <Compile Include="Model\StateExecutor.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Enterprise\Implementation\FileKarmaHandler.cs" />
+    <Compile Include="Enterprise\Implementation\FileKarma.cs" />
+    <Compile Include="Enterprise\Implementation\FileLifeCycleData.cs" />
+    <Compile Include="Enterprise\Interface\IFileLifeCycleData.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ClassLibrary1\CXCSecurity.csproj" />
+    <ProjectReference Include="..\CXCDataAccess\CXCDataAccess.csproj" />
+    <ProjectReference Include="..\CXCCore\CXCCore.csproj" />
+    <ProjectReference Include="..\CXCNotifier\CXCNotifier.csproj" />
+    <ProjectReference Include="..\CXCScheduler\CXCScheduler.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\cxclog.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Configuration.Configurationmanager" Version="10.0.8" />
+  </ItemGroup>
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="rmdir $(TargetDir)\config&#xD;&#xA;mkdir $(TargetDir)\config&#xD;&#xA;rmdir $(TargetDir)\sqls&#xD;&#xA;mkdir $(TargetDir)\sqls&#xD;&#xA;rmdir $(TargetDir)\templates&#xD;&#xA;mkdir $(TargetDir)\templates&#xD;&#xA;exit 0" />
+  </Target>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="copy $(ProjectDir)..\ClassLibrary1\Config\*.xml $(TargetDir)\config\&#xD;&#xA;copy $(ProjectDir)..\CXCDataAccess\Config\*.xml $(TargetDir)\config\&#xD;&#xA;copy $(ProjectDir)..\CXCNotifier\Config\*.xml $(TargetDir)\config\&#xD;&#xA;copy $(ProjectDir)..\CXCArchiver\Config\*.xml $(TargetDir)\config\&#xD;&#xA;copy $(ProjectDir)..\CXCFaxer\Config\*.xml $(TargetDir)\config\&#xD;&#xA;copy $(ProjectDir)Config\*.xml $(TargetDir)\config\&#xD;&#xA;&#xD;&#xA;copy $(ProjectDir)..\CXCCore\Config\*.xml $(TargetDir)\config\&#xD;&#xA;copy $(ProjectDir)..\CXCCore\sqls\*.*  $(TargetDir)\sqls\&#xD;&#xA;copy $(ProjectDir)..\CXCCore\Templates\*.txt $(TargetDir)\templates\&#xD;&#xA;" />
+  </Target>
+  
+</Project>

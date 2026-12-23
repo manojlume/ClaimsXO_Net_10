@@ -1,0 +1,18 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true">
+<Field Name="EIN" DataType="String" Quoted="false" Length="9"/>
+<Field Name="EmployeeSSN" DataType="String" Quoted="false" Length="9"/>
+<Field Name="TransactionCode" DataType="String" Quoted="false" Length="3"/>
+<Field Name="ServiceDateStart" DataType="String" Quoted="false" Length="8"/>
+<Field Name="ServiceDateEnd" DataType="String" Quoted="false" Length="8"/>
+<Field Name="RequestedAmount" DataType="String" Quoted="false" Length="10"/>
+<Field Name="ClaimNumber" DataType="String" Quoted="false" Length="13"/>
+<Field Name="ProviderNumber" DataType="String" Quoted="false" Length="15"/>
+<Field Name="ClaimantSSN" DataType="String" Quoted="false" Length="9"/>
+<Field Name="ClaimantFirstName" DataType="String" Quoted="false" Length="25"/>
+<Field Name="ClaimantMiddleInitial" DataType="String" Quoted="false" Length="1"/>
+<Field Name="ClaimantLastName" DataType="String" Quoted="false" Length="50"/>
+<Field Name="CarrierID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="ProviderName" DataType="String" Quoted="false" Length="30"/>
+<Field Name="ServiceType" DataType="String" Quoted="false" Length="3"/>
+<Field Name="ReimbursementType" DataType="String" Quoted="false" Length="1"/>
+</Table>

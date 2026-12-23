@@ -1,0 +1,11 @@
+<Table Name="Eligibility" FileFormat="Delimited" Delimiter="," HasHeaderRow="true">
+  <Field Name="ExternalID" DataType="String" Quoted="false"  />
+  <Field Name="EmployeeSSN" DataType="String" Quoted="false"  />
+  <Field Name="EmployeeFirstName" DataType="String" Quoted="false"  />
+  <Field Name="EmployeeLastName" DataType="String" Quoted="false"  />
+  <Field Name="DependantSSN" DataType="String" Quoted="false"  />
+  <Field Name="DependantFirstName" DataType="String" Quoted="false"  />
+  <Field Name="DependantLastName" DataType="String" Quoted="false"  />  
+  <Field Name="CoverageType" DataType="String" Quoted="false"  />
+</Table>
+

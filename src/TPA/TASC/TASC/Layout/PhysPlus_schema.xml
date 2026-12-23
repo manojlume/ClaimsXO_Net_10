@@ -1,0 +1,32 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="|" HasHeaderRow="true">
+
+  <Field Name="Channel" DataType="String" />
+  <Field Name="EmployerTaxID" DataType="String" />
+  <Field Name="SubscriberSSN" DataType="String" />
+  <Field Name="SubscriberMemberID" DataType="String" />
+  <Field Name="PatientFirstName" DataType="String" />
+  <Field Name="PatientMiddleName" DataType="String" />
+  <Field Name="PatientLastName" DataType="String" />
+  <Field Name="RelationshipCode" DataType="String" />
+  <Field Name="DateofService" DataType="String" />
+  <Field Name="ClaimNumber" DataType="String" />
+  <Field Name="ClaimLineNumber" DataType="String" />
+  <Field Name="ReimbursementType" DataType="String" />
+  <Field Name="Copay" DataType="String" />
+  <Field Name="Deductible" DataType="String" />
+  <Field Name="Coins" DataType="String" />
+  <Field Name="ProviderTaxID" DataType="String" />
+  <Field Name="ProviderName" DataType="String" />
+  <Field Name="ProviderAddress1" DataType="String" />
+  <Field Name="ProviderAddress2" DataType="String" />
+  <Field Name="ProviderCity" DataType="String" />
+  <Field Name="ProviderState" DataType="String" />
+  <Field Name="ProviderZip" DataType="String" />
+  <Field Name="PayTheProvider" DataType="String" />
+  <Field Name="Location" DataType="String" />
+  <Field Name="InNetwork" DataType="String" />
+  <Field Name="ProcedureCode" DataType="String" />
+
+</Table>
+
+

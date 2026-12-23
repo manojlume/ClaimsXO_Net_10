@@ -1,0 +1,39 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="true" DateFormat="yyyyMMdd">
+
+	<Field Name="EmployeeAgreementNumber" DataType="String" Length="9"/>
+	<Field Name="GroupNumber" DataType="String" Length="20"/>
+	<Field Name="ClientNumber" DataType="String" Length="8"/>
+	<Field Name="Filler1" DataType="String" Length="12"/>
+	<Field Name="ContractHolderLastName" DataType="String" Length="30"/>
+	<Field Name="ContractHolderFirstName" DataType="String" Length="20"/>
+	<Field Name="ClaimNumber" DataType="String" Length="15"/>
+	<Field Name="FinalizationDate" DataType="DateTime" Length="8"/>
+	<Field Name="Filler2" DataType="String" Length="15"/>
+	<Field Name="ProcessStatusCode" DataType="String" Length="1"/>
+	<Field Name="Filler3" DataType="String" Length="1"/>
+	<Field Name="AdjustmentDate" DataType="String" Length="8"/>
+	<Field Name="PatientLastName" DataType="String" Length="30"/>
+	<Field Name="PatientFirstName" DataType="String" Length="20"/>
+	<Field Name="ClaimType" DataType="String" Length="3"/>
+	<Field Name="FromDate" DataType="DateTime" Length="8"/>
+	<Field Name="ThroughDate" DataType="DateTime" Length="8"/>
+	<Field Name="NameOfPerformingProvider" DataType="String" Length="40"/>
+	<Field Name="TotalSubmittedCharges" DataType="String" Length="8"/>
+	<Field Name="AllowedAmount" DataType="String" Length="8"/>
+	<Field Name="COBAmount" DataType="String" Length="8"/>
+	<Field Name="DeductibleAmount" DataType="String" Length="8"/>
+	<Field Name="CoInsuranceCoPay" DataType="String" Length="8"/>
+	<Field Name="Payment" DataType="String" Length="8"/>
+	<Field Name="Filler4" DataType="String" Length="8"/>
+	<Field Name="PatientBirthDate" DataType="String" Length="8"/>
+	<Field Name="LineNumber" DataType="String" Length="4"/>
+	<Field Name="BillingProviderName" DataType="String" Length="86"/>
+	<Field Name="BillingProviderAddress1" DataType="String" Length="56"/>
+	<Field Name="BillingProviderAddress2" DataType="String" Length="56"/>
+	<Field Name="BillingProviderCity" DataType="String" Length="32"/>
+	<Field Name="BillingProviderState" DataType="String" Length="2"/>
+	<Field Name="Filler5" DataType="String" Length="3"/>
+	<Field Name="BillingProviderZip" DataType="String" Length="5"/>
+	<Field Name="Filler6" DataType="String" Length="36"/>
+
+</Table>

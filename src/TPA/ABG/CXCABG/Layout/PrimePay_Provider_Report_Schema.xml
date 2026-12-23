@@ -1,0 +1,30 @@
+﻿<Table Name="ProviderMaster" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+
+  <Meta HasHeaderRow="true" />
+  <Header>
+    <Field Name="RECORD_ID" />
+    <Field Name="NUMBER_OF_RECORDS" />
+    <Field Name="IMPORT_EXPORT_PASSWORD" />
+    <Field Name="IMPORT_EXPORT_TEMPLATE" />
+    <Field Name="RESULT_TEMPLATE_NAME" />
+    <Field Name="EXPORT_TEMPLATE_NAME" />
+  </Header>
+  
+  <Field  Name="RecordID" />
+  <Field  Name="TPAID" />
+  <Field  Name="NewProviderFlag" />
+  <Field  Name="Provider_Id" />
+  <Field  Name="ProviderName" />
+  <Field  Name="Address1" />
+  <Field  Name="Address2" />
+  <Field  Name="ProviderCity" />
+  <Field  Name="ProviderState" />
+  <Field  Name="ProviderZip" />
+  <Field  Name="ProviderPhone" />
+  <Field  Name="ProviderTaxId" />
+  <Field  Name="RecordTrackingNumber" />
+
+</Table>
+
+
+

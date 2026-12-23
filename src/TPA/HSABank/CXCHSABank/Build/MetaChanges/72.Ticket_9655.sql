@@ -1,0 +1,1 @@
+﻿INSERT INTO CXCMap (MapId, TableColumnName, ColumnName) Values('HSAB_AnthemVisionClaim','ClaimRecordNum','ClaimLineNumber');

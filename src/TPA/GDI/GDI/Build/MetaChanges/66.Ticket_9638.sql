@@ -1,0 +1,1 @@
+update CXCMap set ColumnName='Adjustment_Type' where MapId='UltraBenefitsMedicalClaim' and TableColumnName='ReimbursementType' and ColumnName='AdjustmentType'

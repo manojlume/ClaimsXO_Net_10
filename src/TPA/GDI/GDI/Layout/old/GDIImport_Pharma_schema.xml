@@ -1,0 +1,25 @@
+<Table Name="Participant" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false">
+ 
+  <Field  Name="Employee_SSN" Length="9" />
+  <Field  Name="Claimant_First_Name" Length="20" />
+  <Field  Name="Claimant_SSN"  Length="9" />
+  <Field  Name="PPDB_Number" Length="14" />
+  <Field  Name="Claim_Number" Length="16" />
+  <Field  Name="Claim_Type" Length="2" />
+  <Field  Name="Originating_Claim_Number" Length="16" />
+  <Field  Name="From_Date" Length="8" />
+  <Field  Name="Thru_Date" Length="8" />
+  <Field  Name="Claim_Amount" Length="20" Justification="right"/>
+  <Field  Name="Provider_Or_Pharmacy_Name" Length="40" />
+  <Field  Name="Adjustment_Type" Length="2" />
+  <Field  Name="File_Date" Length="8" />
+  
+  <Field  Name="Filler" Length="2" />
+  <Field  Name="Full_Claim_Number" Length="10" />
+  <Field  Name="Filler2" Length="24" />
+  
+  
+   
+</Table>
+
+

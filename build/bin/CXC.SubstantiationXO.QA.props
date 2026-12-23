@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup>
+
+
+    <!-- Path related settings -->
+    <!-- Specify the root directory to create msbuild script folder structure -->
+	<RootDir>H:\WorkArea\STXO\QA\PayFlex\PayFlexSubstantiation\QA</RootDir>
+    <!--For local database backup use $(RootDir)\Backup\Database, for remote backup, specify the full path -->
+    <BackupDirForDatabase>$(RootDir)\Backup\Database</BackupDirForDatabase>
+    <!--For local database backup use $(RootDir)\Backup\Destination, for remote backup, specify the full path -->
+    <BackupDirForDestination>$(RootDir)\Backup\Destination</BackupDirForDestination>
+    <!-- Specify the path to copy build code on server -->
+    <DestinationDir>H:\WorkArea\STXO\QA\PayFlex\PayFlexSubstantiation\PayFlexQAServer</DestinationDir>
+    <!-- Specify the path to push files on secondary target server -->
+    <DestinationDirOnSecondaryTargetServer>H:\WorkArea\ClaimsXO\QA\QAServerClaimsXO</DestinationDirOnSecondaryTargetServer>
+    <!-- Specify the path to copy build code on server -->
+    <DestinationDirForSubstantiationDbExtract>H:\WorkArea\STXO\QA\PayFlex\PayFlexSubstantiation\PayFlexDbExtractServer</DestinationDirForSubstantiationDbExtract>
+
+
+    <!-- Backup related settings-->
+    <!--Set value true to take source code backup else false -->
+    <BackupSourceCode>false</BackupSourceCode>
+    <!--Set value true to take database backup else false -->
+    <BackupDatabase>true</BackupDatabase>
+    <!--Set value true to take dbDeploy database backup else false -->
+    <BackupDbDeployDatabase>true</BackupDbDeployDatabase>
+    <!--Set value true to take PreBuild destination backup else false -->
+    <BackupPreBuildDestination>false</BackupPreBuildDestination>
+    
+
+
+    <!-- Git related settings (GitHub) -->
+	<GitRepositoryURL>https://github.com/manojlume/ClaimsXO_MsbuildTest</GitRepositoryURL>
+    <!-- To download source code from Git, set value to true else false -->
+    <DownloadSourceCodeFromGit>true</DownloadSourceCodeFromGit>
+    <!--Set value true to overwrite source code if any changes else false -->
+    <ForceSourceOverwrite>false</ForceSourceOverwrite>
+    <!--Set value true to check in assembly version change back to Git else set false -->
+    <CheckInAssemblyInfo>false</CheckInAssemblyInfo>
+    <!--Set value true to create Git tag for this build -->
+    <CreateGitTag>false</CreateGitTag>
+
+
+    <!-- Compilation related settings-->
+    <!-- To build CXC Engine solution, set value to true -->
+    <BuildCXCEngine>true</BuildCXCEngine>
+    <!-- To build PayFlex solution, set value to true -->
+    <BuildPayFlex>true</BuildPayFlex>
+    <!-- To build DbExtract solution, set value to true -->
+    <BuildSubstantiationDbExtract>true</BuildSubstantiationDbExtract>
+    <!--Specify assembly build number needs to set (e.g. 2016.10.01.0) -->
+    <AssemblyBuildNumber></AssemblyBuildNumber>
+
+
+    <!--  Build workflow related settings-->
+    <!--Set value to onlypush to push build  on destination-->
+    <!--Set value to onlybuild to just build  on deployment -->
+    <!--Set value to empty to execute normal msbuild workflow, Build & Push -->
+    <!--Set value to back to onlybuild if build is pushed and want to push another build for other application else it will complete msbuild with dbDeploy warning messages-->
+    <OnlyBuildOrOnlyPush></OnlyBuildOrOnlyPush>
+    <OnlyBuildOrOnlyPushForDbExtract></OnlyBuildOrOnlyPushForDbExtract>
+    <!-- Set value true to push files on secondary target server else false -->
+    <PushFilesToSecondaryTargetServer>false</PushFilesToSecondaryTargetServer>
+    <!-- Set value true to copy pdb files else false -->
+    <CopyPdbFiles>true</CopyPdbFiles>
+    
+
+    <!--SqlServer related settings -->
+    <!--Set value to true, if windows authentication required-->
+    <IsSqlWindowsAuthentication>true</IsSqlWindowsAuthentication>
+    <!--Specify Sql server Version e.g. 2008, 2012 or 2014 -->
+    <SqlServerVersionOnBuildBox>2014</SqlServerVersionOnBuildBox>
+    <!--Specify Sql server name-->
+    <SqlServerName>rZp0kB9oQaFXCmEKzzycAO6ww/ShH7ZcuqAo0/DMoNo=</SqlServerName>
+    <!--Specify sql user name, if IsSqlWindowsAuthentication flag value is false, else keep empty -->
+    <SqlServerUserName></SqlServerUserName>
+    <!--Specify sql password, if IsSqlWindowsAuthentication flag value is false, else keep empty  -->
+    <SqlServerPassword></SqlServerPassword>
+    <!--specify database name -->
+    <ApplicationDatabaseName>CkYVQe4alj4ETZ+aYdOBsA==</ApplicationDatabaseName>
+    <ApplicationDbExtractDatabaseName>lcjtyRT2kZJKeigtSTG+LM1KK21YJ0ISPNN2IamyC/I=</ApplicationDbExtractDatabaseName>
+    <DbDeployDatabaseName>57cNwGWN9W5zPXWgCvZDARG9bvJUWPVtbessEnOQKmo=</DbDeployDatabaseName>
+    <DatabaseChangeLogTableName>ChangeLog</DatabaseChangeLogTableName>
+    <DatabaseChangeLogTableNameForDataExtract>DbExtract_ChangeLog</DatabaseChangeLogTableNameForDataExtract>
+
+
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,1 @@
+﻿insert into flag (Name,Type, TPAId, [Desc], AppliesTo) Values ('PROVNODISC', 'Manual', 'GDI', 'Does not have Tax ID of a Discounted Provider', 'Claim'); 

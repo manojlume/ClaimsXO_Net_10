@@ -1,0 +1,1 @@
+﻿update LifeCycle set CycleState='UPDATECLAIM_POSTAGG' where CycleId='GDI_ClaimAgg' and CycleState='UpdateClaim_PostAgg' and TPAId='GDI'

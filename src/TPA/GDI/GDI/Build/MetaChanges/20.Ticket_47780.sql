@@ -1,0 +1,1 @@
+﻿insert into Flag values('INVLH1CODE', 'Manual', 'GDI', 'EmployerCode not in Eligibility filter', 'Claim');

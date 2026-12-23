@@ -1,0 +1,34 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false" >
+  <Field Name="Essn" DataType="String"/>
+  <Field Name="Cert" DataType="String"/>
+  <Field Name="Employee_First_Name" DataType="String"/>
+  <Field Name="Employee_Last_Name" DataType="String"/>
+  <Field Name="Patient_SSN" DataType="String"/>
+  <Field Name="Dep_First_Name" DataType="String"/>
+  <Field Name="Dep_Last_Name" DataType="String"/>
+  <Field Name="Relationship" DataType="String"/>
+  <Field Name="Group_Nbr" DataType="String"/>
+  <Field Name="Claim" DataType="String"/>
+  <Field Name="Service_Line" DataType="String"/>
+  <Field Name="Adjustment_Type" DataType="String"/>
+  <Field Name="Service_From" DataType="String"/>
+  <Field Name="Service_Thru" DataType="String"/>
+  <Field Name="Total_Copay" DataType="String"/>
+  <Field Name="Total_Deduct" DataType="String"/>
+  <Field Name="Total_Coinsurance" DataType="String"/>
+  <Field Name="Total_Patient_Resp" DataType="String"/>
+  <Field Name="Product" DataType="String"/>
+  <Field Name="Office_Name" DataType="String"/>
+  <Field Name="Provider_First_Name" DataType="String"/>
+  <Field Name="Provider_Last_Name" DataType="String"/>
+  <Field Name="Taxid" DataType="String"/>
+  <Field Name="Addr1" DataType="String"/>
+  <Field Name="Addr2" DataType="String"/>
+  <Field Name="City" DataType="String"/>
+  <Field Name="State" DataType="String"/>
+  <Field Name="Zip" DataType="String"/>
+  <Field Name="S1proc" DataType="String"/>
+  <Field Name="In_Out_Network" DataType="String"/>
+</Table>
+
+

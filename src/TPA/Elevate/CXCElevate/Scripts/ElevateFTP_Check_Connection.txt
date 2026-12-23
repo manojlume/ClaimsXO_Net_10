@@ -1,0 +1,4 @@
+option batch on
+option confirm off
+open %CXC_ELEVATE_FTP_CONNECTION%
+exit

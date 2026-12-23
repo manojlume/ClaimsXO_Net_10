@@ -1,0 +1,115 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false">
+  
+  <!-- NEw Layout-->
+  <Field Name="MBR_NUM" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="SUB_SSN" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="PAT_FRST_NM" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="PAT_LAST_NM" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="PAT_DOB" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="PAT_SEX" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MIDSU_ACCT_NUM" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="PROV_ID" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="PROVCITY" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="PRV_ADDR1" DataType="String" Quoted="false" Length="35"/>
+  <Field Name="PRV_ADDR2" DataType="String" Quoted="false" Length="35"/>
+  <Field Name="PROV_NM" DataType="String" Quoted="false" Length="65"/>
+  <Field Name="PROV_ST" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="PROV_ZIP" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="PROVSPEC" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="DED_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="PAY_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="COPAY" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="COINS_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="SVC_TY" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="COB_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="DIAG_CD1" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="DIAG_CD2" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="DIAG_CD3" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="SVC_DT" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="CLAIM_ID" DataType="String" Quoted="false" Length="16"/>
+  <Field Name="LN_NUM" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="CLM_RECV_DT" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="PD_DT" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="PROC_TY" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="LOC_CD" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="PROC_CD" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="MIDSU_PROC_MDFR_CD" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="SVC_UNIT_CNT" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="END_DT" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="MEDICARE" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="ENCNTR_IND" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="ADMIT_DT" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="HOSP_DAYS_CNT" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="DISCHRG_STAT_CD" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="DRG_CD" DataType="String" Quoted="false" Length="3"/>
+         
+         <!-- Old Layout-->
+  <!--<Table Name="Claim" FileFormat="Delimited" Delimiter="  " HasHeaderRow="false" HasTrailerRow="false">
+  
+  <Field Name="EMP_ID" DataType="String" Quoted="false" />
+  <Field Name="AGE_AMT" DataType="Double" Quoted="false" />
+  <Field Name="PAT_SEX" DataType="String" Quoted="false" />
+  <Field Name="PAT_FRST_NM" DataType="String" Quoted="false" />
+  <Field Name="PAT_LAST_NM" DataType="String" Quoted="false" />
+  <Field Name="MBR_NUM" DataType="Date" Quoted="false" />
+  <Field Name="PROV_ID" DataType="String" Quoted="false" />
+  <Field Name="PROVCITY" DataType="String" Quoted="false" />
+  <Field Name="PRV_ADDR1" DataType="String=" Quoted="false=" />
+  <Field Name="PROV_NM" DataType="String" Quoted="false" />
+  <Field Name="PROV_ST" DataType="String" Quoted="false" />
+  <Field Name="PROV_ZIP" DataType="String" Quoted="false" />
+  <Field Name="CHRG_AMT" DataType="Double" Quoted="false" />
+  <Field Name="NOT_COV" DataType="Double" Quoted="false" />
+  <Field Name="DED_AMT" DataType="Double" Quoted="false" />
+  <Field Name="PAY_AMT" DataType="Double" Quoted="false" />
+  <Field Name="COPAY" DataType="Double" Quoted="false" />
+  <Field Name="COINS_AMT" DataType="Double" Quoted="false" />
+  <Field Name="SVC_PROV_TY" DataType="String" Quoted="false" />
+  <Field Name="SVC_TY" DataType="String" Quoted="false" />
+  <Field Name="COB_AMT" DataType="Double" Quoted="false" />
+  <Field Name="SAV_AMT" DataType="Double" Quoted="false" />
+  <Field Name="COV_AMT" DataType="Double" Quoted="false" />
+  <Field Name="DIAG_CD1" DataType="String" Quoted="false" />
+  <Field Name="DIAG_CD2" DataType="String" Quoted="false" />
+  <Field Name="SVC_DT" DataType="Date" Quoted="false" />
+  <Field Name="NT_IND" DataType="String" Quoted="false" />
+  <Field Name="CLAIM_ID" DataType="String" Quoted="false" />
+  <Field Name="PD_DT" DataType="Date" Quoted="false" />
+  <Field Name="RMK_CD" DataType="String" Quoted="false" />
+  <Field Name="PROC_TY" DataType="String" Quoted="false" />
+  <Field Name="SUBSCRBR_ZIP_CD" DataType="String" Quoted="false" />
+  <Field Name="SUBSCRBR_STAT_CD" DataType="String" Quoted="false" />
+  <Field Name="LOC_CD" DataType="String" Quoted="false" />
+  <Field Name="PROC_CD" DataType="String" Quoted="false" />
+  <Field Name="BEN_PLAN_CD" DataType="String" Quoted="false" />
+  <Field Name="BRANCH" DataType="String" Quoted="false" />
+  <Field Name="ACCT_TY" DataType="String" Quoted="false" />
+  <Field Name="ACCT_SUBTY" DataType="String" Quoted="false" />
+  <Field Name="ACCT_SUBTY2" DataType="String" Quoted="false" />
+  <Field Name="PROVSPEC" DataType="String" Quoted="false" />
+  <Field Name="PART_IND" DataType="String" Quoted="false" />
+  <Field Name="ALWD_AMT" DataType="Double" Quoted="false" />
+  <Field Name="NUM_SERV" DataType="Double" Quoted="false" />
+  <Field Name="END_DT" DataType="Date" Quoted="false" />
+  <Field Name="MIDSU_PROC_MDFR_CD" DataType="String" Quoted="false" />
+  <Field Name="CONFMT_IND" DataType="String" Quoted="false" />
+  <Field Name="PAT_REL" DataType="String" Quoted="false" />
+  <Field Name="MIDSU_ACCT_NUM" DataType="String" Quoted="false" />
+  <Field Name="BRTH_DT" DataType="Date" Quoted="false" />
+  <Field Name="HMO_CD" DataType="String" Quoted="false" />
+  <Field Name="NT_ID" DataType="String" Quoted="false" />
+  <Field Name="MEM_STATE" DataType="String" Quoted="false" />
+  <Field Name="MEDICARE" DataType="String" Quoted="false" />
+  <Field Name="SRC_SYS" DataType="String" Quoted="false" />
+  <Field Name="MDC_CAT" DataType="String" Quoted="false" />
+  <Field Name="SAV_RSN_CD" DataType="String" Quoted="false" />
+  <Field Name="ENCNTR_IND" DataType="String" Quoted="false" />
+  <Field Name="RNC_IND" DataType="String" Quoted="false" />
+  <Field Name="ADMIT_DT" DataType="Date" Quoted="false" />
+  <Field Name="HOSP_DAYS_CNT" DataType="Double" Quoted="false" />
+  <Field Name="DRG_CD" DataType="String" Quoted="false" />
+  <Field Name="DISCHRG_STAT_CD" DataType="String" Quoted="false" />-->
+
+</Table>
+
+

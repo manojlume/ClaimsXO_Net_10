@@ -1,0 +1,49 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false">
+
+  <Field Name="SourceClaimNumber" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="EmployeeSSNNumber" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="MemberRelationshiptoEmployee" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MemberDateOfBirth" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Filler1" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="ClaimCategory" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="Filler2" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="DateServiceStarted" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="DateServiceStopped" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="CreationDate" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="DateProcessed" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="CopayAmount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="DeductibleAmount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Coinsurance" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="SavingsRCAmount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="FSAEligibleNotCoveredAmount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="SavingsCOB" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="CoveredOrAllowedAmount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="BenefitsPayableAmount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="TotalPaidAmount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="AetnaHealthFundTotalPayableAmount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="NonSSNEmployeeId" DataType="String" Quoted="false" Length="22"/>
+  <Field Name="HierarchyLevel3" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="PatientFirstName" DataType="String" Quoted="false" Length="25"/>
+  <Field Name="PatientLastName" DataType="String" Quoted="false" Length="35"/>
+  <Field Name="ServicingProviderFirstName" DataType="String" Quoted="false" Length="25"/>
+  <Field Name="ServicingProviderLastName" DataType="String" Quoted="false" Length="50"/>
+  <Field Name="ServicingProviderTaxIdNumber" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="HierarchyLevel5" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="HierarchyLevel6" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="AdjustmentIndicator" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="ServicingProviderIdentificationNumber" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Filler3" DataType="String" Quoted="false" Length="208"/>
+
+  <Field Name="PSUniqueId" DataType="String" Quoted="false" Length="16"/>
+  <Field Name="ProviderAddress" DataType="String" Quoted="false" Length="35"/>
+  <Field Name="ProviderCity" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="ProviderState" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="ProviderZipCode" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="Payee" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MemberLastName" DataType="String" Quoted="false" Length="35"/>
+  <Field Name="MemberFirstName" DataType="String" Quoted="false" Length="25"/>
+  <Field Name="Filler4" DataType="String" Quoted="false" Length="58"/>
+ 
+ </Table>
+
+

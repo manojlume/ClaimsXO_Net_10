@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Executors>
+
+ 
+
+  <TPA Id="TSP">
+
+      <Carrier Id="Default">
+        <State>
+          <CXCAUDIT>CXC.TSP.StateExecutor.Implementation.AuditState, CXCTSP.dll</CXCAUDIT>
+        </State>  
+      </Carrier>
+
+
+
+    <Carrier Id="Humana">
+      <State>
+        <INSERT_ELIG>CXC.TSP.StateExecutor.Implementation.InsertHumanaEligState, CXCTSP.dll</INSERT_ELIG>
+        <GEN_ELIG>CXC.TSP.StateExecutor.Implementation.GenerateHumanaEligState, CXCTSP.dll</GEN_ELIG>
+      </State>
+    </Carrier>
+
+
+
+    <Carrier Id="MetLife">
+      <State>
+        <INSERT_ELIG>CXC.TSP.StateExecutor.Implementation.InsertMetLifeEligState, CXCTSP.dll</INSERT_ELIG>
+        <GEN_ELIG>CXC.TSP.StateExecutor.Implementation.GenerateMetLifeEligState, CXCTSP.dll</GEN_ELIG>
+      </State>
+    </Carrier>
+
+
+
+    <Carrier Id="UHC">
+      <State>
+        <INSERT_ELIG>CXC.TSP.StateExecutor.Implementation.InsertUHCEligState, CXCTSP.dll</INSERT_ELIG>
+        <GEN_ELIG>CXC.TSP.StateExecutor.Implementation.GenerateUHCEligState, CXCTSP.dll</GEN_ELIG>
+      </State>
+    </Carrier>
+
+
+    <Carrier Id="ExpressScripts">
+      <State>
+        <INSERT_ELIG>CXC.TSP.StateExecutor.Implementation.InsertExpressScriptsEligState, CXCTSP.dll</INSERT_ELIG>
+        <GEN_ELIG>CXC.TSP.StateExecutor.Implementation.GenerateExpressScriptsEligState, CXCTSP.dll</GEN_ELIG>
+      </State>
+    </Carrier>
+
+  </TPA>
+
+
+ 
+</Executors>

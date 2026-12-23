@@ -1,0 +1,84 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="|" HasHeaderRow="false" DateFormat="yyyy-MM-dd" Skipandcontinuetonextrowonerror="True" SkipOnErrorThreshold="20">
+
+  <Field Name="TRADING_PARTNER_CODE" DataType="String"/>
+  <Field Name="PAYER_ID" DataType="String"/>
+  <Field Name="PAYER_NAME" DataType="String"/>
+  <Field Name="GROUP_ID" DataType="String"/>
+  <Field Name="GROUP_NAME" DataType="String"/>
+  <Field Name="MEMBER_LAST_NAME" DataType="String"/>
+  <Field Name="MEMBER_FIRST_NAME" DataType="String"/>
+  <Field Name="MEMBER_MID" DataType="String"/>
+  <Field Name="MEMBER_PREFIX" DataType="String"/>
+  <Field Name="MEMBER_SUFFIX" DataType="String"/>
+  <Field Name="MEMBER_NUMBER_TYPE" DataType="String"/>
+  <Field Name="MEMBER_ID" DataType="String"/>
+  <Field Name="MEMBER_ADDRESS_1" DataType="String"/>
+  <Field Name="MEMBER_ADDRESS_2" DataType="String" />
+  <Field Name="MEMBER_CITY" DataType="String" />
+  <Field Name="MEMBER_STATE" DataType="String" />
+  <Field Name="MEMBER_ZIPCODE" DataType="String" />
+  <Field Name="MEMBER_DOB" DataType="String" />
+  <Field Name="MEMBER_SEX" DataType="String" />
+  <Field Name="PATIENT_FIRST_NAME" DataType="String" />
+  <Field Name="PATIENT_MID" DataType="String"/>
+  <Field Name="PATIENT_PREFIX" DataType="String"/>
+  <Field Name="PATIENT_SUFFIX" DataType="String"/>
+  <Field Name="MI" DataType="String" />
+  <Field Name="PATIENT_ID" DataType="String"/>
+  <Field Name="PATIENT_ADDRESS_1" DataType="String" />
+  <Field Name="PATIENT_ADDRESS_2" DataType="String" />
+  <Field Name="PATIENT_CITY" DataType="String" />
+  <Field Name="PATIENT_STATE" DataType="String" />
+  <Field Name="PATIENT_ZIPCODE" DataType="String" />
+  <Field Name="PATIENT_DOB" DataType="String" />
+  <Field Name="PATIENT_SEX" DataType="String"  />
+  <Field Name="BILLTO_PROVIDER_FACILITY_NAME" DataType="String" />
+  <Field Name="BILLTO_PROVIDER_LAST_NAME" DataType="String"/>
+  <Field Name="BILLTO_PROVIDER_FIRST_NAME" DataType="String"  />
+  <Field Name="BILLTO_PROVIDER_MID" DataType="String"/>
+  <Field Name="BILLTO_PROVIDER_PREFIX" DataType="String"/>
+  <Field Name="BILLTO_PROVIDER_SUFFIX" DataType="String"/>
+  <Field Name="BILLTO_PROVIDER_ID_NPI" DataType="String" />
+  <Field Name="BILLTO_PROVIDER_FTIN" DataType="String"/>
+  <Field Name="BILLTO_ADDRESS_1" DataType="String"/>
+  <Field Name="BILLTO_ADDRESS_2" DataType="String" />
+  <Field Name="BILLTO_CITY" DataType="String" />
+  <Field Name="BILLTO_STATE" DataType="String" />
+  <Field Name="BILLTO_ZIPCODE" DataType="String" />
+  <Field Name="BILLTO_ABA" DataType="String" />
+  <Field Name="BILLTO_ACCOUNT" DataType="String" />
+  <Field Name="PAYTO_PROVIDER_FACILITY_NAME" DataType="String" />
+  <Field Name="PAYTO_PROVIDER_LAST_NAME" DataType="String" />
+  <Field Name="PAYTO_PROVIDER_FIRST_NAME" DataType="String" />
+  <Field Name="PAYTO_PROVIDER_MID" DataType="String" />
+  <Field Name="PAYTO_PROVIDER_PREFIX" DataType="String"/>
+  <Field Name="PAYTO_PROVIDER_SUFFIX" DataType="String" />
+  <Field Name="PAYTO_PROVIDER_ID_NPI" DataType="String" />
+  <Field Name="PAYTO_PROVIDER_FTIN" DataType="String" />
+  <Field Name="PAYTO_ADDRESS_1" DataType="String" />
+  <Field Name="PAYTO_ADDRESS_2" DataType="String" />
+  <Field Name="PAYTO_CITY" DataType="String" />
+  <Field Name="PAYTO_STATE" DataType="String" />
+  <Field Name="PAYTO_ABA" DataType="String" />
+  <Field Name="PAYTO_ACCOUNT" DataType="String"/>
+  <Field Name="CLAIM_NUMBER" DataType="String"/>
+  <Field Name="CLAIM_TYPE" DataType="String"/>
+  <Field Name="BEGIN_DATE_OF_SERVICE" DataType="DateTime" IsRequired="True" />
+  <Field Name="END_DATE_OF_SERVICE" DataType="DateTime"/>
+  <Field Name="ADJUDICTED" DataType="DateTime"/>
+  <Field Name="ORIGINAL_CLAIM_NUMBER" DataType="String"/>
+  <Field Name="ADJUSTMENT_INDICATOR" DataType="String" />
+  <Field Name="PROCEDURE_CODE" DataType="String"/>
+  <Field Name="TREATMENT_CODE" DataType="String"/>
+  <Field Name="DRUG_CODE" DataType="String" />
+  <Field Name="DRUG_NAME" DataType="String"/>
+  <Field Name="CHARGED_AMT" DataType="Double"/>
+  <Field Name="NEGOTIATED_RATE_AMT" DataType="Double" />
+  <Field Name="BENEFITS_PAID_AMT" DataType="Double"/>
+  <Field Name="PATIENT_RESPONSIBILITY_AMT" DataType="Double"/>
+  <Field Name="COPAY_AMT" DataType="Double" />
+  <Field Name="DEDUCTIBLE_AMT" DataType="Double" />
+  <Field Name="COINSURANCE_AMT" DataType="Double" />
+
+
+</Table>

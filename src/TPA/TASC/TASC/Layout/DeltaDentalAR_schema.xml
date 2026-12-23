@@ -1,0 +1,19 @@
+<Table Name="Claim" FileFormat="Delimited" HasHeaderRow="true">
+
+  <Field Name="SUBSCRIBER_SSN" DataType="String" Quoted="false" />
+  <Field Name="CLIENT_NUM" DataType="String" Quoted="false" />
+  <Field Name="RELATIONSHIP_CODE" DataType="String" Quoted="false" />
+  <Field Name="SUBSCRIBER_LAST_NAME" DataType="String" Quoted="false" />
+  <Field Name="SUBSCRIBER_FIRST_NAME" DataType="String" Quoted="false" />
+  <Field Name="PERSON_LAST_NAME" DataType="String" Quoted="false" />
+  <Field Name="PERSON_FIRST_NAME" DataType="String" Quoted="false" />
+  <Field Name="CLAIM_NUM" DataType="String" Quoted="false" />
+  <Field Name="CLAIM_TYPE" DataType="String" Quoted="false" />
+  <Field Name="SERVICE_LINE#" DataType="String" Quoted="false" />
+  <Field Name="CHECK_ISSUE_DATE" DataType="String" Quoted="false" />
+  <Field Name="SERVICE_DATE" DataType="String" Quoted="false" />
+  <Field Name="PROCEDURE_CODE" DataType="String" Quoted="false" />
+  <Field Name="PATIENT_PAY_NET_AMT" DataType="String" Quoted="false" />
+  
+</Table>
+

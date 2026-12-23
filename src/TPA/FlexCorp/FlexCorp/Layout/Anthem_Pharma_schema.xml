@@ -1,0 +1,45 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="false">
+  
+  <Field Name="SUB_ID" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="DEP_ID" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="EMP_ZIP_CD" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="BRTH_DT" DataType="Date" Quoted="false" Length="8"/>
+  <Field Name="GNDR_CD" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="REL_CD" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="PROV_ID" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="PHAR_ID" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="ZIP2_CD" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="FILL_DT" DataType="Date" Quoted="false" Length="8"/>
+  <Field Name="PD_DT" DataType="Date" Quoted="false" Length="8"/>
+  <Field Name="Filler1" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="DAY_SUPL_CNT" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="NATL_DRUG_CD" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="MAIL_ORDER_CD" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="GNRC_BRND_CD" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="DSPNS_AS_WRT_CD" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="REFL_IND" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="INGRD_COST_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="DSPNS_FEE_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="SALE_TAX_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="COINS_REDUC_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="DEDUC_REDUC_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="COPAY_REDUC_AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="SERV_PD_AMT" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="PROD_TYP_CD" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="CLM_TYP" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="Filler2" DataType="String" Quoted="false" Length="7"/>
+  <Field Name="MED_IND" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="GRP_ID" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="SUBGRP_ID" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="DEPT_NBR" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="PKG_NBR" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="PERSONID" DataType="String" Quoted="false" Length="42"/>
+  <Field Name="FRMRLY_CD" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="CLAIMID" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="REFL_NBR" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="QTY_DSPNS_CNT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="PRSCRP_ID" DataType="String" Quoted="false" Length="10"/>
+         
+</Table>
+
+

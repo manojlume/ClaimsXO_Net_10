@@ -1,0 +1,13 @@
+<Table Name="Pharma" FileFormat="FixedWidth" HasHeaderRow="false">
+	<Field Name="RECORD_TYPE" DataType="String" Quoted="false" Length="1"/>
+	<Field Name="MEMBER_NUMBER" DataType="String" Quoted="false" Length="12"/>
+	<Field Name="ESI_ADJUD_NBR" DataType="String" Quoted="false" Length="15"/>
+	<Field Name="FILLER1" DataType="String" Quoted="false" Length="10"/>
+	<Field Name="DT_FILLED" DataType="String" Quoted="false" Length="8"/>
+	<Field Name="DEDUCT_AMT" DataType="String" Quoted="false" Length="14"/>
+	<Field Name="COPAY_COINS_AMT" DataType="String" Quoted="false" Length="14"/>
+	<Field Name="MAIL_ORDER_INDICATOR" DataType="String" Quoted="false" Length="1"/>
+	<Field Name="PRESCRIPTION_NBR" DataType="String" Quoted="false" Length="12"/>
+	<Field Name="CLAIM_TYPE" DataType="String" Quoted="false" Length="1"/>
+	<Field Name="FILLER2" DataType="String" Quoted="false" Length="212"/>
+</Table>

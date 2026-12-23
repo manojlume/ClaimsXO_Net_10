@@ -1,0 +1,9 @@
+option batch on
+option confirm off
+open %CXC_TPA_FTP_CONNECTION%
+
+put %CXC_TPA_CXCFTP_FOLDER%\fromCXC\manual\*.csv "/fromCXC/manual/"
+
+put %CXC_TPA_CXCFTP_FOLDER%\fromCXC\transactions\*.csv "/fromCXC/transactions/"
+
+exit

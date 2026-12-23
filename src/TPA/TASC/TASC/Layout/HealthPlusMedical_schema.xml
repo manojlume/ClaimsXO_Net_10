@@ -1,0 +1,59 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true"  HasTrailerRow="true">
+
+  <Field Name="Claim_Number" DataType="String" Quoted="false" Length="16"/>
+  <Field Name="Contract_Number" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="Member_Suffix" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="Subscriber_SSN" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Claim_Class" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="TPA_Name" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="TPA_Code" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="Admission_Date" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Service_Begin_Date" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Service_End_Date" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Claim_Type" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Procedure_Code" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="Procedure_Code_Description" DataType="String" Quoted="false" Length="50"/>
+  <Field Name="Procedure_Code_2" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="Procedure_Code_Description_2" DataType="String" Quoted="false" Length="50"/>
+  <Field Name="Location" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="Group_Name" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="Group_Number" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="Group_Suffix" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="Patient_Date_Of_Birth" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Patient_Gender" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="Patient_First_Name" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="Patient_Last_Name" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="Relationship_Code" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="Provider_NPI_number" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="Provider_Fed_Tax_ID" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Provider_Name" DataType="String" Quoted="false" Length="36"/>
+  <Field Name="Provider_Status" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="Default_Provider_Info" DataType="String" Quoted="false" Length="128"/>
+  <Field Name="Payto_Provider_Address1" DataType="String" Quoted="false" Length="36"/>
+  <Field Name="Payto_Provider_Address2" DataType="String" Quoted="false" Length="36"/>
+  <Field Name="Payto_Provider_City" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="Payto_Provider_State" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="Payto_Provider_Zip_Code" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Payto_Provider_Phone_Number" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="Member_Provider_Account_Number" DataType="String" Quoted="false" Length="18"/>
+  <Field Name="Subscriber_First_Name" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="Subscriber_Last_Name" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="Subscriber_Full_Address" DataType="String" Quoted="false" Length="108"/>
+  <Field Name="Type_Of_Service_Description" DataType="String" Quoted="false" Length="50"/>
+  <Field Name="Network_Indicator" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="Payment_Date" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Diagnosis_Codes" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="Total_Charged_Amount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Calculated_Plan_Paid_Amount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Plan_Paid_Amount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Benefit_Rejected_Amount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Rejected_Amount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Deductible_Amount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Copayment_Amount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Coinsurance_Amount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Approved_Amount" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Other_Info" DataType="String" Quoted="false" Length="482"/>
+ 
+</Table>
+
+

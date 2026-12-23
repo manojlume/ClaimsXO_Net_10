@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Executors>
+ 
+  <TPA Id="Clarity">
+
+      <Carrier Id="Default">
+        <State>
+          <INSERT_ELIGIBILITY_FILTER>CXC.Clarity.StateExecutor.Implementation.InsertEligibilityFilterState, CXCClarity.dll</INSERT_ELIGIBILITY_FILTER>
+          <INSERT_EMPLOYER>CXCCore.StateExecutor.Implementation.InsertClientState, CXCCore.dll</INSERT_EMPLOYER>
+          
+          <RESET_XXOUT_CONSOLIDATED_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ResetXXOutConsolidatedClaimState, CXCPayFlex.dll</RESET_XXOUT_CONSOLIDATED_CLAIM>
+          <RESET_XXOUT_TRANSACTION>CXC.PayFlex.StateExecutor.Implementation.ResetXXOutDebitCardTransactionState, CXCPayFlex.dll</RESET_XXOUT_TRANSACTION>
+
+          <INSERT_GROUP_MAP>CXCCore.StateExecutor.Implementation.InsertGroupMapState, CXCCore.dll</INSERT_GROUP_MAP>
+          <INSERT_CLAIM>CXCCore.StateExecutor.Implementation.InsertClaimState, CXCCore.dll</INSERT_CLAIM>
+          <VALIDATE_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ValidateClaimState, CXCPayFlex.dll</VALIDATE_CLAIM>
+          <CONSOLIDATE_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ConsolidateClaimState, CXCPayFlex.dll</CONSOLIDATE_CLAIM>
+          <VALIDATE_CONSOLIDATED_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ValidateConsolidatedClaimState, CXCPayFlex.dll</VALIDATE_CONSOLIDATED_CLAIM>
+          <GEN_MANUALEMPLOYEE>CXC.PayFlex.StateExecutor.Implementation.GenerateManualEmployeeState, CXCPayFlex.dll</GEN_MANUALEMPLOYEE>
+          <CXCCLAIMAUDIT>CXC.PayFlex.StateExecutor.Implementation.AuditClaimState, CXCPayFlex.dll</CXCCLAIMAUDIT>
+
+          <INSERT_TRANSACTION>CXC.Clarity.StateExecutor.Implementation.InsertDebitCardTransactionState, CXCClarity.dll</INSERT_TRANSACTION>
+          <CHECK_DUPLICATE_TRANSACTION>CXC.PayFlex.StateExecutor.Implementation.CheckDuplicateTransactionState, CXCPayFlex.dll</CHECK_DUPLICATE_TRANSACTION>
+          <VALIDATE_TRANSACTION>CXC.PayFlex.StateExecutor.Implementation.ValidateDebitCardTransactionState, CXCPayFlex.dll</VALIDATE_TRANSACTION>
+          <MATCH_CLAIM>CXC.PayFlex.StateExecutor.Implementation.MatchClaimsWithTransactions, CXCPayFlex.dll</MATCH_CLAIM>
+          <GEN_ALG_SUBSTANT_TRANSACTION>CXC.Clarity.StateExecutor.Implementation.GenerateSubstantiatedTransactionsForALGImportState, CXCClarity.dll</GEN_ALG_SUBSTANT_TRANSACTION>
+          <METRIC_UPDATE>CXC.Clarity.StateExecutor.Implementation.UpdateSubstantiationMetricState, CXCClarity.dll</METRIC_UPDATE>
+          <CXCTRANSACTIONAUDIT>CXC.PayFlex.StateExecutor.Implementation.AuditTransactionsState, CXCPayFlex.dll</CXCTRANSACTIONAUDIT>
+          
+          <XOUT_VALID_CONSOLIDATED_CLAIMS>CXC.PayFlex.StateExecutor.Implementation.XOutValidConsolidatedClaimsState, CXCPayFlex.dll</XOUT_VALID_CONSOLIDATED_CLAIMS>
+          <XOUT_VALID_TRANSACTIONS>CXC.PayFlex.StateExecutor.Implementation.XOutValidTransactionsState, CXCPayFlex.dll</XOUT_VALID_TRANSACTIONS>   
+          <GEN_EMPLOYEECLAIM_BALANCEAMT>CXC.PayFlex.StateExecutor.Implementation.GenerateEmployeeClaimBalanceAmtState, CXCPayFlex.dll</GEN_EMPLOYEECLAIM_BALANCEAMT>
+          <MOVE_ERROR_FILES_FOR_STAGING>CXC.PayFlex.StateExecutor.Implementation.MoveErrorFilesForStagingState, CXCPayFlex.dll</MOVE_ERROR_FILES_FOR_STAGING>
+
+		      
+        </State>
+        
+    </Carrier>
+
+      
+ 
+  </TPA>
+ 
+</Executors>

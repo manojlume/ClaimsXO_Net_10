@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Notifier>
+
+  <Email>
+
+    <!-- SMTP or AmazonSESWebservice-->
+    <EmailClient>AmazonSESWebservice</EmailClient>
+
+    <!-- #ifdef _xml_preprocess -->
+    <!-- <FromAddress>${FromAddress}</FromAddress>  -->
+    <!-- #else -->
+    <FromAddress>xo_alertsqa@lumelight.com</FromAddress>
+    <!-- #endif -->
+
+    <HoldEmails>false</HoldEmails>
+
+	
+    <AmazonSESWebservice>
+      <AccessKey>AKIAJUUPPYL6XJ6DQNSQ</AccessKey>
+      <SecretKey>5EZ3EPz2aWSD4Six2X9R3U/KPEnvbUPp1xOGes5VuGf7P86cWr6PYkjS4qs6OjOO</SecretKey>
+    </AmazonSESWebservice>
+
+  </Email>
+
+</Notifier>

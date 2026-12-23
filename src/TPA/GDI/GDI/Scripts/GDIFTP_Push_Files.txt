@@ -1,0 +1,14 @@
+option batch on
+option confirm off
+open %CXC_GDI_FTP_CONNECTION%
+
+put -nopreservetime %CXC_GDI_CXCFTP_FOLDER%\fromcxc\LH1\GDI_LH1_*.xml "/LH1/"
+put -nopreservetime %CXC_GDI_CXCFTP_FOLDER%\fromcxc\LH1\GDI_REPROCESS_LH1_*.xml "/LH1/"
+put -nopreservetime %CXC_GDI_CXCFTP_FOLDER%\fromcxc\manual\GDI_MANUAL_*.csv "/Manual/"
+put -nopreservetime %CXC_GDI_CXCFTP_FOLDER%\fromcxc\manual\GDI_REPROCESS_MANUAL_*.csv "/Manual/"
+put -nopreservetime %CXC_GDI_CXCFTP_FOLDER%\fromcxc\reports\EmployeeNameMatch_*.csv "/Reports/"
+put -nopreservetime %CXC_GDI_CXCFTP_FOLDER%\fromcxc\ALG\LumeLight.ClaimFeed.*.mbi "/ALG/"
+put -nopreservetime %CXC_GDI_CXCFTP_FOLDER%\fromcxc\ALG\LumeLight.Reprocess.ClaimFeed.*.mbi "/ALG/"
+
+
+exit

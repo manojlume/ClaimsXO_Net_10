@@ -1,0 +1,4 @@
+option batch on
+option confirm off
+open CXCShare@filetransfer.primepay.com
+exit

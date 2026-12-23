@@ -1,0 +1,1 @@
+﻿delete from CXCMap where MapId='KaiserClaim' and ColumnName='ProviderAccountNumber' and TableColumnName='ProviderNum'

@@ -1,0 +1,272 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<OutputType>Library</OutputType>
+		<RootNamespace>CXC.GDI</RootNamespace>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+	</PropertyGroup>
+	<PropertyGroup>
+		<OutputPath></OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+		<EnableDefaultItems>false</EnableDefaultItems>
+		<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+		<GenerateDependencyFile>true</GenerateDependencyFile>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<SelfContained>false</SelfContained>
+	</PropertyGroup>
+	<ItemGroup>
+		<Reference Include="log4net">
+			<HintPath>..\..\..\lib\thirdparty\log4net.dll</HintPath>
+		</Reference>
+		<Reference Include="CXCCore">
+			<HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCCore.dll</HintPath>
+		</Reference>
+		<Reference Include="CXCDataAccess">
+			<HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCDataAccess.dll</HintPath>
+		</Reference>
+		<Reference Include="CXCFileWriter">
+			<HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCFileWriter.dll</HintPath>
+		</Reference>
+		<Reference Include="CXCNotifier">
+			<HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCNotifier.dll</HintPath>
+		</Reference>
+		<Reference Include="CXCSecurity">
+			<HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCSecurity.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Remove="Scripts\**" />
+		<Compile Remove="TaskList\**" />
+		<EmbeddedResource Remove="Scripts\**" />
+		<EmbeddedResource Remove="TaskList\**" />
+		<None Remove="Scripts\**" />
+		<None Remove="TaskList\**" />
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Include="StateExecutor\Implementation\GenerateALGClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertAnthemWithSGClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertBSNENYMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertCignaMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertFacetsCtCareClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertHNEClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertUHCCDDMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertUHCCDDPharmaClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertMVPMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertMVPPharmaClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertUHCPharmaClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertUltraBenefitsMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertUHCMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\UpdateClaimForProviderDiscountState.cs" />
+		<Compile Include="StateExecutor\Implementation\AuditState.cs" />
+		<Compile Include="StateExecutor\Implementation\CancelAdjClaimPostAggregateState.cs" />
+		<Compile Include="StateExecutor\Implementation\GenerateManualEmployeeWithNameMatchState.cs" />
+		<Compile Include="StateExecutor\Implementation\GenerateManualPatientState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertAetnaWeeklyStdMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertAetnaWeeklyStdPharmaClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertAnthemMCULITClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertCommunityHealthOptionsClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertFallonHealthClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertAllwaysMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertAllwaysPharmaClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertTuftsPharmaClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertTuftsTempMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertUHCClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertValenceMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\GenerateAggReportState.cs" />
+		<Compile Include="StateExecutor\Implementation\GenerateLH1ClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\GenerateManualClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertAetnaMonthlyMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertAetnaMonthlyPharmaClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertAetnaWeeklyClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertAnthemClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertAnthemNHClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertCignaClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertCignaDentalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertConnectiCareClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertEligibilityFilterState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertHPMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertHPPharmaClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertMaineSenseClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertHealthPlansClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertNonParticipantFilterState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertPatientAdvocateClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertPatientAdvocatePharmaClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertRegenerationFilterState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertResetFilterState.cs" />
+		<Compile Include="StateExecutor\Implementation\InsertTuftsMedicalClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\PerformExpenseBasedCoverageCheck.cs" />
+		<Compile Include="StateExecutor\Implementation\PrepareForClaimReProcState.cs" />
+		<Compile Include="StateExecutor\Implementation\PrepareToRegenerateLH1ClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\SendPaymentNotificationState.cs" />
+		<Compile Include="StateExecutor\Implementation\UpdateClaimPostAggregateState.cs" />
+		<Compile Include="StateExecutor\Implementation\UpdateHPPharmaClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\UpdateMissingSSNForInvPartClaimsState.cs" />
+		<Compile Include="StateExecutor\Implementation\UpdatePostValidateUHCClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\UpdatePostValidateAetnaWeeklyClaim.cs" />
+		<Compile Include="StateExecutor\Implementation\UpdatePreValidateState.cs" />
+		<Compile Include="StateExecutor\Implementation\ValidateClaimState.cs" />
+		<Compile Include="StateExecutor\Implementation\ValidateClientState.cs" />
+		<Compile Include="Utility\Anthem_Helper.cs" />
+		<Compile Include="Utility\GDI_Helper.cs" />
+		<Compile Include="Properties\AssemblyInfo.cs" />
+		<Compile Include="GDI_Constants.cs" />
+		<Compile Include="Utility\GDI_SQLSource.cs" />
+	</ItemGroup>
+	<ItemGroup>
+		<Content Include="Config\AlertParams.xml" />
+		<Content Include="Config\Executors.xml" />
+		<Content Include="Config\StateParams.xml" />
+		<Content Include="Layout\AetnaWeekly_Std_Medical_schema.xml" />
+		<Content Include="Layout\AetnaWeekly_Std_Pharma_schema.xml" />
+		<Content Include="Layout\AFI_schema.xml" />
+		<Content Include="Layout\ALGClaimsImport_schema.xml" />
+		<Content Include="Layout\CignaMedical_schema.xml" />
+		<Content Include="Layout\MVPMedical_schema.xml" />
+		<Content Include="Layout\AllwaysBehavioralHealth_schema.xml" />
+		<Content Include="Layout\AllwaysMedical_schema.xml" />
+		<Content Include="Layout\AnthemMCULIT_schema.xml" />
+		<Content Include="Layout\AnthemMEABT_schema.xml" />
+		<Content Include="Layout\Anthem_schema.xml" />
+		<Content Include="Layout\ApprovedClaims_schema.xml" />
+		<Content Include="Layout\BSNENYMedical_schema.xml" />
+		<Content Include="Layout\BSNENYPharma_schema.xml" />
+		<Content Include="Layout\Cigna_schema.xml" />
+		<Content Include="Layout\CommunityHealthOptions_schema.xml" />
+		<Content Include="Layout\EmployerRule_Schema.xml" />
+		<Content Include="Layout\Facets_CtCare_MedicalClaimRecord_schema.xml" />
+		<Content Include="Layout\Facets_CtCare_MemberRecord_schema.xml" />
+		<Content Include="Layout\Facets_CtCare_PharmacyClaimRecord_schema.xml" />
+		<Content Include="Layout\Facets_CtCare_ProviderRecord_schema.xml" />
+		<Content Include="Layout\Facets_CtCare_SpanRecord_schema.xml" />
+		<Content Include="Layout\FallonHealthMedical_schema.xml" />
+		<Content Include="Layout\GDIManualPatient_schema.xml" />
+		<Content Include="Layout\GDI_EmployeeMatch_Report_schema.xml" />
+		<Content Include="Layout\HealthNewEngland_Enrollment_schema.xml" />
+		<Content Include="Layout\HealthNewEngland_schema.xml" />
+		<Content Include="Layout\MVPPharma_schema.xml" />
+		<Content Include="Layout\MyMedicalShopper_schema.xml" />
+		<Content Include="Layout\AllwaysPharma_schema.xml" />
+		<Content Include="Layout\TuftsPharma_schema.xml" />
+		<Content Include="Layout\TuftsTempMedical_schema.xml" />
+		<Content Include="Layout\UHCPharma_schema.xml" />
+		<Content Include="Layout\UHC_CCD_Pharma_Schema.xml" />
+		<Content Include="Layout\UHC_CDD_Medical_schema.xml" />
+		<Content Include="Layout\UltraBenefitsMedical_schema.xml" />
+		<Content Include="Layout\UHCMedical_schema.xml" />
+		<Content Include="Layout\UHC_Schema.xml" />
+		<Content Include="Layout\ValenceMedical_Schema.xml" />
+		<Content Include="Layout\PaymentReconciliationReport.xml" />
+		<Content Include="Layout\ProviderReport.xml" />
+		<Content Include="Layout\ValencePharma_Schema.xml" />
+		<Content Include="Layout\ResetFilter_schema.xml" />
+		<Content Include="Layout\WEXTransactionLog.xml" />
+		<Content Include="Layout\ConnectiCare_schema.xml" />
+		<Content Include="Layout\EligibilityFilter_schema.xml" />
+		<Content Include="Layout\GDIAggClaimsReport_schema.xml" />
+		<Content Include="Layout\GDIControl_schema.xml" />
+		<Content Include="Layout\GDIManualClaim_schema.xml" />
+		<Content Include="Layout\HPMedical_schema.xml" />
+		<Content Include="Layout\HPPharma_schema.xml" />
+		<Content Include="Layout\LH1ErrorReport_schema.xml" />
+		<Content Include="Layout\HealthPlans_schema.xml" />
+		<Content Include="Layout\NonParticipantFilter_schema.xml" />
+		<Content Include="Layout\RegenerationFilter_schema.xml" />
+		<Content Include="Layout\TuftsMedical_schema.xml" />
+		<Content Include="Layout\XOClaimsForHPay_schema.xml" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="Build\DataChanges\1.Ticket_37941.sql" />
+		<None Include="Build\DataChanges\2.Ticket_47779.sql" />
+		<None Include="Build\DataChanges\3.Ticket_60279.sql" />
+		<None Include="Build\DataChanges\4.Ticket_63919.sql" />
+		<None Include="Build\DataChanges\5.Ticket_63879.sql" />
+		<None Include="Build\MetaChanges\1.Ticket_27383.sql" />
+		<None Include="Build\MetaChanges\2.Ticket_28949.sql" />
+		<None Include="Build\MetaChanges\3.Ticket_29056.sql" />
+		<None Include="Build\MetaChanges\4.Ticket_29069.sql" />
+		<None Include="Build\MetaChanges\5.Ticket_29715.sql" />
+		<None Include="Build\MetaChanges\6.Ticket_32082.sql" />
+		<None Include="Build\MetaChanges\61.Ticket_9511.sql" />
+		<None Include="Build\MetaChanges\62.Ticket_9521.sql" />
+		<None Include="Build\MetaChanges\63.Ticket_9541.sql" />
+		<None Include="Build\MetaChanges\64.Ticket_9547.sql" />
+		<None Include="Build\MetaChanges\65.Ticket_9597.sql" />
+		<None Include="build\metachanges\66.Ticket_9638.sql" />
+		<None Include="build\metachanges\67.Ticket_9649.sql" />
+		<None Include="build\metachanges\68.Ticket_9668.sql" />
+		<None Include="Build\MetaChanges\7.Ticket_33683.sql" />
+		<None Include="Build\MetaChanges\8.Ticket_33906.sql" />
+		<None Include="Build\MetaChanges\9.Ticket_34021.sql" />
+		<None Include="Build\MetaChanges\10.Ticket_33907.sql" />
+		<None Include="Build\MetaChanges\11.Ticket_34509.sql" />
+		<None Include="Build\MetaChanges\12.Ticket_34463.sql" />
+		<None Include="Build\MetaChanges\13.Ticket_36716.sql" />
+		<None Include="Build\MetaChanges\14.Ticket_37380.sql" />
+		<None Include="Build\MetaChanges\15.Ticket_39435.sql" />
+		<None Include="Build\MetaChanges\16.Ticket_39434.sql" />
+		<None Include="Build\MetaChanges\17.Ticket_39446.sql" />
+		<None Include="Build\MetaChanges\18.Ticket_39754.sql" />
+		<None Include="Build\MetaChanges\19.Ticket_43181.sql" />
+		<None Include="Build\MetaChanges\20.Ticket_47780.sql" />
+		<None Include="Build\MetaChanges\21.Ticket_47750.sql" />
+		<None Include="Build\MetaChanges\22.Ticket_48596.sql" />
+		<None Include="Build\MetaChanges\23.Ticket_50001.sql" />
+		<None Include="Build\MetaChanges\24.Ticket_52416.sql" />
+		<None Include="Build\MetaChanges\25.Ticket_52568.sql" />
+		<None Include="Build\MetaChanges\26.Ticket_52736.sql" />
+		<None Include="Build\MetaChanges\27.Ticket_52810.sql" />
+		<None Include="Build\MetaChanges\28.Ticket_52970.sql" />
+		<None Include="Build\MetaChanges\29.Ticket_54272.sql" />
+		<None Include="Build\MetaChanges\30.Ticket_54419.sql" />
+		<None Include="Build\MetaChanges\31.Ticket_58365.sql" />
+		<None Include="Build\MetaChanges\32.Ticket_59273.sql" />
+		<None Include="Build\MetaChanges\33.Ticket_60279.sql" />
+		<None Include="Build\MetaChanges\34.Ticket_61493 .sql" />
+		<None Include="Build\MetaChanges\35.Ticket_61597.sql" />
+		<None Include="Build\MetaChanges\36.Ticket_63207.sql" />
+		<None Include="Build\MetaChanges\37.Ticket_63919.sql" />
+		<None Include="Build\MetaChanges\38.Ticket_64345.sql" />
+		<None Include="Build\MetaChanges\39.Ticket_66053.sql" />
+		<None Include="Build\MetaChanges\40.Ticket_67085.sql" />
+		<None Include="Build\MetaChanges\41.Ticket_70132.sql" />
+		<None Include="Build\MetaChanges\42.Ticket_70152.sql" />
+		<None Include="Build\MetaChanges\43.Ticket_70252.sql" />
+		<None Include="Build\MetaChanges\44.Ticket_70489.sql" />
+		<None Include="Build\MetaChanges\45.Ticket_70453.sql" />
+		<None Include="Build\MetaChanges\46.Ticket_70435.sql" />
+		<None Include="Build\MetaChanges\47.Ticket_70989.sql" />
+		<None Include="Build\MetaChanges\48.Ticket_73869.sql" />
+		<None Include="Build\MetaChanges\49.Ticket_76420.sql" />
+		<None Include="Build\MetaChanges\50.Ticket_77232.sql" />
+		<None Include="Build\MetaChanges\51.Ticket_77228.sql" />
+		<None Include="Build\MetaChanges\52.Ticket_75496.sql" />
+		<None Include="Build\MetaChanges\53.Ticket_75497.sql" />
+		<None Include="Build\MetaChanges\54.Ticket_80841.sql" />
+		<None Include="Build\MetaChanges\55.Ticket_81499.sql" />
+		<None Include="Build\MetaChanges\56.Ticket_81500.sql" />
+		<None Include="Build\MetaChanges\57.Ticket_90084.sql" />
+		<None Include="Build\MetaChanges\58.Ticket_9439.sql" />
+		<None Include="Build\MetaChanges\59.Ticket_9500.sql" />
+		<None Include="Build\MetaChanges\60.Ticket_9495.sql" />
+		<None Include="Sqls\Meta.sql" />
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Remove="StateExecutor\Implementation\AggregateClaimsState.cs" />
+		<Compile Remove="StateExecutor\Implementation\GenerateCarrierFeedState.cs" />
+		<Compile Remove="StateExecutor\Implementation\GenerateLH1TuftsLRGHClaimState.cs" />
+		<Compile Remove="StateExecutor\Implementation\GenerateManualMedClaimState.cs" />
+		<Compile Remove="StateExecutor\Implementation\GenerateManualPharmaClaimState.cs" />
+		<Compile Remove="StateExecutor\Implementation\GenerateMedicalClaimState.cs" />
+		<Compile Remove="StateExecutor\Implementation\GeneratePharmaClaimState.cs" />
+		<Compile Remove="StateExecutor\Implementation\InsertPPlusControlFileState.cs" />
+		<Compile Remove="Utility\HPHC_Helper.cs" />
+	</ItemGroup>
+	<Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+		<Exec Command="rmdir /S/Q  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDI&#xD;&#xA;&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDI&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDI\config&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDI\sqls&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDI\layout&#xD;&#xA;exit 0" />
+	</Target>
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Exec Command="copy $(ProjectDir)$(OutDir)CXCGDI.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\&#xD;&#xA; copy $(ProjectDir)Config\*.xml $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDI\config\&#xD;&#xA; copy $(ProjectDir)sqls\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDI\sqls\&#xD;&#xA; copy $(ProjectDir)layout\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDI\layout\" />
+	</Target>
+</Project>

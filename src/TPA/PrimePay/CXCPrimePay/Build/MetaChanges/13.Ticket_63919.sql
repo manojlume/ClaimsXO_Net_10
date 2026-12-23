@@ -1,0 +1,1 @@
+﻿update cxcmap set tablecolumnname='AdjustmentType' where  mapid='PrimePayFacetsCtCareMedicalClaim' and ColumnName='STATUS' and tablecolumnname='UserDefined3' 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<discovery xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.xmlsoap.org/disco/">
+  <contractRef ref="http://demoservices.wrightexpresscorpcard.com:10000/services/APService.asmx?wsdl" docRef="http://demoservices.wrightexpresscorpcard.com:10000/services/APService.asmx" xmlns="http://schemas.xmlsoap.org/disco/scl/" />
+  <soap address="https://demoservices.wrightexpresscorpcard.com/services/APService.asmx" xmlns:q1="http://aocsolutions.com/EncompassWebServices/" binding="q1:ApServiceSoap" xmlns="http://schemas.xmlsoap.org/disco/soap/" />
+  <soap address="https://demoservices.wrightexpresscorpcard.com/services/APService.asmx" xmlns:q2="http://aocsolutions.com/EncompassWebServices/" binding="q2:ApServiceSoap12" xmlns="http://schemas.xmlsoap.org/disco/soap/" />
+</discovery>

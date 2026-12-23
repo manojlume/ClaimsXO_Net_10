@@ -1,0 +1,10 @@
+Call SetEnv.cmd
+
+SETLOCAL ENABLEDELAYEDEXPANSION
+
+CXCEngine HumanaEligibility_Proc HumanaEligibility_Proc
+CXCEngine MetLifeEligibility_Proc MetLifeEligibility_Proc
+CXCEngine UHCEligibility_Proc UHCEligibility_Proc
+CXCEngine ExpressScriptsEligibility_Proc ExpressScriptsEligibility_Proc
+
+CXCEngine TSPAUDIT TSPAUDIT

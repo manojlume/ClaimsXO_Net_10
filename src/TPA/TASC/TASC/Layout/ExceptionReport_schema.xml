@@ -1,0 +1,16 @@
+<Table Name="Participant" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+  
+  <Field  Name="ServiceType" />
+  <Field  Name="CarrierId" />
+  <Field  Name="EIN" />
+  <Field  Name="Employer" />
+  <Field  Name="PayorId" />
+  <Field  Name="PatientFirstName" />
+  <Field  Name="PatientLastName" />
+  <Field  Name="TPAParticipantId" />
+  <Field  Name="Status" />
+ 
+</Table>
+
+
+

@@ -1,0 +1,21 @@
+update claim set Processed='TBD', TargetSystem='BPS'
+where TPAId='TASC'
+and CarrierId='HlthPlus'
+and Processed is null
+and EIN in (
+'386001564',
+'386003724',
+'381788020',
+'386025686',
+'386021091',
+'386001538',				
+'381714500',				
+'386002213',				
+'381946696',
+'386003755',
+'381719102',
+'386021100',
+'381979560',
+'386003693',
+'386021099'
+);

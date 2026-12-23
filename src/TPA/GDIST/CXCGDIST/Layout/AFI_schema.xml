@@ -1,0 +1,19 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false" >
+
+  <Field Name="EmployeeSSN" DataType="String" />
+  <Field Name="EmployeeFirstName" DataType="String" />
+  <Field Name="EmployeeLastName" DataType="String" />
+  <Field Name="ClaimantFirstName" DataType="String" />
+  <Field Name="ClaimantLastName" DataType="String" />
+  <Field Name="ClaimantSSN" DataType="String" />
+  <Field Name="RelCode" DataType="String" />
+  <Field Name="ExtId" DataType="String" />
+  <Field Name="ClaimNumber" DataType="String" />
+  <Field Name="ServiceBeginDate" DataType="String" />
+  <Field Name="ServiceEndDate" DataType="String" />
+  <Field Name="ClaimAmount" DataType="String" />
+  <Field Name="PlanCode" DataType="String" />
+  
+</Table>
+
+

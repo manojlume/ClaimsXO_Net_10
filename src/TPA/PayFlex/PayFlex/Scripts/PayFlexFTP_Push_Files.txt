@@ -1,0 +1,11 @@
+option batch on
+option confirm off
+open %CXC_TPA_FTP_CONNECTION%
+
+put %CXC_TPA_CXCFTP_FOLDER%\fromCXC\manual\encrypted\*.gz.pgp "/FLEX/IN/Manual/"
+
+put %CXC_TPA_CXCFTP_FOLDER%\fromCXC\reports\*.txt "/FLEX/IN/Manual/"
+
+put %CXC_TPA_CXCFTP_FOLDER%\fromCXC\transactions\encrypted\*.gz.pgp "/FLEX/IN/Transactions/"
+
+exit

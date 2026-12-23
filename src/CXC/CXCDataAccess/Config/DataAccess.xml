@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<DataAccess>
+  <DBParams>
+	<!-- #ifdef _xml_preprocess -->
+	<!-- <Name>${DatabaseNameEncrypted}</Name>  -->
+	<!-- #else -->
+	<Name>gwAez/9z0s8O/VnynSFUgA==</Name>
+	<!-- #endif -->
+
+	<!-- #ifdef _xml_preprocess -->
+	<!-- <ServerName>${DatabaseServerNameEncrypted}</ServerName>  -->
+	<!-- #else -->
+	<ServerName>ZNA+6PQqq9KoCuSyfhmX4g==</ServerName>
+	<!-- #endif -->
+	
+	<!-- #ifdef _xml_preprocess -->
+    <!-- <UserID>${DatabaseUserIdEncrypted}</UserID>  -->
+    <!-- #else -->
+
+    <!-- #endif -->
+
+
+    <!-- #ifdef _xml_preprocess -->
+    <!-- <Password>${DatabasePasswordEncrypted}</Password>  -->
+    <!-- #else -->
+
+    <!-- #endif -->
+
+    <!-- #ifdef _xml_preprocess -->
+    <!-- <ConnectionTimeOut>${DatabaseConnectionTimeOut}</ConnectionTimeOut>  -->
+    <!-- #else -->
+    <ConnectionTimeOut>60</ConnectionTimeOut>
+    <!-- #endif -->
+
+
+    <!-- #ifdef _xml_preprocess -->
+    <!-- <CommandTimeOut>${DatabaseCommandTimeOut}</CommandTimeOut>  -->
+    <!-- #else -->
+    <CommandTimeOut>420</CommandTimeOut>
+    <!-- #endif -->
+
+
+
+    <!-- #ifdef _xml_preprocess -->
+    <!-- <BulkInsertBatchSize>${DatabaseBulkInsertBatchSize}</BulkInsertBatchSize>  -->
+    <!-- #else -->
+    <BulkInsertBatchSize>200000</BulkInsertBatchSize>
+    <!-- #endif -->
+
+	<!-- #ifdef _xml_preprocess -->
+	<!-- <TrustServerCertificate>${DatabaseTrustServerCertificate}</TrustServerCertificate>  -->
+	<!-- #else -->
+	<TrustServerCertificate>False</TrustServerCertificate>
+	<!-- #endif -->
+
+
+
+
+
+  </DBParams>
+</DataAccess>

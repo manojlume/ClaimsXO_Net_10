@@ -1,0 +1,24 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="|" HasHeaderRow="false" HasTrailerRow="false" DateFormat="yyyyMMdd">
+
+	<Field Name="RecordType" DataType="String"/>
+	<Field Name="ClaimExternalObjectId" DataType="String"/>
+	<Field Name="ClaimExternalLineNumber" DataType="String"/>
+	<Field Name="OrigSourceId" DataType="String"/>
+	<Field Name="LineType" DataType="String"/>
+	<Field Name="AdjustmentType" DataType="String"/>
+	<Field Name="RxDataType_DrugName" DataType="String"/>
+	<Field Name="RxDataType_NdcCode" DataType="String"/>
+	<Field Name="ServiceStartDate" DataType="DateTime"/>
+	<Field Name="ServiceEndDate" DataType="DateTime"/>
+	<Field Name="Remarks" DataType="String"/>
+	<Field Name="BilledAmount" DataType="String"/>
+	<Field Name="PlanPaidAmount" DataType="String"/>
+	<Field Name="AppliedToDeductible" DataType="String"/>
+	<Field Name="CopayAmount" DataType="String"/>
+	<Field Name="CoInsuranceAmount" DataType="String"/>
+	<Field Name="PatientResponsibilityAmount" DataType="String"/>
+	<Field Name="EligibleAmount" DataType="String"/>
+	<Field Name="AfterDiscountAmount" DataType="String"/>
+	<Field Name="DateProcessed" DataType="String"/>
+			   
+</Table>

@@ -1,0 +1,1 @@
+﻿insert into CXCMap (MapId, TableColumnName, ColumnName) Values('GDIFacetsCtCarePharmaClaim','AdjustmentType','CLAIM_TYPE');

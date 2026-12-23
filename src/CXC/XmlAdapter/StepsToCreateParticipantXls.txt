@@ -1,0 +1,24 @@
+1) Run the following sql
+
+Select CONVERT(nvarchar(12),startdate,112) as PartEligStartDate,CONVERT(nvarchar(12),EndDate,112) as PartEligEndDate, ParticipantId as PayorIdNum,
+UserDefined2 as FileLoadDate,SenderId as SenderId,TPAParticipantId as SAAContractNumber,
+Channel as ChannelTypeCd,AutoReimbursementInd as AutoReimbursementInd,
+Account as AcctType, EIN as EIN,'C' as IdTypeCd
+FROM Participant
+WHERE (CarrierId is null or CarrierId ='ABCBS' or CarrierId ='Dayspring')
+ORDER BY EIN, TPAParticipantId, Channel
+
+
+2) Copy the output including headers into a new xls workbook
+
+3) Name the sheet "Participant"
+
+4) Save the file as a .xls (not as a .xlsx) file
+
+5) Copy this .xls file to the source folder specified in Params.xml 
+
+6) Make sure this is the only xls file in the source folder 
+
+Run ==> XmlAdapter xlfilter xls
+he xofilter file xml will be generated in the target folder specifed in Params.xml	
+

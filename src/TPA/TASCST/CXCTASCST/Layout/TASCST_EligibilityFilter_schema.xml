@@ -1,0 +1,18 @@
+<Table Name="Eligibility" FileFormat="Delimited" Delimiter="," HasHeaderRow="true"  DateFormat="yyyy-MM-dd">
+
+	<Field Name="EmployerId" DataType="String"   />
+	<Field Name="EmployerName" DataType="String"   />
+	<Field Name="ParticipantSSN" DataType="String"   />
+	<Field Name="ParticipantId" DataType="String"   />
+	<Field Name="ParticipantFirstName" DataType="String"   />
+	<Field Name="ParticipantMiddleInitial" DataType="String"   />
+	<Field Name="ParticipantLastName" DataType="String"   />
+	<Field Name="PlanStartDate" DataType="DateTime"   />
+	<Field Name="PlanEndDate" DataType="DateTime"   />
+	<Field Name="CoverageStartDate" DataType="DateTime"   />
+	<Field Name="CoverageEndDate" DataType="DateTime"   />
+	<Field Name="GracePeriodEndDate" DataType="DateTime"   />
+	<Field Name="RunoutDate " DataType="DateTime"   />
+
+</Table>
+

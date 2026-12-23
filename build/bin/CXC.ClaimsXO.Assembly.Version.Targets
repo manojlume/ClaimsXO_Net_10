@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <Import Project="CXC.ClaimsXO.props" />
+  <Import Project="CXC.ClaimsXO.BuildTasks.tasks" />
+  <Import Project="$(MSBuildCommunityTaskstargets)"/>
+  <Import Project="$(MSBuildExtensionPacktargets)" Condition="Exists('$(MSBuildExtensionPacktargets)')"/>
+
+
+  <ItemGroup>
+    <AssemblyInfoFile Include="$(MSBuildProjectDirectory)\Properties\AssemblyInfo.cs" />
+    <GeneratedAssemblyFileName Include="$(FileNameWithPathForAssemblyVersionHolderInTempDir)"/>
+  </ItemGroup>
+
+ 
+  
+  
+  
+  <Target Name="BeforeCompile"
+          Inputs="@(Compile);
+            @(ReferencePath);
+            $(MSBuildAllProjects);"
+          Outputs="@(IntermediateAssembly)"
+          Condition="$(UpdateBuildNumberInAssemblyInfo)=='true'">
+
+    <CallTarget Targets="Target_SetNewAssemblyVersionNumber"></CallTarget>
+    <CallTarget Targets="Target_CommitAssemblyInfoFileInGit" Condition="$(CheckInAssemblyInfo)=='true'"></CallTarget>
+
+  </Target>
+
+
+  <Target Name="Target_SetNewAssemblyVersionNumber">
+
+    <ReadLinesFromFile File="@(GeneratedAssemblyFileName)">
+      <Output TaskParameter="Lines" PropertyName="VersionNumber" />
+    </ReadLinesFromFile>
+
+    <MSBuild.ExtensionPack.Framework.AssemblyInfo AssemblyInfoFiles="@(AssemblyInfoFile)" AssemblyVersion="$(VersionNumber)" AssemblyFileVersion="$(VersionNumber)" />
+
+  </Target>
+
+
+  <Target Name="Target_CommitAssemblyInfoFileInGit">
+
+   
+	<PropertyGroup>
+	  <OutputFileName>$(LibDir)\DecryptUtility\Output.txt</OutputFileName>
+	</PropertyGroup>
+
+    <Exec Command='$(LibDir)\DecryptUtility\DecryptUtility.exe $(GitToken)' />
+
+	<ReadLinesFromFile File="$(OutputFileName)">
+	  <Output TaskParameter="Lines" PropertyName="DecryptGitToken" />
+	</ReadLinesFromFile>
+
+	<ComputeGitHubAuthHeader Pat="$(DecryptGitToken)">
+		<Output TaskParameter="AuthorizationHeader" PropertyName="GitAuthHeader" />
+	</ComputeGitHubAuthHeader>
+	  
+    <ReadLinesFromFile File="@(GeneratedAssemblyFileName)">
+      <Output TaskParameter="Lines" PropertyName="VersionNumber" />
+    </ReadLinesFromFile>
+
+
+	<Message Text="GitLumelight: Before git add command" />
+    <Exec Command="&quot;$(GitExeFileNameWithPath)&quot; add --verbose &quot;@(AssemblyInfoFile)&quot;" WorkingDirectory="$(SourceDir)" />
+
+	<Message Text="GitLumelight: Before git commit command" />
+    <Exec Command="&quot;$(GitExeFileNameWithPath)&quot; -c user.name=&quot;$(GitUser)&quot; -c user.email=&quot;$(GitUserEmail)&quot; commit -m &quot;Set assembly version number: $(VersionNumber)&quot;"  WorkingDirectory="$(SourceDir)" />
+
+	<Message Text="GitLumelight: Before git push command" />
+    <Exec Command="&quot;$(GitExeFileNameWithPath)&quot; -c http.extraHeader=&quot;$(GitAuthHeader)&quot; push --verbose origin &quot;$(GitBranchName)&quot;" WorkingDirectory="$(SourceDir)" />	  
+	
+	<!-- Log revision number-->
+    <Exec Command="&quot;$(GitExeFileNameWithPath)&quot; rev-parse HEAD" WorkingDirectory="$(SourceDir)" ConsoleToMSBuild="true">		
+      <Output TaskParameter="ConsoleOutput" PropertyName="Revision"/>
+    </Exec>
+
+    <Message Text="@(AssemblyInfoFile) committed and pushed on branch $(GitBranchName); revision: $(Revision)" Importance="high"/>
+
+  </Target>
+
+
+</Project>

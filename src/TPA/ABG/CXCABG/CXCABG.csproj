@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{63C49FDE-7007-4A42-A53C-3351C89BF33B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CXC.ABG</RootNamespace>
+    <AssemblyName>CXCABG</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CXCCore, Version=2016.2.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCCore.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCDataAccess">
+      <HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCFileWriter">
+      <HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCFileWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCNotifier">
+      <HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCNotifier.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCSecurity, Version=2016.2.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCSecurity.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ABG_Constants.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateALGClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateManualAdjustmentClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateManualClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertEmployerPlanState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertHPMedicalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertHPPharmaClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\UpdateClaimPostAggregateState.cs" />
+    <Compile Include="StateExecutor\Implementation\ValidateClaimState.cs" />
+    <Compile Include="Utility\ABG_SQLSource.cs" />
+    <Compile Include="Utility\ABG_Helper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Build\MetaChanges\1.Ticket_49953.sql" />
+    <Content Include="Build\MetaChanges\2.Ticket_49955.sql" />
+    <Content Include="Build\MetaChanges\3.Ticket_49954.sql" />
+    <Content Include="Build\MetaChanges\4.Ticket_50295.sql" />
+    <Content Include="Build\MetaChanges\5.Ticket_49979.sql" />
+    <Content Include="Config\Executors.xml" />
+    <Content Include="Config\StateParams.xml" />
+    <Content Include="Layout\ABG_ALGClaimsImport_schema.xml" />
+    <Content Include="Layout\EmployerPlan_Schema.xml" />
+    <Content Include="Layout\HPMedical_schema.xml" />
+    <Content Include="Layout\HPPharma_schema.xml" />
+    <Content Include="Sqls\Meta.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Build\DataChanges\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>
+      rmdir /S/Q  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\ABG
+      mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\ABG
+      mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\ABG\config
+      mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\ABG\sqls
+      mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\ABG\layout
+      exit 0</PreBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PostBuildEvent>
+      copy $(ProjectDir)$(OutDir)CXCABG.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\
+      copy $(ProjectDir)Config\*.xml $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\ABG\config\
+      copy $(ProjectDir)sqls\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\ABG\sqls\
+      copy $(ProjectDir)layout\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\ABG\layout\</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

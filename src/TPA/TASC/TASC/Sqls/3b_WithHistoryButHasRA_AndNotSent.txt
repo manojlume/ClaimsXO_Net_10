@@ -1,0 +1,25 @@
+-- 3b_WithHistoryButHasRA_AndNotSent
+update Claim
+set Processed='NOTSENT'
+where ClaimNumber + ClaimRecordNum in 
+(
+	-- todays claims which has or had a 'N' or 'A' prior to 10/1 and has no TASC ID
+	select distinct ClaimNumber + ClaimRecordNum as CNum 
+	from Claim
+	where  ClaimNumber + ClaimRecordNum in
+				(
+				--todays claims
+				select distinct ClaimNumber + ClaimRecordNum as CNum 
+				from Claim
+				where processed is null
+				AND ClaimReceiptType = 'NOT DENIED'
+				AND ServiceType in ('H', 'P') 
+				AND TPAId='TASC'
+				)
+	and CrossOverDate<'2010-10-01'
+	and Len(TPAParticipantId)<12
+	and Processed='Y'
+	and isnull(RemainingAmount,0)<>0
+	AND TPAId='TASC'
+)
+and processed is null 

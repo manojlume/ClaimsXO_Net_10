@@ -1,0 +1,123 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>CXC.PrimePay</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+	<OutputPath></OutputPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	<EnableDefaultItems>false</EnableDefaultItems>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+	<GenerateDependencyFile>true</GenerateDependencyFile>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CXCCore">
+      <HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCCore.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCDataAccess">
+      <HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCFileWriter">
+      <HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCFileWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCNotifier">
+      <HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCNotifier.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCSecurity">
+      <HintPath>..\..\..\CXC\CXCCore\bin\$(Configuration)\CXCSecurity.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Scripts\**" />
+    <Compile Remove="TaskList\**" />
+    <EmbeddedResource Remove="Scripts\**" />
+    <EmbeddedResource Remove="TaskList\**" />
+    <None Remove="Scripts\**" />
+    <None Remove="TaskList\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="PrimePay_Constants.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateALGClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateALGProviderState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateManualAdjustmentClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateManualClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertConnectiCareUBHClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertConnectiCareClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertCoxHealthMedicalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertFacetsCtCareClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertEligibilityFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertExcellusMedicalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertHighMarkMedicalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertHighMarkPharmaClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertOxfordClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\PerformExpenseBasedCoverageCheck.cs" />
+    <Compile Include="StateExecutor\Implementation\UpdateClaimPostAggregateState.cs" />
+    <Compile Include="StateExecutor\Implementation\UpdatePostValidateClaim.cs" />
+    <Compile Include="StateExecutor\Implementation\ValidateClaimState.cs" />
+    <Compile Include="Utility\PrimePay_Helper.cs" />
+    <Compile Include="Utility\PrimePay_SQLSource.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Build\DataChanges\1.Ticket_37941.sql" />
+    <Content Include="Build\DataChanges\2.Ticket_63919.sql" />
+    <Content Include="Build\DataChanges\3.Ticket_63879.sql" />
+    <Content Include="Build\MetaChanges\1.Ticket_30561.sql" />
+    <Content Include="Build\MetaChanges\10.Ticket_52568.sql" />
+    <Content Include="Build\MetaChanges\11.Ticket_53056.sql" />
+    <Content Include="Build\MetaChanges\12.Ticket_53801.sql" />
+    <Content Include="Build\MetaChanges\13.Ticket_63919.sql" />
+    <Content Include="Build\MetaChanges\2.Ticket_34848.sql" />
+    <Content Include="Build\MetaChanges\3.Ticket_36012.sql" />
+    <Content Include="Build\MetaChanges\4.Ticket_36716.sql" />
+    <Content Include="Build\MetaChanges\5.Ticket_37889.sql" />
+    <Content Include="Build\MetaChanges\6.Ticket_42492.sql" />
+    <Content Include="Build\MetaChanges\7.Ticket_42493.sql" />
+    <Content Include="Build\MetaChanges\8.Ticket_43604.sql" />
+    <Content Include="Build\MetaChanges\9.Ticket_48597.sql" />
+    <Content Include="Config\Executors.xml" />
+    <Content Include="Config\StateParams.xml" />
+    <Content Include="Layout\ConnectiCareUBH_schema.xml" />
+    <Content Include="Layout\ConnectiCare_MedicalClaimRecord_schema.xml" />
+    <Content Include="Layout\ConnectiCare_MemberRecord_schema.xml" />
+    <Content Include="Layout\ConnectiCare_SpanRecord_schema.xml" />
+    <Content Include="Layout\ConnectiCare_ProviderRecord_schema.xml" />
+    <Content Include="Layout\ConnectiCare_PharmacyClaimRecord_schema.xml" />
+    <Content Include="Layout\CoxHealth_schema.xml" />
+    <Content Include="Layout\Facets_CtCare_MedicalClaimRecord_schema.xml" />
+    <Content Include="Layout\Facets_CtCare_SpanRecord_schema.xml" />
+    <Content Include="Layout\Facets_CtCare_PharmacyClaimRecord_schema.xml" />
+    <Content Include="Layout\Facets_CtCare_ProviderRecord_schema.xml" />
+    <Content Include="Layout\Facets_CtCare_MemberRecord_schema.xml" />
+    <Content Include="Layout\HighMark_Medical_schema.xml" />
+    <Content Include="Layout\HighMark_Pharma_schema.xml" />
+    <Content Include="Layout\PrimePay_ALGClaimsImport_schema.xml" />
+    <Content Include="Layout\EligibilityFilter_schema.xml" />
+    <Content Include="Layout\Excellus_MedicalClaimRecord_schema.xml" />
+    <Content Include="Layout\PrimePay_EmployerRule_Schema.xml" />
+    <Content Include="Layout\PrimePay_ManualClaim_schema.xml" />
+    <Content Include="Layout\PrimePay_ProviderMasterRecord_schema.xml" />
+    <Content Include="Layout\PrimePay_ALGProvidersImport_schema.xml" />
+    <Content Include="Layout\PrimePay_Substantiation_schema.xml" />
+    <Content Include="Layout\Oxford_schema.xml" />
+    <Content Include="Sqls\Meta.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--<PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.8" />-->
+  </ItemGroup>
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="rmdir /S/Q  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PrimePay&#xD;&#xA;&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PrimePay&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PrimePay\config&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PrimePay\sqls&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PrimePay\layout&#xD;&#xA;exit 0" />
+  </Target>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="copy $(ProjectDir)$(OutDir)CXCPrimePay.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\&#xD;&#xA; copy $(ProjectDir)Config\*.xml $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PrimePay\config\&#xD;&#xA; copy $(ProjectDir)sqls\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PrimePay\sqls\&#xD;&#xA; copy $(ProjectDir)layout\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PrimePay\layout\" />
+  </Target>
+</Project>

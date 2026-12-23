@@ -1,0 +1,17 @@
+<TABLE> 		Required - Can be only one.
+Attributes:
+	name:		Optional - Specifies the name of the created data table.
+	fileformat:	Optional - Delimited is the default
+				FixedWidth - The data file contains fixed width columns
+				Delimited - The data file contains delimited columns.
+	delimiter:	Optional - Only used if fileformat = "Delimited" - Specifies what  delimits the fields. (comma is the default)
+	quotecharacter: Optional - Only used if fileformat = "Delimited" - When a field is quoted, specifies what kind of quote (single or double) - '"' is the default.
+	
+
+<FIELD>			Required for each field.
+Attributes:
+	name:		Required - A name for the field.
+	datatype:	Required - Spcifies the datatype of the field.
+	quoted:		Required if the TABLE.fileformat and if there are quotes around string data.
+	length":	Required if the TABLE.fileformat = "FixedWidth".
+			Specifies the length of the column.

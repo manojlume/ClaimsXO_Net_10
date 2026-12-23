@@ -1,0 +1,28 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="|" HasHeaderRow="true" HasTrailerRow="false">
+  <Field  Name="GroupID" />
+  <Field  Name="GroupName" />
+  <Field  Name="SubgroupIdentifier" />
+  <Field  Name="ClassIdentifier" />
+  <Field  Name="SubscriberIdentifier" />
+  <Field  Name="SubscriberSocialSecurityNumber" />
+  <Field  Name="SubscriberFullName" />
+  <Field  Name="SubscriberFirstName" />
+  <Field  Name="SubscriberLastName" />
+  <Field  Name="MemberIdentifier" />
+  <Field  Name="MemberSocialSecurityNumber" />
+  <Field  Name="MemberFullName" />
+  <Field  Name="MemberFirstName" />
+  <Field  Name="MemberLastName" />
+  <Field  Name="ClaimIdentifier" />
+  <Field  Name="ClaimStatusCode" />
+  <Field  Name="ClaimServiceProviderIdentifier" />
+  <Field  Name="ClaimServiceProviderName" />
+  <Field  Name="ClaimLineTotalCopaymentAmount" />
+  <Field  Name="ClaimLineTotalDeductibleAmount" />
+  <Field  Name="DrugClaimPrescriptionAllowedDaysSupplyQuantity" />
+  <Field  Name="DrugClaimMailOrderIndicator" />
+  <Field  Name="ClaimServiceStartDate" />
+  <Field  Name="ClaimServiceEndDate" />
+  <Field  Name="ClaimPaidDate" />
+
+</Table>

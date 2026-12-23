@@ -1,0 +1,45 @@
+1) Geetha - on 11/15/2010 - upgraded to VS2010 solution - FileParse.sln, FileParser.csproj, TestFileParser.csproj
+2) Geetha - on 11/15/2010 - added hasHeaderRow Property - TextFieldSchema.cs
+3) Geetha - on 11/15/2010 - added code to skip first row if it has header row - TextFieldParser.cs
+4) Geetha - on 11/15/2010 - added code to trim the values - TextFieldParser.cs
+5) Geetha - on 05/17/2011 - added code to skip last row if it has trailer row - TextFieldParser.cs
+6) Geetha - on 05/17/2011 - added hasTrailerRow Property - TextFieldSchema.cs
+7) Geetha - on 11/02/2011 - modified ParseToDataTable() method to throw an exception instead of displaying an error msg when an error occurs or when column count does not match with the provided schema - TextFieldParser.cs
+8) Geetha - on 02/28/2012 - wrapped code within GetFieldArray in a try catch to log the linenumber in source file causing the exception - TextFieldParser.cs
+9) Geetha - on 03/01/2012 - changed the case of TABLE and FIELD node names to ProperCase - TextFieldSchema.cs
+10) Geetha - on 03/15/2012 - added a case for attribute Justification in ParseSchema() with no implementation so that attribute not supported exception is not thrown- TextFieldSchema.cs
+11) Geetha - on 06/28/2012 - added code to strip out the prefix char from columns that are flagged as Prefixed in delimited files
+12) Geetha - on 06/28/2012 - added code to re-trim the columns after stripping out quotes in delimited files
+13) Geetha - on 06/28/2012 - added a null check in TrimFields()
+14) Geetha - on 08/29/2012 - modified RemovePrefix() to remove the prefix if length of field value is 1
+15) Geetha - on 11/01/2012 - added a case for attribute NumberAsText in ParseSchema() with no implementation so that attribute not supported exception is not thrown- TextFieldSchema.cs
+16) Geetha - on 12/26/2012 - added an empty implementation for the case where attribute name is "addleadingzeros" or  "addleadingzerosifnotempty" in ParseSchema() so that it does not throw an exception
+- TextFieldSchema.cs
+17) Geetha - on 12/27/2012 - added client to specify dateformat at Table level- TextFieldSchema.cs
+18) Geetha - on 12/27/2012 - added code to parse date string using dateformat, if specified- TextField.cs 
+19) Geetha - on 01/03/2013 - added code to include exception stack in error msg in ParseToDataTable() - TextFieldParser.cs 
+20) Geetha - on 01/03/2013 - set the default value of DateFormat to null - TextFieldSchema.cs 
+21) Geetha - on 08/27/2013 - added support to read empty (where all fields are empty) data rows in  fixed-width and delimited files - TextFieldParser.cs 
+22) Geetha - on 08/30/2013 - added support to read null data rows in  fixed-width and delimited files - TextFieldParser.cs 
+23) Geetha - on 02/14/2014 - prefix in a quoted field containing comma in a csv file is not getting removed. Fixed this. - TextFieldParser.cs 
+24) Geetha - on 01/19/2016 - upgraded to VS2013 solution and .Net 4.5.2 framework
+25) Geetha - on 02/11/2016 - modified code to trim the fields starting or ending with quotes only after they are recombined so as to preserve any inner space(s) - TextFieldParser.cs
+26) Geetha - on 05/05/2016 - modified code in ParseToDataTable() to consider noOfTopDataRowsToSkip attribute value in layout file and skip those many rows accordingly when reading the file
+27) Geetha - on 08/05/2016 - modified code in GetFieldArray() to reset NUL terminated strings with an empty string
+28) Rohit -  on 12/22/2016 - modified code in RecombineQuotedFields() to handle the scenario where the quoted string ends in a comma
+29) Anoop -  on 06/16/2017 - modified code in RecombineQuotedFields() to handle the scenario where there is a quoted string prefix in a field e.g |"ABC" DEF| 
+30) Geetha - on 03/12/2019 - modified code in RecombineQuotedFields() to handler the scenario where there are 2 delimiters in succession (i.e without a space) in a column value
+31) Geetha - on 03/12/2019 - added code in GetFieldArray() to include message and stack trace of original exception in the rethrown exception
+32) Geetha - on 09/18/2019 - modified code in ParseToDataTable() to consider removeAllQuotes attribute value in layout file and remove all quotes when reading the file
+33) Geetha - on 05/07/2020 - modified code in TextField to support double and decimal data types with $prefix or space after minus sign - TextField.cs 
+34) Geetha - on 05/07/2020 - added support for skipandcontinuetonextrowonerror and skiponerrorthreshold attributes in table node in schema file - TextFieldSchema.cs
+35) Geetha - on 05/07/2020 - added support for generation of error file, and skip and continue to next row on error functionality - TextFieldParser.cs
+36) Geetha - on 05/26/2020 - added property IsRequired - TextField.cs 
+37) Geetha - on 05/26/2020 - added support for isrequired attribute for date fields - TextFieldSchema.cs
+38) Geetha - on 05/26/2020 - added support for validation of required date field(s) when skipandcontinuetonextrowonerror is set to true - TextFieldParser.cs
+39) Geetha - on 01/09/2020 - modified code to re-throw the exception if unable to parse datetime field and skipandcontinuetonextrowonerror is set to false  - TextFieldParser.cs
+40) Geetha - on 04/14/2020 - modified code to be able to support quoted strings starting with a delimiter char -  TextFieldParser.cs
+41) Geetha - on 09/01/2021 - migrated to .Net5
+42) Manoj - on 12/07/2021 - set GenerateDependencyFile to true
+43) Geetha - on 08/10/2026 - added code to support amounts with sign at the end in data files
+44) Geetha - on 12/07/2026 -  changed TargetFramework from net5.0 to net10.0

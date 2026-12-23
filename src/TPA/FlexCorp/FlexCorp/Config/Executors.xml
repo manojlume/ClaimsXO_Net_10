@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Executors>
+
+  <TPA Id="FlexCorp">
+
+      <Carrier Id="Default">
+        <State>
+          <Validate_Claim>CXC.FlexCorp.StateExecutor.Implementation.ValidateClaimState, CXCFlexCorp.dll</Validate_Claim>
+          <GENERATE_BPS_CLAIM>CXC.FlexCorp.StateExecutor.Implementation.GenerateBPSFile, CXCFlexCorp.dll</GENERATE_BPS_CLAIM>
+        </State>  
+      </Carrier>
+
+
+    <Carrier Id="Kaiser-HH">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.FlexCorp.StateExecutor.Implementation.InsertKPMedicalClaimState, CXCFlexCorp.dll</INSERT_MEDICAL_CLAIM>
+        <GENERATE_PP_CLAIM>CXC.FlexCorp.StateExecutor.Implementation.GeneratePowerPlusClaimState, CXCFlexCorp.dll</GENERATE_PP_CLAIM>
+      </State>
+    </Carrier>
+ 
+  </TPA>
+ 
+</Executors>

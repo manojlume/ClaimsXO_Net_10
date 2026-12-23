@@ -1,0 +1,33 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="|" HasHeaderRow="false" HasTrailerRow="false" DateFormat="yyyy-MM-dd">
+
+	<Field Name="GroupID" DataType="String"/>
+	<Field Name="GroupName" DataType="String"/>
+	<Field Name="ParentGroupID" DataType="String"/>
+	<Field Name="ParentGroupName" DataType="String"/>
+	<Field Name="SubscriberID" DataType="String"/>
+	<Field Name="SubscriberSSN" DataType="String"/>
+	<Field Name="SubscriberFirstName" DataType="String"/>
+	<Field Name="SubscriberLastName" DataType="String"/>
+	<Field Name="MemberID" DataType="String"/>
+	<Field Name="MemberSSN" DataType="String"/>
+	<Field Name="MemberFirstName" DataType="String"/>
+	<Field Name="MemberLastName" DataType="String"/>
+	<Field Name="ClaimID" DataType="String"/>
+	<Field Name="ClaimLineNumber" DataType="String"/>
+	<Field Name="ClaimStatus" DataType="String"/>
+	<Field Name="ServiceBeginDt" DataType="DateTime"/>
+	<Field Name="ServiceEndDt" DataType="DateTime"/>
+	<Field Name="ClaimPaidDt" DataType="DateTime"/>
+	<Field Name="TotalClmPatRespAmt" DataType="Decimal"/>
+	<Field Name="PatientProviderAccountNo" DataType="String"/>
+	<Field Name="ServicingProviderNPI" DataType="String"/>
+	<Field Name="ServicingProviderName" DataType="String"/>
+	<Field Name="BillingProviderNPI" DataType="String"/>
+	<Field Name="BillingProviderName" DataType="String"/>
+	<Field Name="BillingProviderAddressLine1" DataType="String"/>
+	<Field Name="BillingProviderAddressLine2" DataType="String"/>
+	<Field Name="BillingProviderCity" DataType="String"/>
+	<Field Name="BillingProviderState" DataType="String"/>
+	<Field Name="BillingProviderZip" DataType="String"/>
+
+</Table>

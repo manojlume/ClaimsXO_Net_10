@@ -1,0 +1,17 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false" DateFormat="yyyy-MM-dd">
+
+  <Field Name="AdminAlias" DataType="String" />
+  <Field Name="EmployerId" DataType="String" />
+  <Field Name="EmployerName" DataType="String" />
+  <Field Name="EmployeeFirstName" DataType="String" />
+  <Field Name="EmployeeLastName" DataType="String" />
+  <Field Name="EmployeeSSN" DataType="String" />
+  <Field Name="PlanYearName" DataType="String" />
+  <Field Name="PlanName" DataType="String"  />
+  <Field Name="CoverageStartDate" DataType="DateTime" />
+  <Field Name="RunoutEndDate" DataType="DateTime" />
+  <Field Name="PlanYearEndDate" DataType="DateTime" />
+  <Field Name="EmployerCode1" DataType="String"  />
+  <Field Name="ClaimsProcessingGroupID" DataType="String"  />
+</Table>
+

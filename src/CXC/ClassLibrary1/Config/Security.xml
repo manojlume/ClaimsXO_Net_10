@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Security>
+
+  <RijndaelManaged>
+    <PassPhrase>5!9T#840*M7</PassPhrase>
+    <SaltValue>4)2J0M^9$A1</SaltValue>
+    <HashAlgorithm>MD5</HashAlgorithm>
+    <PasswordIterations>3</PasswordIterations>
+    <InitVector>I@5L2P1S$N!*P$AR</InitVector>
+    <KeySize>256</KeySize>
+  </RijndaelManaged>
+
+  
+</Security>
+

@@ -1,0 +1,24 @@
+-- 3ac.WithHistory_AndSentToTAR
+update claim 
+set Processed='TOTAR'
+where ServiceRecordNum in 
+(
+	-- todays claims which were sent only to TAR prior to 10/1
+	select ServiceRecordNum 
+	from Claim
+	where ServiceRecordNum in
+				(
+				--todays claims
+				select distinct ServiceRecordNum
+				from Claim
+				where processed is null
+				and ClaimReceiptType = 'NOT DENIED'
+				and ServiceType in ('H', 'P') 
+				and CarrierId='ABCBS'
+				AND TPAId='TASC'
+				)
+	and CrossOverDate<'2010-10-01'
+	and Processed='TOTAR'
+	AND TPAId='TASC'
+)
+and processed is null 

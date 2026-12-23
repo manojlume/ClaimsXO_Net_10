@@ -1,0 +1,39 @@
+option batch on
+option confirm off
+open s_CXC_p@sftp.payflex.com
+
+lcd \ftp\PayFlex\toCXC\xofilter\encrypted
+cd "FLEX\OUT\XOFilter"
+get -delete *.gz.pgp
+ 
+
+
+lcd \ftp\PayFlex\toCXC\transactions\encrypted
+cd "..\Transactions"
+get -delete *.gz.pgp
+ 
+
+
+lcd \ftp\PayFlex\toCXC\claims\DeltaDental\encrypted
+cd "..\Claims\DeltaDental"
+get -delete *.txt.pgp
+ 
+
+
+lcd \ftp\PayFlex\toCXC\claims\HCSC\encrypted
+cd "..\HCSC"
+get -delete *.txt.pgp 
+
+
+lcd \ftp\PayFlex\toCXC\claims\Aetna\encrypted
+cd "..\Aetna"
+get -delete *.txt.pgp
+ 
+ 
+ 
+lcd \ftp\PayFlex\toCXC\claims\PayFlex\encrypted
+cd "..\PayFlex"
+get -delete *.psv.pgp
+ 
+ 
+exit

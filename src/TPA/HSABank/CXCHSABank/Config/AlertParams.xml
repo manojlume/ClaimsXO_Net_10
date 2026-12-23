@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<AlertParams>
+
+  <TPA Id="HSAB">
+
+    <Carrier Id="Default">
+
+      <MISSING_CLAIM_FEED>
+        <FILTER>
+          <FOR_DATE/>
+        </FILTER>
+        <EMAIL>
+          <SUBJECT>ALERT: CXC did not receive $$CARRIERID$$ $$SERVICETYPE$$ claim feeds for $$TPAID$$</SUBJECT>
+          <BODY>CXC did not receive the following feeds today:</BODY>
+          <!-- #ifdef _xml_preprocess -->
+          <!-- <TO_ADDR>${HSABAlertsToAddress}</TO_ADDR>  -->
+          <!-- #else -->
+          <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+          <!-- #endif -->
+        </EMAIL>
+        <FLAGS>
+          <ENABLED>True</ENABLED>
+        </FLAGS>
+      </MISSING_CLAIM_FEED>
+
+    </Carrier>
+
+
+  </TPA>
+
+</AlertParams>

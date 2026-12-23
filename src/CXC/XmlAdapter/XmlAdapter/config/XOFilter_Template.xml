@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SAACrossOverFilter>
+    <SAAHeader>
+      <TransactionType>CrossOverFilter</TransactionType>
+	  <UniqueIdentifier></UniqueIdentifier>
+	  <CurrentDateTime></CurrentDateTime>
+      <ProcessDetail>
+        <Source>TASC</Source>
+        <Destinations>
+          <Destination>XOEngine</Destination>
+        </Destinations>
+        <NumRecords></NumRecords>
+		<TransformationSuccessCount>-1</TransformationSuccessCount>
+		<TransformationFailureCount>-1</TransformationFailureCount>
+      </ProcessDetail>
+    </SAAHeader>
+    <SAA_CXFilterPayload>
+	</SAA_CXFilterPayload>
+  </SAACrossOverFilter>

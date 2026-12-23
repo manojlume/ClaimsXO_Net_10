@@ -1,0 +1,7 @@
+option batch on
+option confirm off
+open anthemOH
+cd Outbound
+get *.txt
+rm *.txt
+exit

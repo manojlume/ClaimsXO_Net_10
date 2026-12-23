@@ -1,0 +1,67 @@
+﻿<Table Name="Claim"  FileFormat="DELIMITED" Delimiter="," HasHeaderRow="true"  DateFormat="MM/dd/yyyy">
+	<Field  Name="Record Type" DataType="String" />
+	<Field  Name="Submitter ID" DataType="String" />
+	<Field  Name="Carrier ID" DataType="String" />
+	<Field  Name="TPA/Partner ID" DataType="String" />
+	<Field  Name="Employer ID" DataType="String" />
+	<Field  Name="Employer EIN Tax ID" DataType="String" />
+	<Field  Name="Subscriber Employer Employee ID" DataType="String" />
+	<Field  Name="Subscriber SSN" DataType="String" />
+	<Field  Name="Subscriber Partner Employee ID" DataType="String" />
+	<Field  Name="ID Source" DataType="String" />
+	<Field  Name="Subscriber First Name" DataType="String" />
+	<Field  Name="Subscriber Middle Name" DataType="String" />
+	<Field  Name="Subscriber Last Name" DataType="String" />
+	<Field  Name="Subscriber Suffix" DataType="String" />
+	<Field  Name="Subscriber Date of Birth" DataType="date" />
+	<Field  Name="Patient First Name" DataType="String" />
+	<Field  Name="Patient Middle Name" DataType="String" />
+	<Field  Name="Patient Last Name" DataType="String" />
+	<Field  Name="Patient Suffix" DataType="String" />
+	<Field  Name="Patient SSN" DataType="String" />
+	<Field  Name="Patient Date of Birth" DataType="date" />
+	<Field  Name="Patient Gender" DataType="String" />
+	<Field  Name="Patient Relationship to Subscriber" DataType="String" />
+	<Field  Name="Patient Account Number" DataType="String" />
+	<Field  Name="Carrier Plan ID" DataType="String" />
+	<Field  Name="Carrier Claim Number" DataType="String" />
+	<Field  Name="Service Line Number" DataType="String" />
+	<Field  Name="Adjustment Indicator" DataType="String" />
+	<Field  Name="Service Begin Date" DataType="date" />
+	<Field  Name="Service End Date" DataType="date" />
+	<Field  Name="Total Claim Amount" DataType="String" />
+	<Field  Name="Copay Amount" DataType="String" />
+	<Field  Name="Deductible Amount" DataType="String" />
+	<Field  Name="Billed Amount" DataType="String" />
+	<Field  Name="Insurance Allowed Amount" DataType="String" />
+	<Field  Name="Insurance Paid Amount" DataType="String" />
+	<Field  Name="Coinsurance Amount" DataType="String" />
+	<Field  Name="Patient Responsibility Amount" DataType="String" />
+	<Field  Name="Claim Adjudication Date" DataType="date" />
+	<Field  Name="Service Type Code" DataType="String" />
+	<Field  Name="Diagnosis Code" DataType="String" />
+	<Field  Name="Procedure Code" DataType="String" />
+	<Field  Name="In Network" DataType="String" />
+	<Field  Name="Provider Facility Name" DataType="String" />
+	<Field  Name="Provider First Name" DataType="String" />
+	<Field  Name="Provider Last Name" DataType="String" />
+	<Field  Name="Provider Tax ID" DataType="String" />
+	<Field  Name="Provider Address1" DataType="String" />
+	<Field  Name="Provider Address2" DataType="String" />
+	<Field  Name="Provider City" DataType="String" />
+	<Field  Name="Provider State" DataType="String" />
+	<Field  Name="Provider Zip" DataType="String" />
+	<Field  Name="Provider Country" DataType="String" />
+	<Field  Name="Provider Billing Address1" DataType="String" />
+	<Field  Name="Provider Billing Address2" DataType="String" />
+	<Field  Name="Provider Billing City" DataType="String" />
+	<Field  Name="Provider Billing State" DataType="String" />
+	<Field  Name="Provider Billing Zip" DataType="String" />
+	<Field  Name="Provider Billing Country" DataType="String" />
+	<Field  Name="Provider Bank Name" DataType="String" />
+	<Field  Name="Provider Bank Routing Number" DataType="String" />
+	<Field  Name="Provider Bank Account Number" DataType="String" />
+	<Field  Name="Provider Bank Account Type" DataType="String" />
+
+
+</Table>

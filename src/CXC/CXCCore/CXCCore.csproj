@@ -1,0 +1,262 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+	<OutputPath></OutputPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	<EnableDefaultItems>false</EnableDefaultItems>
+	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+	<GenerateDependencyFile>true</GenerateDependencyFile>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>  
+  <ItemGroup>
+    <Reference Include="FileParser">
+      <HintPath>..\..\lib\thirdparty\FileParser.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ClaimConstants.cs" />
+    <Compile Include="CoreConstants.cs" />
+    <Compile Include="Enterprise\Implementation\DataConverter\DataConverterFactory.cs" />
+    <Compile Include="Enterprise\Implementation\DataConverter\FlatXmlDataConverter.cs" />
+    <Compile Include="Enterprise\Interface\IDataConverter.cs" />
+    <Compile Include="Model\Fax.cs" />
+    <Compile Include="Model\Invoice.cs" />
+    <Compile Include="Model\InvoiceLine.cs" />
+    <Compile Include="Model\LifeCycle.cs" />
+    <Compile Include="Model\Patient.cs" />
+    <Compile Include="Model\Payment.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Enterprise\Implementation\DataHandler.cs" />
+    <Compile Include="Enterprise\Implementation\DataModelHandler.cs" />
+    <Compile Include="Enterprise\Implementation\MapMaster.cs" />
+    <Compile Include="Enterprise\Implementation\XmlHandler.cs" />
+    <Compile Include="Enterprise\Implementation\ZonedDecimalHandler.cs" />
+    <Compile Include="Enterprise\Interface\IData.cs" />
+    <Compile Include="Enterprise\Interface\IDataHandler.cs" />
+	<Compile Include="Service References\WEX_APService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="StateExecutor\Implementation\AbsGenerateFileState.cs" />
+    <Compile Include="StateExecutor\Implementation\AbsGenerateMultipleClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\AbsGenerateReportState.cs" />
+    <Compile Include="StateExecutor\Implementation\AbsGenerateTransactionState.cs" />
+    <Compile Include="StateExecutor\Implementation\AggregateClaimsState.cs" />
+    <Compile Include="StateExecutor\Implementation\Alerts\AlertState.cs" />
+    <Compile Include="StateExecutor\Implementation\Alerts\MissingCarrierClaimFeedAlertState.cs" />
+    <Compile Include="StateExecutor\Implementation\ApplyProviderDiscountForClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\AuditProviderPaymentState.cs" />
+    <Compile Include="StateExecutor\Implementation\ArchiveClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\ArchiveState.cs" />
+    <Compile Include="StateExecutor\Implementation\AuditState.cs" />
+    <Compile Include="StateExecutor\Implementation\CheckFaxStatusState.cs" />
+    <Compile Include="StateExecutor\Implementation\CheckProviderState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateClaimFoHPayState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\AbsGenerateClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateExceptionReportState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateInvoicesForTPAClaimsState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateLH1ClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateManualClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateClaimForNonStdTargetState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateMultipleLH1ClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\GeneratePaymentReconciliationReportState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateProviderReportState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateXOFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertClientState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertEmployerRuleState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertGroupMapState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertJobState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertMemberMapState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertProviderState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertTPAApprovedClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertXOFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\LifeCycleStateExecutor.cs" />
+    <Compile Include="StateExecutor\Implementation\MatchTPAApprovedClaimsState.cs" />
+    <Compile Include="StateExecutor\Implementation\PopulateNewProvidersState.cs" />
+    <Compile Include="StateExecutor\Implementation\PrepareToReprocessClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\ProcessWexTransactionLogState.cs" />
+    <Compile Include="StateExecutor\Implementation\ProcessXOFState.cs" />
+    <Compile Include="StateExecutor\Implementation\PullState.cs" />
+    <Compile Include="StateExecutor\Implementation\PushClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\PushReportState.cs" />
+    <Compile Include="StateExecutor\Implementation\PushState.cs" />
+    <Compile Include="StateExecutor\Implementation\PushXOFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\ReCheckProviderState.cs" />
+    <Compile Include="StateExecutor\Implementation\RequestForPaymentState.cs" />
+    <Compile Include="StateExecutor\Implementation\ResetProcessedClaimsForRegenState.cs" />
+    <Compile Include="StateExecutor\Implementation\SendPaymentNotificationState.cs" />
+    <Compile Include="StateExecutor\Implementation\TruncateState.cs" />
+    <Compile Include="StateExecutor\Implementation\UpdateMetricState.cs" />
+    <Compile Include="StateExecutor\Implementation\ValidateClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\ValidateTPAApprovedClaimsState.cs" />
+    <Compile Include="StateExecutor\Interface\ILifeCycleStateExecutor.cs" />
+    <Compile Include="Utility\ClaimHelper.cs" />
+    <Compile Include="Utility\ConfigurationHelper.cs" />
+    <Compile Include="Utility\CustomException.cs" />
+    <Compile Include="Utility\Extension.cs" />
+    <Compile Include="Utility\Helper.cs" />
+    <Compile Include="Utility\ParamReader.cs" />
+    <Compile Include="Utility\SQLSource.cs" />
+    <Compile Include="Model\XmlColumnMap.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ClassLibrary1\CXCSecurity.csproj" />
+    <ProjectReference Include="..\CXCArchiver\CXCArchiver.csproj" />
+    <ProjectReference Include="..\CXCDataAccess\CXCDataAccess.csproj" />
+    <!--<ProjectReference Include="..\CXCFaxer\CXCFaxer.csproj" />-->
+    <ProjectReference Include="..\CXCFileReader\CXCFileReader.csproj" />
+    <ProjectReference Include="..\CXCFileWriter\CXCFileWriter.csproj" />
+    <ProjectReference Include="..\CXCNotifier\CXCNotifier.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Build\SchemaChanges\1.Ticket_24607.sql" />
+    <Content Include="Build\SchemaChanges\10.Ticket_27384.sql" />
+    <Content Include="Build\SchemaChanges\11.Ticket_27540.sql" />
+    <Content Include="Build\SchemaChanges\12.Ticket_27460.sql" />
+    <Content Include="Build\SchemaChanges\13.Ticket_28136.sql" />
+    <Content Include="Build\SchemaChanges\14.Ticket_31751.sql" />
+    <Content Include="Build\SchemaChanges\15.Ticket_33683.sql" />
+    <Content Include="Build\SchemaChanges\16.Ticket_33905.sql" />
+    <Content Include="Build\SchemaChanges\17.Ticket_34041.sql" />
+    <Content Include="Build\SchemaChanges\18.Ticket_34378.sql" />
+    <Content Include="Build\SchemaChanges\19.Ticket_35857.sql" />
+    <Content Include="Build\SchemaChanges\2.Ticket_25570.sql" />
+    <Content Include="Build\SchemaChanges\20.Ticket_37941.sql" />
+    <Content Include="Build\SchemaChanges\21.Ticket_39434.sql" />
+    <Content Include="Build\SchemaChanges\24.Ticket_38757.sql" />
+    <Content Include="Build\SchemaChanges\22.Ticket_38758.sql" />
+    <Content Include="Build\SchemaChanges\23.Ticket_38725.sql" />
+    <Content Include="Build\SchemaChanges\25.Ticket_38726.sql" />
+    <Content Include="Build\SchemaChanges\26.Ticket_40463.sql" />
+    <Content Include="Build\SchemaChanges\27.Ticket_42154.sql" />
+    <Content Include="Build\SchemaChanges\28.Ticket_44120.sql" />
+    <Content Include="Build\SchemaChanges\29.Ticket_44824.sql" />
+    <Content Include="Build\SchemaChanges\3.Ticket_25615.sql" />
+    <Content Include="Build\SchemaChanges\30.Ticket_47501.sql" />
+    <Content Include="Build\SchemaChanges\31.Ticket_48486.sql" />
+    <Content Include="Build\SchemaChanges\32.Ticket_48812.sql" />
+    <Content Include="Build\SchemaChanges\33.Ticket_48879.sql" />
+    <Content Include="Build\SchemaChanges\34.Ticket_54272.sql" />
+    <Content Include="Build\SchemaChanges\35.Ticket_53145.sql" />
+    <Content Include="Build\SchemaChanges\36.Ticket_53146.sql" />
+    <Content Include="Build\SchemaChanges\37.Ticket_53144.sql" />
+    <Content Include="Build\SchemaChanges\38.Ticket_54075.sql" />
+	<Content Include="Build\SchemaChanges\39.Ticket_64933.sql" />
+    <Content Include="Build\SchemaChanges\4.Ticket_25647.sql" />
+	<Content Include="Build\SchemaChanges\40.Ticket_67034.sql" />
+	<Content Include="Build\SchemaChanges\41.Ticket_66949.sql" />	
+    <Content Include="Build\SchemaChanges\42.Ticket_71746.sql" />
+    <Content Include="Build\SchemaChanges\43.Ticket_75953.sql" />
+    <Content Include="Build\SchemaChanges\44.Ticket_77260.sql" />
+    <Content Include="Build\SchemaChanges\45.Ticket_76668.sql" />
+	<Content Include="Build\SchemaChanges\46.Ticket_89393.sql" />
+	<Content Include="Build\SchemaChanges\47.Ticket_89830.sql" />
+	<Content Include="Build\SchemaChanges\48.Ticket_9484.sql" />
+	<Content Include="Build\SchemaChanges\49.Ticket_9517.sql" />
+	<Content Include="Build\SchemaChanges\50.Ticket_9621.sql" />
+	<Content Include="Build\SchemaChanges\51.Ticket_9622.sql" />
+    <Content Include="Build\SchemaChanges\5.Ticket_25693.sql" />
+    <Content Include="Build\SchemaChanges\6.Ticket_26484.sql" />
+    <Content Include="Build\SchemaChanges\7.Ticket_26330.sql" />
+    <Content Include="Build\SchemaChanges\8.Ticket_27213.sql" />
+    <Content Include="Build\SchemaChanges\9.Ticket_27277.sql" />
+    <Content Include="Config\AlertParams.xml" />
+    <Content Include="Config\CoreParams.xml" />
+    <Content Include="Config\Executors.xml" />
+    <Content Include="Config\StateParams.xml" />
+    <Content Include="sqls\Meta.sql" />
+    <Content Include="sqls\schemachanges.txt" />
+    <Content Include="Templates\PostalMethods_DoubleWindow_Template5.txt" />
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.BackupCardResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.DeleteAuthorizationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.DisputedTransactionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.DisputeTransactionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.GetPaymentInformationUrlResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.GetPaymentScheduleResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.GetRecentAccountActivityInternationalResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.GetRecentAccountActivityResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.InstantApprovalResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.MerchantLogCancelResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.MerchantLogCreateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.MerchantLogHistoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.MerchantLogQueryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.MerchantLogRetrieveResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.MerchantLogUpdateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.MerchantResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.ResendNotificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.RetrieveSecureCodeAuthPinResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\CXCCore.WEX_APService.TransactionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Update="Service References\WEX_APService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\WEX_APService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Build\MetaChanges\" />
+    <Folder Include="Service References\WEX_APService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.8" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.8" />
+    <!--<PackageReference Include="System.Security.Permissions" Version="10.0.8" />-->
+    <PackageReference Include="System.ServiceModel.Http" Version="4.10.3" />
+    <PackageReference Include="TaskScheduler" Version="2.12.2" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+	<OutputPath></OutputPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	<EnableDefaultItems>false</EnableDefaultItems>
+	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+	<GenerateDependencyFile>true</GenerateDependencyFile>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>	
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AWSSDK.Core">
+      <HintPath>..\..\lib\thirdparty\AWSSDK.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.S3">
+      <HintPath>..\..\lib\thirdparty\AWSSDK.S3.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Config\ArchiverConfig.cs" />
+    <Compile Include="Constants.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Source\Implementation\Archiver.cs" />
+    <Compile Include="Source\Implementation\CXCAWSS3Archiver.cs" />
+    <Compile Include="Source\Implementation\CXCFileSystemArchiver.cs" />
+    <Compile Include="Source\Interface\IArchiver.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ClassLibrary1\CXCSecurity.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\Archiver.xml" />
+  </ItemGroup>
+</Project>

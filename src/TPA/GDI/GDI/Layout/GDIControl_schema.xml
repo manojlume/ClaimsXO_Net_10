@@ -1,0 +1,27 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" DateFormat="MM/dd/yy">
+
+  <Field Name="Begin_Date" DataType="DateTime" />
+  <Field Name="Pay_Claims_Thru_Date" DataType="DateTime" />
+  <Field Name="Company" DataType="String" />
+  <Field Name="Ext_ID" DataType="String" />
+  <Field Name="Carrier_ID" DataType="String" />
+  <Field Name="Med_EE_Only" DataType="String" />
+  <Field Name="Med_Pay_To_Provider" DataType="String" />
+  <Field Name="Med_Ded" DataType="String" />
+  <Field Name="Med_Copay" DataType="String" />
+  <Field Name="Med_Coins" DataType="String" />
+  <Field Name="RX_EE_Only" DataType="String" />
+  <Field Name="RX_Ded" DataType="String" />
+  <Field Name="RX_Copay" DataType="String" />
+  <Field Name="RX_Coins" DataType="String" />
+  <Field Name="Dental" DataType="String" />
+  <Field Name="added" DataType="String" />
+  <Field Name="updated" DataType="String" />
+  <Field Name="LH1_Employer_Code" DataType="String" />
+  <Field Name="Payee" DataType="String" />
+  <Field Name="TargetSystem" DataType="String" />
+  
+
+</Table>
+
+

@@ -1,0 +1,75 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="	" HasHeaderRow="false">
+
+  <Field Name="HIERARCHYLEVEL1"  DataType="String" Quoted="false"/>
+  <Field Name="HIERARCHYLEVEL2"  DataType="String" Quoted="false"/>
+  <Field Name="HIERARCHYLEVEL3"  DataType="String" Quoted="false"/>
+  <Field Name="FILLER1"  DataType="String" Quoted="false"/>
+  <Field Name="HIERARCHYLEVEL5"  DataType="String" Quoted="false"/>
+  <Field Name="HIERARCHYLEVEL6"  DataType="String" Quoted="false"/>
+  <Field Name="LINEOFBUSINESS"  DataType="String" Quoted="false"/>
+  <Field Name="PHARMACYPRODUCT"  DataType="String" Quoted="false"/>
+  <Field Name="PLANCODEOREXTENSIONOFHIERARCHY"  DataType="String" Quoted="false"/>
+  <Field Name="FUNDINGARRANGEMENT"  DataType="String" Quoted="false"/>
+  <Field Name="BENEFITTIER"  DataType="String" Quoted="false"/>
+  <Field Name="PHARMACYINTEGRATIONOPTIONCODE"  DataType="String" Quoted="false"/>
+  <Field Name="EMPLOYEESSN"  DataType="String" Quoted="false"/>
+  <Field Name="EMPLOYEELASTNAME"  DataType="String" Quoted="false"/>
+  <Field Name="EMPLOYEEFIRSTNAME"  DataType="String" Quoted="false"/>
+  <Field Name="EMPLOYEEZIPCODE"  DataType="String" Quoted="false"/>
+  <Field Name="MEMBERSSN"  DataType="String" Quoted="false"/>
+  <Field Name="WAREHOUSEASSIGNEDMEMBERID"  DataType="String" Quoted="false"/>
+  <Field Name="EMPLOYERASSIGNEDMEMBERID"  DataType="String" Quoted="false"/>
+  <Field Name="MEMBERLASTNAME"  DataType="String" Quoted="false"/>
+  <Field Name="MEMBERFIRSTNAME"  DataType="String" Quoted="false"/>
+  <Field Name="MEMBERGENDER"  DataType="String" Quoted="false"/>
+  <Field Name="MEMBERRELATIONSHIPTOEMPLOYEE"  DataType="String" Quoted="false"/>
+  <Field Name="MEMBERDATEOFBIRTH"  DataType="String" Quoted="false"/>
+  <Field Name="FILLER2"  DataType="String" Quoted="false"/>
+  <Field Name="FILLER3"  DataType="String" Quoted="false"/>
+  <Field Name="CLAIMSTATUS"  DataType="String" Quoted="false"/>
+  <Field Name="DIRECTMEMBERREIMBURSEMENTFLAG"  DataType="String" Quoted="false"/>
+  <Field Name="EMPLOYEENETWORKID"  DataType="String" Quoted="false"/>
+  <Field Name="AFFILIATEDMEDICALGROUPID"  DataType="String" Quoted="false"/>
+  <Field Name="AFFILIATEDMEDICALGROUPNAME"  DataType="String" Quoted="false"/>
+  <Field Name="PRESCRIBINGPROVIDERID"  DataType="String" Quoted="false"/>
+  <Field Name="PRESCRIBINGPROVIDERSPECIALTY"  DataType="String" Quoted="false"/>
+  <Field Name="PRESCRIBERLOCATIONLINE1"  DataType="String" Quoted="false"/>
+  <Field Name="PRESCRIBERLOCATIONLINE2"  DataType="String" Quoted="false"/>
+  <Field Name="PHARMACYID"  DataType="String" Quoted="false"/>
+  <Field Name="PHARMACYZIPCODE"  DataType="String" Quoted="false"/>
+  <Field Name="PAIDDATE"  DataType="String" Quoted="false"/>
+  <Field Name="DATEOFSERVICE"  DataType="String" Quoted="false"/>
+  <Field Name="NATIONALDRUGCODE"  DataType="String" Quoted="false"/>
+  <Field Name="NDCDESCRIPTION"  DataType="String" Quoted="false"/>
+  <Field Name="FORMULARYINDICATOR"  DataType="String" Quoted="false"/>
+  <Field Name="BRANDORGENERICINDICATOR"  DataType="String" Quoted="false"/>
+  <Field Name="SINGLEORMULTISOURCE"  DataType="String" Quoted="false"/>
+  <Field Name="RETAILORMAILORDERCODE"  DataType="String" Quoted="false"/>
+  <Field Name="NEWORREFILL"  DataType="String" Quoted="false"/>
+  <Field Name="DISPENSEDASWRITTENCODE"  DataType="String" Quoted="false"/>
+  <Field Name="QUANTITY"  DataType="String" Quoted="false"/>
+  <Field Name="DAYSSUPPLY"  DataType="String" Quoted="false"/>
+  <Field Name="SUBMITTEDINGREDIENTAMOUNT"  DataType="String" Quoted="false"/>
+  <Field Name="DISPENSINGFEE"  DataType="String" Quoted="false"/>
+  <Field Name="AVERAGEWHOLESALEPRICE"  DataType="String" Quoted="false"/>
+  <Field Name="SALESTAX"  DataType="String" Quoted="false"/>
+  <Field Name="DEDUCTIBLEAMOUNT"  DataType="String" Quoted="false"/>
+  <Field Name="MEMBEROUTOFPOCKETAMOUNT"  DataType="String" Quoted="false"/>
+  <Field Name="PAIDAMOUNT"  DataType="String" Quoted="false"/>
+  <Field Name="AHFPAIDAMOUNT"  DataType="String" Quoted="false"/>
+  <Field Name="BEFOREFUNDDEDUCTIBLE"  DataType="String" Quoted="false"/>
+  <Field Name="FILLER4"  DataType="String" Quoted="false"/>
+  <Field Name="PHIACASBYPASSCODE"  DataType="String" Quoted="false"/>
+  <Field Name="PRICETYPECODE"  DataType="String" Quoted="false"/>
+  <Field Name="CALCULATEDINGREDIENTCOST"  DataType="String" Quoted="false"/>
+  <Field Name="PRESCRIBERIDQUALIFIERCODE"  DataType="String" Quoted="false"/>
+  <Field Name="PRODUCTDISTINCTIONCODE"  DataType="String" Quoted="false"/>
+  <Field Name="EXPANDEDRXCLAIMID"  DataType="String" Quoted="false"/>
+  <Field Name="COMPOUNDCODE"  DataType="String" Quoted="false"/>
+  <Field Name="MAINTENANCEDRUGINDICATOR"  DataType="String" Quoted="false"/>
+  <Field Name="EXPANDEDPRESCRIPTIONNUMBER"  DataType="String" Quoted="false"/>
+  <Field Name="FILLER5"  DataType="String" Quoted="false"/>
+
+</Table>
+
+

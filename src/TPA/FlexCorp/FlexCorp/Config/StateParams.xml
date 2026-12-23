@@ -1,0 +1,251 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<StateParams>
+  
+  <TPA Id="FlexCorp">
+    
+    <Carrier Id="Default">
+      <GENERATE_BPS_CLAIM>
+
+        <TARGET_INFO>
+          <FILE_NAME>FLEXCORP_COC_BPS_VER_001_CURRENTDATETIME.txt</FILE_NAME>
+          <SORT_ORDER>TPAId, CarrierId,ServiceType, ServiceFrom, PayorId, PatientId, PatientFirstName, PatientLastName,  ProviderId, ProviderName</SORT_ORDER>
+        </TARGET_INFO>
+        
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS> 
+          <SET_PROCESSED_DATE_ONLY>False</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+        
+      </GENERATE_BPS_CLAIM>
+
+
+      <GENERATE_PP_CLAIM>
+        <TARGET_INFO>
+          <FILE_NAME>FLEXCORP_COC_POWERPLUS_CARRIERID_MED_VER_001_CURRENTDATETIME.prn</FILE_NAME>
+          <SORT_ORDER>PlanId, PayorId, ServiceFrom</SORT_ORDER>
+        </TARGET_INFO>
+
+        <FLAGS>
+         
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>False</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+      </GENERATE_PP_CLAIM>
+
+
+      <CXCAUDIT>
+        <TO_ADDR>alerts@cxcnetwork.com</TO_ADDR>
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+      </CXCAUDIT>
+    </Carrier>
+
+    
+    
+    <Carrier Id="Anthem">
+
+      <INSERT_MEDICAL_CLAIM>
+        
+        <SOURCE_INFO>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+        
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+          <TARGET_SYSTEM>BPS</TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+        <FLAGS>
+          <CHECK_FOR_DUPLICATES>False</CHECK_FOR_DUPLICATES>
+          <LOOKUP_TPAPARTICIPANT_ID>False</LOOKUP_TPAPARTICIPANT_ID>
+        </FLAGS>
+      </INSERT_MEDICAL_CLAIM>
+
+      <INSERT_PHARMA_CLAIM>
+
+        <SOURCE_INFO>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+        
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+          <TARGET_SYSTEM>BPS</TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+        <FLAGS>
+          <CHECK_FOR_DUPLICATES>False</CHECK_FOR_DUPLICATES>
+          <LOOKUP_TPAPARTICIPANT_ID>False</LOOKUP_TPAPARTICIPANT_ID>
+        </FLAGS>
+      </INSERT_PHARMA_CLAIM>
+
+
+    </Carrier>
+
+    
+    
+    <Carrier Id="CignaTN">
+
+      <INSERT_MEDICAL_CLAIM>
+        
+       
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+          <TARGET_SYSTEM>BPS</TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+        <FLAGS>
+          <CHECK_FOR_DUPLICATES>False</CHECK_FOR_DUPLICATES>
+          <LOOKUP_TPAPARTICIPANT_ID>False</LOOKUP_TPAPARTICIPANT_ID>
+        </FLAGS>
+      </INSERT_MEDICAL_CLAIM>
+
+      <INSERT_PHARMA_CLAIM>
+        
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+          <TARGET_SYSTEM>BPS</TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+        <FLAGS>
+          <CHECK_FOR_DUPLICATES>False</CHECK_FOR_DUPLICATES>
+          <LOOKUP_TPAPARTICIPANT_ID>False</LOOKUP_TPAPARTICIPANT_ID>
+        </FLAGS>
+      </INSERT_PHARMA_CLAIM>
+
+
+    </Carrier>
+    
+    
+
+    <Carrier Id="DeltaTN">
+      
+      <INSERT_DENTAL_CLAIM>
+
+        <SOURCE_INFO>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+          <PROVIDER_NAME>UNSPECIFIED</PROVIDER_NAME>
+          <TARGET_SYSTEM>BPS</TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+        <FLAGS>
+          <CHECK_FOR_DUPLICATES>False</CHECK_FOR_DUPLICATES>
+          <LOOKUP_TPAPARTICIPANT_ID>False</LOOKUP_TPAPARTICIPANT_ID>
+        </FLAGS>
+      </INSERT_DENTAL_CLAIM>
+      
+      
+    </Carrier>
+
+
+
+    <Carrier Id="Guardian">
+
+      <INSERT_DENTAL_CLAIM>
+         
+        <SOURCE_INFO>
+          <DATE_FORMAT>MM/dd/yyyy</DATE_FORMAT>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+          <TARGET_SYSTEM>BPS</TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+        <FLAGS>
+          <CHECK_FOR_DUPLICATES>False</CHECK_FOR_DUPLICATES>
+          <LOOKUP_TPAPARTICIPANT_ID>False</LOOKUP_TPAPARTICIPANT_ID>
+        </FLAGS>
+      </INSERT_DENTAL_CLAIM>
+
+
+    </Carrier>
+
+    
+
+    <Carrier Id="Humana">
+
+      <INSERT_VISION_CLAIM>
+
+        <SOURCE_INFO>
+          <HAS_IMPLIED_DECIMAL>True</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+          <TARGET_SYSTEM>BPS</TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+        <FLAGS>
+          <CHECK_FOR_DUPLICATES>False</CHECK_FOR_DUPLICATES>
+          <LOOKUP_TPAPARTICIPANT_ID>False</LOOKUP_TPAPARTICIPANT_ID>
+        </FLAGS>
+      </INSERT_VISION_CLAIM>
+
+
+    </Carrier>
+
+
+    
+    <Carrier Id="Kaiser-HH">
+
+      <INSERT_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <DATE_FORMAT>MM/dd/yyyy</DATE_FORMAT>
+        </SOURCE_INFO>
+
+
+        <DEFAULT_VALUES>
+          <TARGET_SYSTEM>PP</TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+        <FLAGS>
+          <LOOKUP_TPAPARTICIPANT_ID>False</LOOKUP_TPAPARTICIPANT_ID>
+        </FLAGS>
+      </INSERT_MEDICAL_CLAIM>
+
+      <GENERATE_CLAIM>
+        
+        <SUBJECT>Flexcorp PowerPlus Kaiser-HH Medical Claim file uploaded</SUBJECT>
+        <TO_ADDR>alerts@cxcnetwork.com</TO_ADDR>
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+      </GENERATE_CLAIM>
+
+
+    </Carrier>
+
+ 
+
+    <Carrier Id="VSP">
+
+      <INSERT_VISION_CLAIM>
+    
+        <SOURCE_INFO>
+          <DATE_FORMAT>MMddyyyy</DATE_FORMAT>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+          <PROVIDER_NAME>UNSPECIFIED</PROVIDER_NAME>
+          <TARGET_SYSTEM>BPS</TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+
+        <FLAGS>
+          <CHECK_FOR_DUPLICATES>False</CHECK_FOR_DUPLICATES>
+          <LOOKUP_TPAPARTICIPANT_ID>False</LOOKUP_TPAPARTICIPANT_ID>
+        </FLAGS>
+      </INSERT_VISION_CLAIM>
+
+
+    </Carrier>
+    
+  </TPA>
+  
+</StateParams>

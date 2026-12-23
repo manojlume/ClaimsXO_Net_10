@@ -1,0 +1,30 @@
+<Table Name="Eligibility" FileFormat="Delimited" Delimiter="|" HasHeaderRow="false">
+
+   <Field Name="TransactionCode" DataType="String"/>
+   <Field Name="CustomerNumber" DataType="String"/>
+   <Field Name="EmployeeNumber" DataType="String"/>
+   <Field Name="MemberSSN" DataType="String"/>
+   <Field Name="MemberLastName" DataType="String"/>
+   <Field Name="MemberFirstName" DataType="String"/>
+   <Field Name="MemberDOB" DataType="String"/>
+   <Field Name="MemberMaritalStatus" DataType="String"/>
+   <Field Name="MemberSex" DataType="String"/>
+   <Field Name="RelationshipCode" DataType="String"/>
+   <Field Name="RetireeEmploymentDate" DataType="String"/>
+   <Field Name="Address1" DataType="String"/>
+   <Field Name="Address2" DataType="String"/>
+   <Field Name="City" DataType="String"/>
+   <Field Name="State" DataType="String"/>
+   <Field Name="Zip" DataType="String"/>
+   <Field Name="CoverageType" DataType="String"/>
+   <Field Name="CoverageStartDate" DataType="String"/>
+   <Field Name="CoverageStopDate" DataType="String"/>
+   <Field Name="GroupNumber" DataType="String"/>
+   <Field Name="Subdivision" DataType="String"/>
+   <Field Name="Branch" DataType="String"/> 
+   <Field Name="StatusCode" DataType="String"/>
+   <Field Name="MembersCoveredCode" DataType="String"/>
+        
+ </Table>
+
+

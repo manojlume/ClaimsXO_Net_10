@@ -1,0 +1,25 @@
+﻿<Table Name="Claim" FileFormat="Excel" HasHeaderRow="true" DateFormat="oadate" >
+
+  <Field Name="GroupNumber" DataType="String"/>
+  <Field Name="PatientId" DataType="String"/>
+  <Field Name="SubscriberSSN" DataType="String"/>
+  <Field Name="PatientFirstName" DataType="String"/>
+  <Field Name="PatientMiddleName" DataType="String"/>
+  <Field Name="PatientLastName" DataType="String"/>
+  <Field Name="ClaimNumber" DataType="String"/>
+  <Field Name="LineNumber" DataType="String"/>
+  <Field Name="ServiceStartDate" DataType="Date"/>
+  <Field Name="ServiceEndDate" DataType="Date"/>
+  <Field Name="Deductible" DataType="String"/>
+  <Field Name="CoPay" DataType="String"/>
+  <Field Name="CoInsurance" DataType="String"/>
+  <Field Name="ProcedureDescription" DataType="String"/>
+  <Field Name="MedicalProviderTaxID" DataType="String"/>
+  <Field Name="MedicalProviderName" DataType="String"/>
+  <Field Name="MedicalProviderAddress" DataType="String"/>
+  <Field Name="MedicalProviderCity" DataType="String"/>
+  <Field Name="MedicalProviderState" DataType="String"/>
+  <Field Name="MedicalProviderZip" DataType="String"/>
+
+
+</Table>

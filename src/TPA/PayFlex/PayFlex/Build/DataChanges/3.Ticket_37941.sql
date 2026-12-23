@@ -1,0 +1,1 @@
+﻿update Feed set LastInsertedDateTime = dateadd(hour, 3,  convert(varchar,CrossoverDate,23)) where TPAId='PayFlex' ;

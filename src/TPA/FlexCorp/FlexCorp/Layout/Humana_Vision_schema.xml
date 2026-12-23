@@ -1,0 +1,51 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="true">
+
+<!--<Field Name="dtlrtyp" DataType="String" Quoted="false" Length="1"/>
+<Field Name="SUALID" DataType="String" Quoted="false" Length="15"/>
+<Field Name="Sublstnm" DataType="String" Quoted="false" Length="15"/>
+<Field Name="Subfstnm" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Frmdtsrv" DataType="String" Quoted="false" Length="8"/>
+<Field Name="Todtsrv" DataType="String" Quoted="false" Length="8"/>
+<Field Name="Paid Date" DataType="String" Quoted="false" Length="8"/>
+<Field Name="TrnCode" DataType="String" Quoted="false" Length="3"/>
+<Field Name="Ptname" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Ptresp" DataType="String" Quoted="false" Length="7"/>
+<Field Name="Provnm" DataType="String" Quoted="false" Length="25"/>
+<Field Name="Clmno" DataType="String" Quoted="false" Length="95"/>-->
+
+
+  <!--<Field Name="dtlctlnm" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="branch" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="Subssn" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="Sublstnm" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="Subfstnm" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="SubStreet" DataType="String" Quoted="false" Length="36"/>
+  <Field Name="SubCity" DataType="String" Quoted="false" Length="26"/>
+  <Field Name="SubState" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="Subzip" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="Frmdtsrv" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Todtsrv" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="TrnCode" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="Ptname" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Ptresp" DataType="String" Quoted="false" Length="7"/>
+  <Field Name="Provnm" DataType="String" Quoted="false" Length="25"/>
+  <Field Name="Clmno" DataType="String" Quoted="false" Length="25"/>-->
+
+
+
+  <Field Name="dtlrtyp" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Subaid" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="Sublstnm" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="Subfstnm" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="Frmdtsrv" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Todtsrv" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="TrnCode" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="Subname" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="Ptresp" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="Provnm" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="Filler" DataType="String" Quoted="false" Length="61"/>
+  <Field Name="Clmno" DataType="String" Quoted="false" Length="15"/>
+         
+</Table>
+
+

@@ -1,0 +1,100 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>CXC.HQYV5</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+	<OutputPath></OutputPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	<EnableDefaultItems>false</EnableDefaultItems>
+	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>	
+	<GenerateDependencyFile>true</GenerateDependencyFile>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CXCCore">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCCore.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCDataAccess">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCDataAccess.dll</HintPath>
+    </Reference>
+	    <Reference Include="CXCHQY">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCHQY.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCFileWriter">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCFileWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCNotifier">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCNotifier.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCPayFlex">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCPayFlex.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCSecurity">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCSecurity.dll</HintPath>
+    </Reference>
+    <Reference Include="FileParser">
+      <HintPath>..\..\..\lib\thirdparty\FileParser.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Scripts\**" />
+    <EmbeddedResource Remove="Scripts\**" />
+    <None Remove="Scripts\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="HQYV5_Constants.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertEligibilityFilterState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertTPACarrierClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\MaintainEligibilityFilterState.cs" />
+	<Compile Include="Utility\HQYV5_SQLSource.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\Executors.xml" />
+    <Content Include="Config\StateParams.xml" />
+    <Content Include="Layout\HQYV5_Carrier_ClaimRecord_schema.xml" />
+    <Content Include="Layout\HQYV5_ChannelOnlyFilter_schema.xml" />
+    <Content Include="Layout\HQYV5_CXC_Substantiated_Transactions_schema.xml" />
+    <Content Include="Layout\HQYV5_EligibilityFilter_schema.xml" />
+    <Content Include="Layout\HQYV5_EmployeeClaimBalanceAmt_schema.xml" />
+    <Content Include="Layout\HQYV5_GroupMap_schema.xml" />
+    <Content Include="Layout\HQYV5_ManualClaim_schema.xml" />
+    <Content Include="Layout\HQYV5_ManualEmployee_schema.xml" />
+    <Content Include="Layout\HQYV5_Substantiated_Transactions_schema.xml" />
+    <Content Include="Layout\HQYV5_Substantiated_Transaction_Gen_schema.xml" />
+    <Content Include="Layout\HQYV5_Substantiation_Schema.xml" />
+    <Content Include="Layout\HQYV5_TPA_Finalized_Claims_schema.xml" />
+    <Content Include="Layout\HQYV5_TPA_Substantiated_Transactions_schema.xml" />
+    <Content Include="Layout\HQYV5_Transaction_Schema.xml" />
+    <Content Include="Sqls\Meta.sql" />
+  </ItemGroup>
+  <ItemGroup>
+	<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+	<!--<PackageReference Include="System.Security.Permissions" Version="10.0.8" />-->
+	<PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Build\DataChanges\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Build\MetaChanges\1.Ticket_73752.sql" />
+    <None Include="Build\MetaChanges\2.Ticket_75929.sql" />
+    <None Include="Build\MetaChanges\3.Ticket_75953.sql" />
+    <None Include="Build\MetaChanges\4.Ticket_75969.sql" />
+    <None Include="Build\MetaChanges\5.Ticket_82062.sql" />
+  </ItemGroup>
+<Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="rmdir /S/Q  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HQYV5&#xD;&#xA;&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HQYV5&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HQYV5\config&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HQYV5\sqls&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HQYV5\layout&#xD;&#xA;exit 0" />
+  </Target>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="copy $(ProjectDir)$(OutDir)CXCHQYV5.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\&#xD;&#xA; copy $(ProjectDir)Config\*.xml $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HQYV5\config\&#xD;&#xA; copy $(ProjectDir)sqls\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HQYV5\sqls\&#xD;&#xA; copy $(ProjectDir)layout\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HQYV5\layout\" />
+  </Target>
+</Project>

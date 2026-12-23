@@ -1,0 +1,1727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://aocsolutions.com/EncompassWebServices/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://aocsolutions.com/EncompassWebServices/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">A web service for submitting merchant logs to Encompass.</wsdl:documentation>
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://aocsolutions.com/EncompassWebServices/">
+      <s:element name="CreateMerchantLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:MerchantLogCreateRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="User">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="OrgGroupLoginId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="MerchantLogCreateRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TotalPaymentAmount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Invoices" type="tns:ArrayOfInvoice" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserDefinedFields" type="tns:ArrayOfUserDefinedField" />
+          <s:element minOccurs="0" maxOccurs="1" name="FinancialCodes" type="tns:ArrayOfFinancialCode" />
+          <s:element minOccurs="0" maxOccurs="1" name="ActiveFromDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="ActiveToDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="MccCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeliveryMethod" nillable="true" type="tns:DeliveryMethodEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeliveryAddress" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AlternateMerchantCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BillingCurrency" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CreditLimit" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="MinAmount" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="BackupCardNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MccGroupProfileName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AuthHoldDays" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsExactMatch" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Country" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PoolName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentSchedule" type="tns:ArrayOfPaymentScheduleItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfInvoice">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Invoice" nillable="true" type="tns:Invoice" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Invoice">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="InvoiceNumber" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="InvoiceDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="InvoiceAmount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TaxAmount" nillable="true" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="DiscountAmount" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserDefinedFields" type="tns:ArrayOfUserDefinedField" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="FreeFormText" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FreightAmount" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="LineItems" type="tns:ArrayOfLineItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfUserDefinedField">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="UserDefinedField" nillable="true" type="tns:UserDefinedField" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="UserDefinedField">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="FieldName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValueAsString" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfLineItem">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="LineItem" nillable="true" type="tns:LineItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="LineItem">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAmount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Quantity" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="UnitOfMeasure" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TaxAmount" nillable="true" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="DiscountAmount" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProductCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FinancialCodes" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserDefinedFields" type="tns:ArrayOfUserDefinedField" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfFinancialCode">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="FinancialCode" nillable="true" type="tns:FinancialCode" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="FinancialCode">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="CodeName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValueAsString" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="DeliveryMethodEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="None" />
+          <s:enumeration value="Email" />
+          <s:enumeration value="Fax" />
+          <s:enumeration value="Both" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfPaymentScheduleItem">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PaymentScheduleItem" nillable="true" type="tns:PaymentScheduleItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PaymentScheduleItem">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ActiveFromDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ActiveToDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreditLimit" type="s:decimal" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreateMerchantLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateMerchantLogResult" type="tns:MerchantLogCreateResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MerchantLogCreateResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Card" type="tns:CardInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="MerchantLogResponseCodeEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="Success" />
+          <s:enumeration value="Failed" />
+          <s:enumeration value="InvalidUserCredentials" />
+          <s:enumeration value="AwaitingApproval" />
+          <s:enumeration value="InvalidUserDefinedFieldname" />
+          <s:enumeration value="NoPrivilege" />
+          <s:enumeration value="MerchantLogNotFound" />
+          <s:enumeration value="StandardFieldValidationFailed" />
+          <s:enumeration value="UserDefinedFieldValidationFailed" />
+          <s:enumeration value="InvalidOrganization" />
+          <s:enumeration value="UnavailableAtThisTime" />
+          <s:enumeration value="InsufficientCreditLimit" />
+          <s:enumeration value="NotFound" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="CardInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="CardNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CardSecurityCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpirationDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailPIN" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UpdateMerchantLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:MerchantLogUpdateRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MerchantLogUpdateRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TotalPaymentAmount" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Invoices" type="tns:ArrayOfInvoice" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserDefinedFields" type="tns:ArrayOfUserDefinedField" />
+          <s:element minOccurs="0" maxOccurs="1" name="FinancialCodes" type="tns:ArrayOfFinancialCode" />
+          <s:element minOccurs="1" maxOccurs="1" name="ActiveFromDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ActiveToDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="MccCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeliveryMethod" nillable="true" type="tns:DeliveryMethodEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeliveryAddress" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreditLimit" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="MinAmount" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="MccGroupProfileName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AuthHoldDays" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsExactMatch" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentSchedule" type="tns:ArrayOfPaymentScheduleItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UpdateMerchantLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateMerchantLogResult" type="tns:MerchantLogUpdateResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MerchantLogUpdateResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RetrieveMerchantLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:MerchantLogRetrieveRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MerchantLogRetrieveRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RetrieveMerchantLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetrieveMerchantLogResult" type="tns:MerchantLogRetrieveResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MerchantLogRetrieveResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLog" type="tns:MerchantLog" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="MerchantLog">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TotalPaymentAmount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" type="tns:MerchantLogStatusEnum" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastUpdatedDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReconciliationStatus" type="tns:ReconciliationTypeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Invoices" type="tns:ArrayOfInvoice" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserDefinedFields" type="tns:ArrayOfUserDefinedField" />
+          <s:element minOccurs="0" maxOccurs="1" name="Card" type="tns:CardInfo" />
+          <s:element minOccurs="1" maxOccurs="1" name="ActiveFromDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ActiveToDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="MccCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeliveryMethod" nillable="true" type="tns:DeliveryMethodEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeliveryAddress" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="MerchantLogStatusEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="Closed" />
+          <s:enumeration value="Open" />
+          <s:enumeration value="Reconciled" />
+          <s:enumeration value="Matched" />
+          <s:enumeration value="Expired" />
+          <s:enumeration value="Error" />
+          <s:enumeration value="WaitingForApproval" />
+          <s:enumeration value="Overdrawn" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="ReconciliationTypeEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="NotReconciled" />
+          <s:enumeration value="ReconciledAutomatically" />
+          <s:enumeration value="ReconciledManually" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CancelMerchantLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:MerchantLogCancelRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MerchantLogCancelRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CancelMerchantLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CancelMerchantLogResult" type="tns:MerchantLogCancelResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MerchantLogCancelResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetRecentAccountActivity">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:GetRecentAccountActivityRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetRecentAccountActivityRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AccountNumber" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MaxReturned" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetRecentAccountActivityResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRecentAccountActivityResult" type="tns:GetRecentAccountActivityResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetRecentAccountActivityResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="AvailableBalance" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="Authorizations" type="tns:ArrayOfAuthorization" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfAuthorization">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Authorization" nillable="true" type="tns:Authorization" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Authorization">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="AuthorizationDateTime" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantClass" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantCity" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantState" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantZipCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantCounty" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResponseCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResponseCodeDescription" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ApprovalCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeclineReason1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeclineReason2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MessageType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CountryCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MessageTypeDescription" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetRecentAccountActivityInternational">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:GetRecentAccountActivityRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRecentAccountActivityInternationalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRecentAccountActivityInternationalResult" type="tns:GetRecentAccountActivityInternationalResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetRecentAccountActivityInternationalResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="AvailableBalance" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="Authorizations" type="tns:ArrayOfInternationalAuthorization" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfInternationalAuthorization">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="InternationalAuthorization" nillable="true" type="tns:InternationalAuthorization" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="InternationalAuthorization">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Authorization">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="SourceCurrencyCode" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="SourceCurrencyAmount" nillable="true" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="CurrencyConversionRate" nillable="true" type="s:decimal" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="CreateMerchant">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:MerchantRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MerchantRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" nillable="true" type="tns:MerchantStatusEnum" />
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentMethod" nillable="true" type="tns:MerchantPaymentTypeEnum" />
+          <s:element minOccurs="1" maxOccurs="1" name="NotificationMethod" nillable="true" type="tns:NotificationMethodEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Address" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="City" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StateTerritory" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Zip" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Country" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailAddresses" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="CcEmailAddresses" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="Phone" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Fax" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TaxPayerId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CardNumber" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="SystemManagedCreditLimit" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="UseSingleUseAccounts" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="RemitTemplate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BillingCurrency" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MccCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SingleUseAccountViewPIN" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="OneCard" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ACHAccountNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ACHRoutingNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentGatewayId" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsExactMatch" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="VLPAEnrolled" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="EnrollmentData" type="tns:PaymentGatewayEnrollment" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLevelSettingOverrides" type="tns:MerchantSettings" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="MerchantStatusEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="Active" />
+          <s:enumeration value="Inactive" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="MerchantPaymentTypeEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="MerchantChargedCard" />
+          <s:enumeration value="AutomaticallyChargedCard" />
+          <s:enumeration value="TransactionalFunding" />
+          <s:enumeration value="ACH" />
+          <s:enumeration value="Check" />
+          <s:enumeration value="BankCheck" />
+          <s:enumeration value="Encircle" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="NotificationMethodEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="None" />
+          <s:enumeration value="Email" />
+          <s:enumeration value="Fax" />
+          <s:enumeration value="Both" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="PaymentGatewayEnrollment">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="FirstName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MCC" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DBA" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProcessingBank" type="tns:PaymentGatewayProcessingBank" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BankIdNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ChainCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StoreNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TerminalNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TerminalIdentificationNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CityCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLocationNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AgentNumber" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="PaymentGatewayProcessingBank">
+        <s:restriction base="s:string">
+          <s:enumeration value="FifthThird" />
+          <s:enumeration value="FdmsSouth" />
+          <s:enumeration value="FdmsNorth" />
+          <s:enumeration value="GlobalEast" />
+          <s:enumeration value="Elavon" />
+          <s:enumeration value="Tsys" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="MerchantSettings">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="UseMerchantLevelOverrides" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpirationDays" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpirationReminderDays" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="AutoReconcilePercentAbove" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="AutoReconcilePercentBelow" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CardLimitPadPercentage" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="AggregateInvoices" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="HonorCreditInvoices" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="InvoiceMatching" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="CriMatch" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="Level3AugmentData" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreateMerchantResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateMerchantResult" type="tns:MerchantResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MerchantResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UpdateMerchant">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:MerchantRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateMerchantResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateMerchantResult" type="tns:MerchantResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetrieveMerchantLogHistory">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:MerchantLogRetrieveRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetrieveMerchantLogHistoryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetrieveMerchantLogHistoryResult" type="tns:MerchantLogHistoryResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MerchantLogHistoryResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="History" type="tns:ArrayOfMerchantLogHistory" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfMerchantLogHistory">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="MerchantLogHistory" nillable="true" type="tns:MerchantLogHistory" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="MerchantLogHistory">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueId" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ChangeDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" type="tns:MerchantLogStatusEnum" />
+          <s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AccountNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentMethod" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OperationName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LastUpdatedApplication" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MccCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeliveryAddress" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeliveryMethod" nillable="true" type="tns:DeliveryMethodEnum" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsAccountViewEnabled" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="AccountViewPIN" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="AccountViewPINFails" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ActiveFromDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ActiveToDate" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResendNotification" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Currency" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpirationDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpirationReminderDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="HasTransaction" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserDefinedFields" type="tns:ArrayOfUserDefinedField" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="QueryMerchantLogs">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:MerchantLogQueryRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MerchantLogQueryRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MaxReturned" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="AccountNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeliveryStatus" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreateDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreateDate2" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Amount" nillable="true" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="Amount2" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="BillingCurrency" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CreatedByLastName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserDefinedFields" type="tns:ArrayOfUserDefinedField" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpiringNoDays" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpiringNoDays2" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="HasTransaction" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="LastOperation" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastStatusChangeDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastStatusChangeDate2" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentMethod" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="QueryMerchantLogsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryMerchantLogsResult" type="tns:MerchantLogQueryResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MerchantLogQueryResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueIds" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetBackupCards">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:BackupCardOrderRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="BackupCardOrderRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OrderID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OrderBlocks" type="tns:ArrayOfBackupCardOrderBlock" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfBackupCardOrderBlock">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="BackupCardOrderBlock" nillable="true" type="tns:BackupCardOrderBlock" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="BackupCardOrderBlock">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Quantity" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreditLimit" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="BillingCurrency" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetBackupCardsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetBackupCardsResult" type="tns:BackupCardResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="BackupCardResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="OrderID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BackupCards" type="tns:ArrayOfBackupCardInternational" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:BackupCardResponseCode" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfBackupCardInternational">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="BackupCardInternational" nillable="true" type="tns:BackupCardInternational" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="BackupCardInternational">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="CardNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CVC2" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpirationDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreditLimit" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="ImagePdfAsBase64String" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NameLine1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NameLine2" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="BillingCurrency" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="BackupCardResponseCode">
+        <s:restriction base="s:string">
+          <s:enumeration value="Success" />
+          <s:enumeration value="StillProcessing" />
+          <s:enumeration value="InvalidCredentials" />
+          <s:enumeration value="NoPrivilege" />
+          <s:enumeration value="InvalidOrganization" />
+          <s:enumeration value="InvalidOrderID" />
+          <s:enumeration value="InvalidBlock" />
+          <s:enumeration value="NotEnoughCardsAvailable" />
+          <s:enumeration value="GeneralError" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="InstantApproval">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:InstantApprovalRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="InstantApprovalRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueId" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="UpperBound" nillable="true" type="s:decimal" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InstantApprovalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InstantApprovalResult" type="tns:InstantApprovalResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="InstantApprovalResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="DeleteInstantApproval">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:InstantApprovalRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteInstantApprovalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteInstantApprovalResult" type="tns:InstantApprovalResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteAuthorization">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:DeleteAuthorizationRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DeleteAuthorizationRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AccountNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AuthorizationNumber" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="DeleteAuthorizationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteAuthorizationResult" type="tns:DeleteAuthorizationResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DeleteAuthorizationResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ResendNotification">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:ResendNotificationRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ResendNotificationRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ResendNotificationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ResendNotificationResult" type="tns:ResendNotificationResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ResendNotificationResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetPaymentInformationUrl">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:GetPaymentInformationUrlRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetPaymentInformationUrlRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueID" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetPaymentInformationUrlResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPaymentInformationUrlResult" type="tns:GetPaymentInformationUrlResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetPaymentInformationUrlResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentInformationUrl" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTransactions">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:GetRecentAccountActivityRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTransactionsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTransactionsResult" type="tns:TransactionsResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TransactionsResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Transactions" type="tns:ArrayOfTransaction" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfTransaction">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Transaction" nillable="true" type="tns:Transaction" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Transaction">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="TransactionDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="PostingDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="BillingAmount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SequenceNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantClass" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantDescription" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantCity" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantState" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantZipCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TransactionType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TransactionCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsCredit" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDisputedTransactions">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:DisputedAccountActivityRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DisputedAccountActivityRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="AccountNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="OpenDisputesOnly" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedDate2" nillable="true" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDisputedTransactionsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDisputedTransactionsResult" type="tns:DisputedTransactionsResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DisputedTransactionsResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DisputedTransactions" type="tns:ArrayOfDisputedTransaction" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfDisputedTransaction">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="DisputedTransaction" nillable="true" type="tns:DisputedTransaction" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DisputedTransaction">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="TransactionDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="PostingDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="BillingAmount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SequenceNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantClass" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantDescription" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantCity" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantState" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantZipCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TransactionType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TransactionCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsCredit" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDisputeClosed" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="DisputeAmount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="DisputeRecipients" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DisputeDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="DisputeUserName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DisputeClosedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="DisputeClosedUserName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="DisputeTransaction">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:DisputeTransactionRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DisputeTransactionRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AccountNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TransactionReferenceNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueId" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DisputeAmount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="DisputeRecpients" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DisputeReason" type="tns:DisputeTransactionReasonEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="DisputeReasonOtherDescription" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CloseDispute" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="DisputeTransactionReasonEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="IncorrectAmountBilled" />
+          <s:enumeration value="ChargedMoreThanOnce" />
+          <s:enumeration value="Other" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="DisputeTransactionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DisputeTransactionResult" type="tns:DisputeTransactionResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DisputeTransactionResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:DisputeTransactionResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="DisputeTransactionResponseCodeEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="Failed" />
+          <s:enumeration value="Success" />
+          <s:enumeration value="NotFound" />
+          <s:enumeration value="InvalidLogonCredentials" />
+          <s:enumeration value="NoDisputePrivilege" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="RetrieveSecureCodeAuthPin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:RetrieveSecureCodeAuthPinRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RetrieveSecureCodeAuthPinRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueID" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RetrieveSecureCodeAuthPinResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetrieveSecureCodeAuthPinResult" type="tns:RetrieveSecureCodeAuthPinResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RetrieveSecureCodeAuthPinResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AuthPin" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetPaymentSchedule">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="tns:User" />
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:GetPaymentScheduleRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetPaymentScheduleRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BankNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogUniqueID" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetPaymentScheduleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPaymentScheduleResult" type="tns:GetPaymentScheduleResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetPaymentScheduleResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ResponseCode" type="tns:MerchantLogResponseCodeEnum" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentSchedule" type="tns:ArrayOfPaymentScheduleItemResponse" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfPaymentScheduleItemResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PaymentScheduleItemResponse" nillable="true" type="tns:PaymentScheduleItemResponse" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PaymentScheduleItemResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ActiveFromDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ActiveToDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreditLimit" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProcessedDate" nillable="true" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="CreateMerchantLogSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateMerchantLog" />
+  </wsdl:message>
+  <wsdl:message name="CreateMerchantLogSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateMerchantLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateMerchantLogSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateMerchantLog" />
+  </wsdl:message>
+  <wsdl:message name="UpdateMerchantLogSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateMerchantLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetrieveMerchantLogSoapIn">
+    <wsdl:part name="parameters" element="tns:RetrieveMerchantLog" />
+  </wsdl:message>
+  <wsdl:message name="RetrieveMerchantLogSoapOut">
+    <wsdl:part name="parameters" element="tns:RetrieveMerchantLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="CancelMerchantLogSoapIn">
+    <wsdl:part name="parameters" element="tns:CancelMerchantLog" />
+  </wsdl:message>
+  <wsdl:message name="CancelMerchantLogSoapOut">
+    <wsdl:part name="parameters" element="tns:CancelMerchantLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRecentAccountActivitySoapIn">
+    <wsdl:part name="parameters" element="tns:GetRecentAccountActivity" />
+  </wsdl:message>
+  <wsdl:message name="GetRecentAccountActivitySoapOut">
+    <wsdl:part name="parameters" element="tns:GetRecentAccountActivityResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRecentAccountActivityInternationalSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRecentAccountActivityInternational" />
+  </wsdl:message>
+  <wsdl:message name="GetRecentAccountActivityInternationalSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRecentAccountActivityInternationalResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateMerchantSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateMerchant" />
+  </wsdl:message>
+  <wsdl:message name="CreateMerchantSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateMerchantResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateMerchantSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateMerchant" />
+  </wsdl:message>
+  <wsdl:message name="UpdateMerchantSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateMerchantResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetrieveMerchantLogHistorySoapIn">
+    <wsdl:part name="parameters" element="tns:RetrieveMerchantLogHistory" />
+  </wsdl:message>
+  <wsdl:message name="RetrieveMerchantLogHistorySoapOut">
+    <wsdl:part name="parameters" element="tns:RetrieveMerchantLogHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryMerchantLogsSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryMerchantLogs" />
+  </wsdl:message>
+  <wsdl:message name="QueryMerchantLogsSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryMerchantLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetBackupCardsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetBackupCards" />
+  </wsdl:message>
+  <wsdl:message name="GetBackupCardsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetBackupCardsResponse" />
+  </wsdl:message>
+  <wsdl:message name="InstantApprovalSoapIn">
+    <wsdl:part name="parameters" element="tns:InstantApproval" />
+  </wsdl:message>
+  <wsdl:message name="InstantApprovalSoapOut">
+    <wsdl:part name="parameters" element="tns:InstantApprovalResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteInstantApprovalSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteInstantApproval" />
+  </wsdl:message>
+  <wsdl:message name="DeleteInstantApprovalSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteInstantApprovalResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteAuthorizationSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteAuthorization" />
+  </wsdl:message>
+  <wsdl:message name="DeleteAuthorizationSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteAuthorizationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ResendNotificationSoapIn">
+    <wsdl:part name="parameters" element="tns:ResendNotification" />
+  </wsdl:message>
+  <wsdl:message name="ResendNotificationSoapOut">
+    <wsdl:part name="parameters" element="tns:ResendNotificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentInformationUrlSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPaymentInformationUrl" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentInformationUrlSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPaymentInformationUrlResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTransactions" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTransactionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDisputedTransactionsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDisputedTransactions" />
+  </wsdl:message>
+  <wsdl:message name="GetDisputedTransactionsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDisputedTransactionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DisputeTransactionSoapIn">
+    <wsdl:part name="parameters" element="tns:DisputeTransaction" />
+  </wsdl:message>
+  <wsdl:message name="DisputeTransactionSoapOut">
+    <wsdl:part name="parameters" element="tns:DisputeTransactionResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetrieveSecureCodeAuthPinSoapIn">
+    <wsdl:part name="parameters" element="tns:RetrieveSecureCodeAuthPin" />
+  </wsdl:message>
+  <wsdl:message name="RetrieveSecureCodeAuthPinSoapOut">
+    <wsdl:part name="parameters" element="tns:RetrieveSecureCodeAuthPinResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentScheduleSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPaymentSchedule" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentScheduleSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPaymentScheduleResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ApServiceSoap">
+    <wsdl:operation name="CreateMerchantLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Submit a merchant log for AP processing.</wsdl:documentation>
+      <wsdl:input message="tns:CreateMerchantLogSoapIn" />
+      <wsdl:output message="tns:CreateMerchantLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMerchantLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update an existing merchant log.</wsdl:documentation>
+      <wsdl:input message="tns:UpdateMerchantLogSoapIn" />
+      <wsdl:output message="tns:UpdateMerchantLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetrieveMerchantLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve a merchant log.</wsdl:documentation>
+      <wsdl:input message="tns:RetrieveMerchantLogSoapIn" />
+      <wsdl:output message="tns:RetrieveMerchantLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelMerchantLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancel a merchant log.</wsdl:documentation>
+      <wsdl:input message="tns:CancelMerchantLogSoapIn" />
+      <wsdl:output message="tns:CancelMerchantLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRecentAccountActivity">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get near real-time account activity by merchant log unique id or account number.</wsdl:documentation>
+      <wsdl:input message="tns:GetRecentAccountActivitySoapIn" />
+      <wsdl:output message="tns:GetRecentAccountActivitySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRecentAccountActivityInternational">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get near real-time international account activity by merchant log unique id or account number.</wsdl:documentation>
+      <wsdl:input message="tns:GetRecentAccountActivityInternationalSoapIn" />
+      <wsdl:output message="tns:GetRecentAccountActivityInternationalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateMerchant">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Create a merchant.</wsdl:documentation>
+      <wsdl:input message="tns:CreateMerchantSoapIn" />
+      <wsdl:output message="tns:CreateMerchantSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMerchant">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update a merchant.</wsdl:documentation>
+      <wsdl:input message="tns:UpdateMerchantSoapIn" />
+      <wsdl:output message="tns:UpdateMerchantSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetrieveMerchantLogHistory">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve a list of changes made to a merchant log.</wsdl:documentation>
+      <wsdl:input message="tns:RetrieveMerchantLogHistorySoapIn" />
+      <wsdl:output message="tns:RetrieveMerchantLogHistorySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryMerchantLogs">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Query merchant logs.</wsdl:documentation>
+      <wsdl:input message="tns:QueryMerchantLogsSoapIn" />
+      <wsdl:output message="tns:QueryMerchantLogsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupCards">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get backup cards.</wsdl:documentation>
+      <wsdl:input message="tns:GetBackupCardsSoapIn" />
+      <wsdl:output message="tns:GetBackupCardsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InstantApproval">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Activate Instant Approval for an account.</wsdl:documentation>
+      <wsdl:input message="tns:InstantApprovalSoapIn" />
+      <wsdl:output message="tns:InstantApprovalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteInstantApproval">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete Instant Approval from account.</wsdl:documentation>
+      <wsdl:input message="tns:DeleteInstantApprovalSoapIn" />
+      <wsdl:output message="tns:DeleteInstantApprovalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAuthorization">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete Authorization from account.</wsdl:documentation>
+      <wsdl:input message="tns:DeleteAuthorizationSoapIn" />
+      <wsdl:output message="tns:DeleteAuthorizationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ResendNotification">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Resend a Notification.</wsdl:documentation>
+      <wsdl:input message="tns:ResendNotificationSoapIn" />
+      <wsdl:output message="tns:ResendNotificationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentInformationUrl">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get payment information URL.</wsdl:documentation>
+      <wsdl:input message="tns:GetPaymentInformationUrlSoapIn" />
+      <wsdl:output message="tns:GetPaymentInformationUrlSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactions">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve transactions for an account.</wsdl:documentation>
+      <wsdl:input message="tns:GetTransactionsSoapIn" />
+      <wsdl:output message="tns:GetTransactionsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDisputedTransactions">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve disputed transactions for an account.</wsdl:documentation>
+      <wsdl:input message="tns:GetDisputedTransactionsSoapIn" />
+      <wsdl:output message="tns:GetDisputedTransactionsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DisputeTransaction">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Dispute a transaction.</wsdl:documentation>
+      <wsdl:input message="tns:DisputeTransactionSoapIn" />
+      <wsdl:output message="tns:DisputeTransactionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetrieveSecureCodeAuthPin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve SecureCode PIN for an existing merchant log.</wsdl:documentation>
+      <wsdl:input message="tns:RetrieveSecureCodeAuthPinSoapIn" />
+      <wsdl:output message="tns:RetrieveSecureCodeAuthPinSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentSchedule">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get payment schedule for a merchant log.</wsdl:documentation>
+      <wsdl:input message="tns:GetPaymentScheduleSoapIn" />
+      <wsdl:output message="tns:GetPaymentScheduleSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ApServiceSoap" type="tns:ApServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CreateMerchantLog">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/CreateMerchantLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMerchantLog">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/UpdateMerchantLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetrieveMerchantLog">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/RetrieveMerchantLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelMerchantLog">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/CancelMerchantLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRecentAccountActivity">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetRecentAccountActivity" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRecentAccountActivityInternational">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetRecentAccountActivityInternational" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateMerchant">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/CreateMerchant" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMerchant">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/UpdateMerchant" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetrieveMerchantLogHistory">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/RetrieveMerchantLogHistory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryMerchantLogs">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/QueryMerchantLogs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupCards">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetBackupCards" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InstantApproval">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/InstantApproval" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteInstantApproval">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/DeleteInstantApproval" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAuthorization">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/DeleteAuthorization" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResendNotification">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/ResendNotification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentInformationUrl">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetPaymentInformationUrl" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactions">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetTransactions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDisputedTransactions">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetDisputedTransactions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisputeTransaction">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/DisputeTransaction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetrieveSecureCodeAuthPin">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/RetrieveSecureCodeAuthPin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentSchedule">
+      <soap:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetPaymentSchedule" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ApServiceSoap12" type="tns:ApServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CreateMerchantLog">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/CreateMerchantLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMerchantLog">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/UpdateMerchantLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetrieveMerchantLog">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/RetrieveMerchantLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelMerchantLog">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/CancelMerchantLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRecentAccountActivity">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetRecentAccountActivity" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRecentAccountActivityInternational">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetRecentAccountActivityInternational" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateMerchant">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/CreateMerchant" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMerchant">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/UpdateMerchant" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetrieveMerchantLogHistory">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/RetrieveMerchantLogHistory" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryMerchantLogs">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/QueryMerchantLogs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupCards">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetBackupCards" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InstantApproval">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/InstantApproval" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteInstantApproval">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/DeleteInstantApproval" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAuthorization">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/DeleteAuthorization" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResendNotification">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/ResendNotification" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentInformationUrl">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetPaymentInformationUrl" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactions">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetTransactions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDisputedTransactions">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetDisputedTransactions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisputeTransaction">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/DisputeTransaction" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetrieveSecureCodeAuthPin">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/RetrieveSecureCodeAuthPin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentSchedule">
+      <soap12:operation soapAction="http://aocsolutions.com/EncompassWebServices/GetPaymentSchedule" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ApService">
+    <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">A web service for submitting merchant logs to Encompass.</wsdl:documentation>
+    <wsdl:port name="ApServiceSoap" binding="tns:ApServiceSoap">
+      <soap:address location="https://demoservices.wrightexpresscorpcard.com/services/APService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ApServiceSoap12" binding="tns:ApServiceSoap12">
+      <soap12:address location="https://demoservices.wrightexpresscorpcard.com/services/APService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

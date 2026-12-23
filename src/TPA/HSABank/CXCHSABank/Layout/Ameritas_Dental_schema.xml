@@ -1,0 +1,31 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="true" DateFormat="yyyyMMdd">
+
+	<Field Name="CLAIMNUMBER" DataType="String" Length="12"/>
+	<Field Name="POLICYNUMBER" DataType="String" Length="10"/>
+	<Field Name="CERTIFICATENUMBER" DataType="String" Length="10"/>
+	<Field Name="EMPLOYEELASTNAME" DataType="String" Length="40"/>
+	<Field Name="EMPLOYEEFIRSTNAME" DataType="String" Length="40"/>
+	<Field Name="EMPLOYEEDATEOFBIRTH" DataType="DateTime" Length="8"/>
+	<Field Name="EMPLOYEESSN" DataType="String" Length="9"/>
+	<Field Name="EMPLOYEEZIPCODE" DataType="String" Length="5"/>
+	<Field Name="PATIENTLASTNAME" DataType="String" Length="40"/>
+	<Field Name="PATIENTFIRSTNAME" DataType="String" Length="40"/>
+	<Field Name="PATIENTDATEOFBIRTH" DataType="DateTime" Length="8"/>
+	<Field Name="PATIENTGENDER" DataType="String" Length="1"/>
+	<Field Name="PATIENTRELATION" DataType="String" Length="1"/>
+	<Field Name="PROVIDERNAME" DataType="String" Length="40"/>
+	<Field Name="PROVIDERTAXID" DataType="String" Length="9"/>
+	<Field Name="DATEOFSERVICE" DataType="DateTime" Length="8"/>
+	<Field Name="ADAPROCEDURECODE" DataType="String" Length="5"/>
+	<Field Name="TOOTHNUMBER" DataType="String" Length="2"/>
+	<Field Name="BILLEDAMOUNT" DataType="String" Length="9"/>
+	<Field Name="ALLOWEDAMOUNT" DataType="String" Length="9"/>
+	<Field Name="DEDUCTIBLE" DataType="String" Length="9"/>
+	<Field Name="COINSURANCE" DataType="String" Length="9"/>
+	<Field Name="EXCLUDEDBYMAXIMUM" DataType="String" Length="9"/>
+	<Field Name="PAIDAMOUNT" DataType="String" Length="9"/>
+	<Field Name="DENIEDAMOUNT" DataType="String" Length="9"/>
+	<Field Name="REASONDENIED" DataType="String" Length="4"/>
+	<Field Name="PATIENTRESPONSIBILITY" DataType="String" Length="9"/>
+
+</Table>

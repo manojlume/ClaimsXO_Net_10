@@ -1,0 +1,32 @@
+<Table Name="Approval" FileFormat="Delimited" Delimiter=","  HasHeaderRow="true"  DateFormat="MMddyyyy">
+  <Field Name="ImportFileName" DataType="String"/>
+  <Field Name="CarrierID" DataType="String"/>
+  <Field Name="CompanyID" DataType="String"/>
+  <Field Name="CXCID" DataType="String"/>
+  <Field Name="EOBNumber" DataType="String"/>
+  <Field Name="PaymentDate" DataType="String"/>
+  <Field Name="PaymentID" DataType="String"/>
+
+  <Field Name="OriginalAmt" DataType="String"/>
+  <Field Name="DiscountAmt" DataType="String"/>
+
+
+  <Field Name="TPASubmittedAmt" DataType="String"/>
+  <Field Name="ApprovedAmt" DataType="String"/>
+  <Field Name="DeniedAmt" DataType="String"/>
+  <Field Name="PendingAmt" DataType="String"/>
+  <Field Name="PaidAmt" DataType="String"/>
+  <Field Name="ClaimAccountPatienRespAmt" DataType="String"/>
+  <Field Name="PayeeName" DataType="String"/>
+  <Field Name="ProviderName" DataType="String"/>
+  <Field Name="ProviderAccount" DataType="String"/>
+  <Field Name="RenderingProviderName" DataType="String"/>
+  <Field Name="ExpenseCategory" DataType="String"/>
+  <Field Name="ExpenseType" DataType="String"/>
+  <Field Name="ParticiapantSSN" DataType="String"/>
+  <Field Name="ParticipantFirstName" DataType="String"/>
+  <Field Name="ParticipantLastName" DataType="String"/>
+  <Field Name="PatientId" DataType="String"/>
+  <Field Name="ServiceRecipientName" DataType="String"/>
+  <Field Name="PatientName" DataType="String"/>
+</Table>

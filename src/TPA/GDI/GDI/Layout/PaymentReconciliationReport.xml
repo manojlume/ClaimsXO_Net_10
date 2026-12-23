@@ -1,0 +1,13 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter=","  HasHeaderRow="true" >
+
+  <Field Name="EOBNumber" DataType="String"/>
+  <Field Name="GDIPaymentNumber" DataType="String"/>
+  <Field Name="CXCPaymentNumber" DataType="String"/>
+  <Field Name="ProviderName" DataType="String"/>
+  <Field Name="CardIssuedDate" DataType="String"/>
+  <Field Name="PaymentCollectedDate" DataType="String"/>
+  <Field Name="AmountCategory" DataType="String"/>
+  <Field Name="ClaimAmount" DataType="String"/>
+  <Field Name="PaymentAmount" DataType="String"/>
+  <Field Name="CXCID" DataType="String"/>
+</Table>

@@ -1,0 +1,34 @@
+<Table Name="Eligibility" FileFormat="Delimited" Delimiter="|" HasHeaderRow="false">
+
+  <Field Name="CarrierId" DataType="String"   />
+  <Field Name="EmployerId" DataType="String"   />
+  <Field Name="EmployerName" DataType="String"   />
+  <Field Name="ParticipantSSN" DataType="String"   />
+  <Field Name="ParticipantId" DataType="String"   />
+  <Field Name="ParticipantFirstName" DataType="String"   />
+  <Field Name="ParticipantMiddleInitial" DataType="String"   />
+  <Field Name="ParticipantLastName" DataType="String"   />
+  <Field Name="CUMBID" DataType="String"   />
+  <Field Name="ConnectedClaims_Medical" DataType="String"   />
+  <Field Name="ConnectedClaims_Dental" DataType="String"   />
+  <Field Name="ConnectedClaims_Vision" DataType="String"   />
+  <Field Name="ConnectedClaims_RX" DataType="String"   />
+  <Field Name="Autopay_Medical" DataType="String"   />
+  <Field Name="Autopay_Dental" DataType="String"   />
+  <Field Name="Autopay_Vision" DataType="String"   />
+  <Field Name="Autopay_RX" DataType="String"   />
+  <Field Name="DebitCardSubstantiation" DataType="String"   />
+  <Field Name="EECopayCode_Medical" DataType="String"   />
+  <Field Name="EECopayCode_Dental" DataType="String"   />
+  <Field Name="EECopayCode_Vision" DataType="String"   />
+  <Field Name="EECopayCode_RX" DataType="String"   />
+  <Field Name="PlanStartDate" DataType="String"   />
+  <Field Name="PlanEndDate" DataType="String"   />
+  <Field Name="CoverageStartDate" DataType="String"   />
+  <Field Name="CoverageEndDate" DataType="String"   />
+  <Field Name="RunOutDate" DataType="String"   />
+  <Field Name="GracePeriodEndDate" DataType="String"   />
+  
+ 
+</Table>
+

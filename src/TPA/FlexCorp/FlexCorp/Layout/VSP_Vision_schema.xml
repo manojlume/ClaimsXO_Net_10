@@ -1,0 +1,18 @@
+<Table Name="Claim" FileFormat="Delimited" HasHeaderRow="false" HasTrailerRow="false">
+  
+  <Field Name="GRPBILLID" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="DIVPRCDID" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="CLMNBR" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="CLMBCHLOCC" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="MBRID" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="MBRLNAME" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="MBRFNAME" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="PATLNAME" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="PATFNAME" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="PATRELCD" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="SVCDT" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="PATEXP" DataType="String" Quoted="false" Length="7"/>
+         
+</Table>
+
+

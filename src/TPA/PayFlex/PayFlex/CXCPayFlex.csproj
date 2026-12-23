@@ -1,0 +1,231 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>CXC.PayFlex</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+	<OutputPath></OutputPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	<EnableDefaultItems>false</EnableDefaultItems>
+	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+	<GenerateDependencyFile>true</GenerateDependencyFile>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CXCCore">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCCore.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCDataAccess">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCFileWriter">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCFileWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCNotifier">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCNotifier.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCSecurity">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCSecurity.dll</HintPath>
+    </Reference>
+    <Reference Include="FileParser">
+      <HintPath>..\..\..\lib\thirdparty\FileParser.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Scripts\**" />
+    <Compile Remove="TaskList\**" />
+    <EmbeddedResource Remove="Scripts\**" />
+    <EmbeddedResource Remove="TaskList\**" />
+    <None Remove="Scripts\**" />
+    <None Remove="TaskList\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="PayFlex_Constants.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StateExecutor\Implementation\AuditClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\AuditTransactionsState.cs" />
+    <Compile Include="StateExecutor\Implementation\CheckDuplicateClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\CheckDuplicateTransactionState.cs" />
+    <Compile Include="StateExecutor\Implementation\ConsolidateClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateEmployeeClaimBalanceAmtState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateManualClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateManualEmployeeState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateSubstantiatedTransactionsState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertChannelSpecificFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertPayFlexCarrierClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertAetnaTradClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertDeltaDentalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertEligibilityFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertHCSCClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertTPAFinalizedClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertTPAFinalizedTransactionState.cs" />
+    <Compile Include="StateExecutor\Implementation\MatchClaimsWithTransactions.cs" />
+    <Compile Include="StateExecutor\Implementation\MoveErrorFilesForStagingState.cs" />
+    <Compile Include="StateExecutor\Implementation\ProcessChannelOnlyFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\ProcessTPAFinalizedClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\ProcessTPAFinalizedTransactionState.cs" />
+    <Compile Include="StateExecutor\Implementation\ResetXXOutConsolidatedClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\ResetXXOutDebitCardTransactionState.cs" />
+    <Compile Include="StateExecutor\Implementation\UpdateSubstantiationMetricState.cs" />
+    <Compile Include="StateExecutor\Implementation\ValidateClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\ValidateConsolidatedClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\ValidateDebitCardTransactionState.cs" />
+    <Compile Include="StateExecutor\Implementation\ProcessPayFlexSubstantiatedTransactionState.cs" />
+    <Compile Include="StateExecutor\Implementation\ValidateTPAFinalizedClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\ValidateTPAFinalizedTransactionState.cs" />
+    <Compile Include="StateExecutor\Implementation\XOutValidConsolidatedClaimsState.cs" />
+    <Compile Include="StateExecutor\Implementation\XOutValidTransactionsState.cs" />
+    <Compile Include="Utility\Matching\CoveragePeriod.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleX1.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleX2.cs" />
+    <Compile Include="Utility\PayFlex_SQLSource.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertDebitCardTransactionState.cs" />
+    <Compile Include="Utility\PayFlex_Helper.cs" />
+    <Compile Include="Utility\Matching\Helper.cs" />
+    <Compile Include="Utility\Matching\ClaimAmount.cs" />
+    <Compile Include="Utility\Matching\ClaimsCombo.cs" />
+    <Compile Include="Utility\Matching\ConsolidatedClaim.cs" />
+    <Compile Include="Utility\Matching\Transaction.cs" />
+    <Compile Include="Utility\Matching\IMatchingRule.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleA1.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleA2.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleA4.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleA5.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleA7.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleA8.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleB1.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleB2.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleC1.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleC2.cs" />
+    <Compile Include="Utility\Matching\MatchingRuleFactory.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Build\DataChanges\1.Ticket_24835.sql" />
+    <Content Include="Build\DataChanges\2.Ticket_28136.sql" />
+    <Content Include="Build\DataChanges\3.Ticket_37941.sql" />
+    <Content Include="Build\DataChanges\4.Ticket_38758.sql" />
+    <Content Include="Build\DataChanges\5.Ticket_40463.sql" />
+    <Content Include="Build\DataChanges\6.Ticket_42912.sql" />
+    <Content Include="Build\DataChanges\7.Ticket_43202.sql" />
+    <Content Include="Build\DataChanges\8.Ticket_44249.sql" />
+    <Content Include="Build\DataChanges\9.Ticket_44824.sql" />
+    <Content Include="Build\MetaChanges\1-24738.sql" />
+    <Content Include="Build\MetaChanges\10.Ticket_33996.sql" />
+    <Content Include="Build\MetaChanges\11.Ticket_33991.sql" />
+    <Content Include="Build\MetaChanges\12.Ticket_33990.sql" />
+    <Content Include="Build\MetaChanges\13.Ticket_33989.sql" />
+    <Content Include="Build\MetaChanges\14.Ticket_33994.sql" />
+    <Content Include="Build\MetaChanges\15.Ticket_34000.sql" />
+    <Content Include="Build\MetaChanges\16.Ticket_33992.sql" />
+    <Content Include="Build\MetaChanges\17.Ticket_34024.sql" />
+    <Content Include="Build\MetaChanges\18.Ticket_33999.sql" />
+    <Content Include="Build\MetaChanges\19.Ticket_33995.sql" />
+    <Content Include="Build\MetaChanges\2.Ticket_26579.sql" />
+    <Content Include="Build\MetaChanges\20.Ticket_33998.sql" />
+    <Content Include="Build\MetaChanges\21.Ticket_34002.sql" />
+    <Content Include="Build\MetaChanges\22.Ticket_34001.sql" />
+    <Content Include="Build\MetaChanges\23.Ticket_33862.sql" />
+    <Content Include="Build\MetaChanges\24.Ticket_34378.sql" />
+    <Content Include="Build\MetaChanges\25.Ticket_36476.sql" />
+    <Content Include="Build\MetaChanges\26.Ticket_36477.sql" />
+    <Content Include="Build\MetaChanges\27.Ticket_36478.sql" />
+    <Content Include="Build\MetaChanges\28.Ticket_36484.sql" />
+    <Content Include="Build\MetaChanges\29.Ticket_36684.sql" />
+    <Content Include="Build\MetaChanges\3.Ticket_26578.sql" />
+    <Content Include="Build\MetaChanges\30.Ticket_36655.sql" />
+    <Content Include="Build\MetaChanges\31.Ticket_37224.sql" />
+    <Content Include="Build\MetaChanges\32.Ticket_37225.sql" />
+    <Content Include="Build\MetaChanges\33.Ticket_37226.sql" />
+    <Content Include="Build\MetaChanges\34.Ticket_40222.sql" />
+    <Content Include="Build\MetaChanges\35.Ticket_40223.sql" />
+    <Content Include="Build\MetaChanges\36.Ticket_40225.sql" />
+    <Content Include="Build\MetaChanges\37.Ticket_40224.sql" />
+    <Content Include="Build\MetaChanges\38.Ticket_38765.sql" />
+    <Content Include="Build\MetaChanges\39.Ticket_38725.sql" />
+    <Content Include="Build\MetaChanges\4.Ticket_27093.sql" />
+    <Content Include="Build\MetaChanges\40.Ticket_42090.sql" />
+    <Content Include="Build\MetaChanges\41.Ticket_42091.sql" />
+    <Content Include="Build\MetaChanges\42.Ticket_42253.sql" />
+    <Content Include="Build\MetaChanges\43.Ticket_42252.sql" />
+    <Content Include="Build\MetaChanges\44.Ticket_44251.sql" />
+    <Content Include="Build\MetaChanges\45.Ticket_42911.sql" />
+    <Content Include="Build\MetaChanges\46.Ticket_42912.sql" />
+    <Content Include="Build\MetaChanges\47.Ticket_42913.sql" />
+    <Content Include="Build\MetaChanges\48.Ticket_43202.sql" />
+    <Content Include="Build\MetaChanges\49.Ticket_43460.sql" />
+    <Content Include="Build\MetaChanges\5.Ticket_28136.sql" />
+    <Content Include="Build\MetaChanges\50.Ticket_42092.sql" />
+    <Content Include="Build\MetaChanges\51.Ticket_47847.sql" />
+    <Content Include="Build\MetaChanges\52.Ticket_47848.sql" />
+    <Content Include="Build\MetaChanges\53.Ticket_47504.sql" />
+    <Content Include="Build\MetaChanges\54.Ticket_48876.sql" />
+    <Content Include="Build\MetaChanges\55.Ticket_48877.sql" />
+    <Content Include="Build\MetaChanges\56.Ticket_49315.sql" />
+    <Content Include="Build\MetaChanges\57.Ticket_49432.sql" />
+    <Content Include="Build\MetaChanges\58.Ticket_49466.sql" />
+    <Content Include="Build\MetaChanges\59.Ticket_49977.sql" />
+    <Content Include="Build\MetaChanges\6.Ticket_32885.sql" />
+    <Content Include="Build\MetaChanges\60.Ticket_50414.sql" />
+    <Content Include="Build\MetaChanges\61.Ticket_51911.sql" />
+    <Content Include="Build\MetaChanges\62.Ticket_50337.sql" />
+    <Content Include="Build\MetaChanges\63.Ticket_52959.sql" />
+    <Content Include="Build\MetaChanges\64.Ticket_53739.sql" />
+    <Content Include="Build\MetaChanges\65.Ticket_54269.sql" />
+    <Content Include="Build\MetaChanges\66.Ticket_59397.sql" />
+    <Content Include="Build\MetaChanges\67.Ticket_61817.sql" />
+    <Content Include="Build\MetaChanges\68.Ticket_61818.sql" />
+    <Content Include="Build\MetaChanges\69.Ticket_62114.sql" />
+    <Content Include="Build\MetaChanges\7.Ticket_33568.sql" />
+    <Content Include="Build\MetaChanges\70.Ticket_64933.sql" />
+    <Content Include="Build\MetaChanges\8.Ticket_33993.sql" />
+    <Content Include="Build\MetaChanges\9.Ticket_33997.sql" />
+    <Content Include="Build\MetaChanges\PayFlexPlanEndProcess\2.Ticket_26200.sql" />
+    <Content Include="Build\MetaChanges\PayFlexPlanEndProcess\3.Ticket_25741.sql" />
+    <Content Include="Build\MetaChanges\PayFlexPlanEndProcess\4.Ticket_25739.sql" />
+    <Content Include="Build\MetaChanges\PayFlexPlanEndProcess\5.Ticket_26114.sql" />
+    <Content Include="Build\MetaChanges\PayFlexPlanEndProcess\6.Ticket_25886.sql" />
+    <Content Include="Build\MetaChanges\PayFlexPlanEndProcess\7.Ticket_25885.sql" />
+    <Content Include="Build\MetaChanges\PayFlexPlanEndProcess\8.Ticket_27197.sql" />
+    <Content Include="Config\Executors.xml" />
+    <Content Include="Config\StateParams.xml" />
+    <Content Include="Layout\Aetna_Traditional_schema.xml" />
+    <Content Include="Layout\PayFlexCarrier_ClaimRecord_schema.xml" />
+    <Content Include="Layout\DeltaDental_ClaimRecord_schema.xml" />
+    <Content Include="Layout\EligibilityFilter_schema.xml" />
+    <Content Include="Layout\HCSC_schema.xml" />
+    <Content Include="Layout\PayFlexManualEmployee_schema.xml" />
+    <Content Include="Layout\PayFlex_ChannelOnlyFilter_schema.xml" />
+    <Content Include="Layout\PayFlex_EmployeeClaimBalanceAmt_schema.xml" />
+    <Content Include="Layout\PayFlex_GroupMap_schema.xml" />
+    <Content Include="Layout\PayFlex_ManualClaim_schema.xml" />
+    <Content Include="Layout\PayFlex_Substantiated_Transaction_Gen_schema.xml" />
+    <Content Include="Layout\PayFlex_Substantiation_Schema.xml" />
+    <Content Include="Layout\PayFlex_Transaction_Schema.xml" />
+    <Content Include="Sqls\Meta.sql" />
+    <Content Include="Sqls\SchemaChanges.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.1" />
+	<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+	<!--<PackageReference Include="System.Security.Permissions" Version="10.0.8" />-->
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Utility\Matching\MatchingRuleA3.cs" />
+    <Compile Remove="Utility\Matching\MatchingRuleA6.cs" />
+  </ItemGroup>
+ <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="rmdir /S/Q  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PayFlex&#xD;&#xA;&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PayFlex&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PayFlex\config&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PayFlex\sqls&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PayFlex\layout&#xD;&#xA;exit 0" />
+  </Target>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="copy $(ProjectDir)$(OutDir)CXCPayFlex.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\&#xD;&#xA; copy $(ProjectDir)Config\*.xml $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PayFlex\config\&#xD;&#xA; copy $(ProjectDir)sqls\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PayFlex\sqls\&#xD;&#xA; copy $(ProjectDir)layout\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\PayFlex\layout\" />
+  </Target>
+</Project>
+
+

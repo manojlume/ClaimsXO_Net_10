@@ -1,0 +1,23 @@
+﻿<Table Name="Claim" FileFormat="Delimited" HasHeaderRow="true" HasTrailerRow="true" noOfTopDataRowsToSkip ="1">
+
+  <Field Name="DetailRecordType" DataType="String" />
+  <Field Name="InvoiceDate" DataType="String" />
+  <Field Name="ClaimID" DataType="String" />
+  <Field Name="ClaimStatus" DataType="String" />
+  <Field Name="FillDate" DataType="String" />
+  <Field Name="SubscriberLastName" DataType="String" />
+  <Field Name="SubscriberFirstName" DataType="String" />
+  <Field Name="GroupID" DataType="String" />
+  <Field Name="MemberID" DataType="String" />
+  <Field Name="PatientRelationship" DataType="String" />
+  <Field Name="PatientLastName" DataType="String" />
+  <Field Name="PatientFirstName" DataType="String" />
+  <Field Name="PharmacyName" DataType="String" />
+  <Field Name="PatientDeductible" DataType="String" />
+  <Field Name="PatientCopay" DataType="String" />
+  <Field Name="GroupName" DataType="String" />
+  <Field Name="SocialSecurityNumber" DataType="String" />
+  
+</Table>
+
+

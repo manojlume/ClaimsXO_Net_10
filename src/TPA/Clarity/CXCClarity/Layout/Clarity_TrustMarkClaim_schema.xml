@@ -1,0 +1,52 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false" DateFormat="MM/dd/yyyy" Skipandcontinuetonextrowonerror="True" SkipOnErrorThreshold="100">
+
+  <Field Name="ClaimNumber" DataType="String"/>
+  <Field Name="ClaimLineNumber" DataType="String"/>
+  <Field Name="GroupNumber" DataType="String" />
+  <Field Name="SocialSecurityNumber" DataType="String"/>
+  <Field Name="MemberNumber" DataType="String" />
+  <Field Name="MemberFullName" DataType="String" />
+  <Field Name="FirstName" DataType="String" />
+  <Field Name="LastName" DataType="String" />
+  <Field Name="PatientFirstName" DataType="String" />
+  <Field Name="PatientLastName" DataType="String" />
+  <Field Name="BirthDate" DataType="DateTime"  />
+  <Field Name="SexCode" DataType="String"/>
+  <Field Name="AddressLine1" DataType="String"/>
+  <Field Name="AddressLine2" DataType="String"/>
+  <Field Name="CityCode" DataType="String"/>
+  <Field Name="StateAbbreviation" DataType="String"/>
+  <Field Name="ZIPCode" DataType="String"/>
+  <Field Name="DateofServiceBegin" DataType="DateTime" IsRequired="True"  />
+  <Field Name="DateofServiceEnd" DataType="DateTime" />
+  <Field Name="PaidDate" DataType="DateTime" />
+  <Field Name="PatientNumber" DataType="String"/>
+  <Field Name="ProviderNumber" DataType="String"/>
+  <Field Name="ProviderFullName" DataType="String"/>
+  <Field Name="AddressLine11" DataType="String"/>
+  <Field Name="AddressLine21" DataType="String"/>
+  <Field Name="CityCode1" DataType="String"/>
+  <Field Name="StateCode" DataType="String"/>
+  <Field Name="ZIPCode1" DataType="String"/>
+  <Field Name="VendorNumber" DataType="String"/>
+  <Field Name="VendorFullName" DataType="String"/>
+  <Field Name="AddressLines1" DataType="String"/>
+  <Field Name="AddressLines2" DataType="String"/>
+  <Field Name="CityCode2" DataType="String"/>
+  <Field Name="StateCode1" DataType="String"/>
+  <Field Name="ZipCode2" DataType="String"/>
+  <Field Name="BenefitPackage" DataType="String"/>
+  <Field Name="ServiceCode" DataType="String"/>
+  <Field Name="ModifierCode" DataType="String"/>
+  <Field Name="ClaimedAmount" DataType="Double"/>
+  <Field Name="AllowedAmount" DataType="Double"/>
+  <Field Name="FeeScheduleCode" DataType="String"/>
+  <Field Name="ProviderCapacity" DataType="String"/>
+  <Field Name="DeductibleAmount" DataType="Double"/>
+  <Field Name="CopayAmount" DataType="Double"/>
+  <Field Name="CoInsuranceAmount" DataType="Double"/>
+  <Field Name="PaidAmount" DataType="Double"/>
+  <Field Name="FormCode" DataType="String"/>
+ 
+
+</Table>

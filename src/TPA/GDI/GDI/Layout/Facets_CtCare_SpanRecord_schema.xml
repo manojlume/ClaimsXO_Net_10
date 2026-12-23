@@ -1,0 +1,18 @@
+<Table Name="Span" FileFormat="FixedWidth" HasHeaderRow="false">
+  <Field Name="RECORD_TYPE" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MEMBER_NUMBER" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="PRODUCT_ID" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="LOB_ID" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="CLASS" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="CONTRACT_TYPE" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="DIVISION_ID" DataType="String" Quoted="false" Length="16"/>
+  <Field Name="EMPLSTAT" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="GROUP_NUMBER" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="MARITALSTAT" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="VOID" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="YMDEFF" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="YMDEND" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="FILLER" DataType="String" Quoted="false" Length="223"/>
+</Table>
+
+

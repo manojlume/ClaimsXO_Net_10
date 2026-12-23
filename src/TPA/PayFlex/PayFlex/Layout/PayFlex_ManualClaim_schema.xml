@@ -1,0 +1,26 @@
+﻿<Table Name="Participant" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+
+  <Field  Name="Reason" />
+  <Field  Name="CrossoverDate" />
+  <Field  Name="XOFileName" />  
+  <Field  Name="ServiceFrom" />
+  <Field  Name="CarrierId" />
+  <Field  Name="Channel" />
+  <Field  Name="EIN" />
+  <Field  Name="ClaimNumber" />
+  <Field  Name="ReimbursementType" />
+  <Field  Name="ParticipantSSN" />
+  <Field  Name="ParticipantFirstName" />
+  <Field  Name="ParticipantLastName" />
+  <Field  Name="PatientFirstName" />
+  <Field  Name="PatientLastName" />
+  <Field  Name="ProviderName" />
+  <Field  Name="Copay" />
+  <Field  Name="Deductible" />
+  <Field  Name="Coins" />
+  <Field  Name="OtherPR" />  
+
+</Table>
+
+
+

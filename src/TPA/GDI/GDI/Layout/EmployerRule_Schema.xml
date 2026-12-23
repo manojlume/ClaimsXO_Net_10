@@ -1,0 +1,7 @@
+﻿<Table Name="EmployerRule" FileFormat="Delimited" Delimiter="," HasHeaderRow="true">
+  <Field Name="Rule" DataType="String" Quoted="false"  />
+  <Field Name="CarrierId" DataType="String" Quoted="false"  />
+  <Field Name="ExtId" DataType="String" Quoted="false"  />
+  <Field Name="EmployerName" DataType="String" Quoted="false"  />
+  <Field Name="ProviderTaxId" DataType="String" Quoted="false"  />
+</Table>

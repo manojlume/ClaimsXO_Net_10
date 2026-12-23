@@ -1,0 +1,44 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false" >
+
+  <Field Name="ClaimNumber" DataType="String" Length="10"/>
+  <Field Name="ChargeNumber" DataType="String" Length="2"/>
+  <Field Name="BillingProviderTIN" DataType="String" Length="9"/>
+  <Field Name="ProviderLastNameOrOrgName" DataType="String" Length="30"/>
+  <Field Name="ProviderFirstName" DataType="String" Length="15"/>
+  <Field Name="ProviderMiddleName" DataType="String" Length="15"/>
+  <Field Name="ProviderAddress1" DataType="String" Length="30"/>
+  <Field Name="ProviderAddress2" DataType="String" Length="30"/>
+  <Field Name="ProviderZip" DataType="String" Length="10"/>
+  <Field Name="ProviderCity" DataType="String" Length="20"/>
+  <Field Name="ProviderState" DataType="String" Length="2"/>
+  <Field Name="InsuredID" DataType="String" Length="11"/>
+  <Field Name="InsuredLastName" DataType="String" Length="20"/>
+  <Field Name="InsuredFirstName" DataType="String" Length="15"/>
+  <Field Name="InsuredMiddleName" DataType="String" Length="15"/>
+  <Field Name="InsuredDateOfBirth" DataType="String" Length="8"/>
+  <Field Name="InsuredSex" DataType="String" Length="1"/>
+  <Field Name="InsuredAddress1" DataType="String" Length="30"/>
+  <Field Name="InsuredAddress2" DataType="String" Length="30"/>
+  <Field Name="InsuredZip" DataType="String" Length="10"/>
+  <Field Name="InsuredCity" DataType="String" Length="20"/>
+  <Field Name="InsuredState" DataType="String" Length="2"/>
+  <Field Name="DependentNumber" DataType="String" Length="2"/>
+  <Field Name="ClaimantLastName" DataType="String" Length="20"/>
+  <Field Name="ClaimantFirstName" DataType="String" Length="15"/>
+  <Field Name="ClaimantMiddleName" DataType="String" Length="15"/>
+  <Field Name="ClaimantDateOfBirth" DataType="String" Length="8"/>
+  <Field Name="ClaimantSex" DataType="String" Length="1"/>
+  <Field Name="RelationshipCode" DataType="String" Length="2"/>
+  <Field Name="GroupID" DataType="String" Length="10"/>
+  <Field Name="DivisionID" DataType="String" Length="10"/>
+  <Field Name="ClaimType" DataType="String" Length="3"/>
+  <Field Name="PlanID" DataType="String" Length="4"/>
+  <Field Name="BenefitLevel" DataType="String" Length="6"/>
+  <Field Name="DateOfService" DataType="String" Length="8"/>
+  <Field Name="Deductible" DataType="String" Length="9"/>
+  <Field Name="Coinsurance" DataType="String" Length="9"/>
+  <Field Name="InsuredSSN" DataType="String" Length="11"/>
+  <Field Name="ClaimantSSN" DataType="String" Length="11"/>
+</Table>
+
+

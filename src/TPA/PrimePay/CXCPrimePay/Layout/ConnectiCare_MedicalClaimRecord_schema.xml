@@ -1,0 +1,20 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false">
+  <Field Name="RECORD-TYPE" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MEMBER_NUMBER" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="CLAIM_NUMBER" DataType="String" Quoted="false" Length="16"/>
+  <Field Name="COPAY_AMOUNT" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="DEDUCT_AMOUNT" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="AMTCOINS" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="CLAIM-TYPE" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="TP-ALLOW" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="TP-PAY" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="STATUS" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="DT_SERVICE" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="YMDPAID" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="RECORD NUMBER" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="LOCATION_CODE" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="IN/OUTPATIENT INDICATOR" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="FILLER" DataType="String" Quoted="false" Length="162"/>
+</Table>
+
+

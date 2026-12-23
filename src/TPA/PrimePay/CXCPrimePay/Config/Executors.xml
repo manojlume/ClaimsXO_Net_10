@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Executors>
+
+  <TPA Id="PrimePay">
+
+    <Carrier Id="Default">
+     
+      <State>
+        <Validate_Claim>CXC.PrimePay.StateExecutor.Implementation.ValidateClaimState, CXCPrimePay.dll</Validate_Claim>
+        <CHECK_EXPENSECOVERAGE>CXC.PrimePay.StateExecutor.Implementation.PerformExpenseBasedCoverageCheck, CXCPrimePay.dll</CHECK_EXPENSECOVERAGE>
+        <UPDATE_POSTVALIDATE>CXC.PrimePay.StateExecutor.Implementation.UpdatePostValidateClaim, CXCPrimePay.dll</UPDATE_POSTVALIDATE>
+        <INSERT_ELIGIBILITY_FILTER>CXC.PrimePay.StateExecutor.Implementation.InsertEligibilityFilterState, CXCPrimePay.dll</INSERT_ELIGIBILITY_FILTER>
+        <GEN_ALG_PROVIDERS>CXC.PrimePay.StateExecutor.Implementation.GenerateALGProviderState, CXCPrimePay.dll</GEN_ALG_PROVIDERS>
+        <INSERT_SUBSTANTIATION_FILTER>CXCCore.StateExecutor.Implementation.InsertFilterState, CXCCore.dll</INSERT_SUBSTANTIATION_FILTER>
+        <Update_PostAgg>CXC.PrimePay.StateExecutor.Implementation.UpdateClaimPostAggregateState, CXCPrimePay.dll</Update_PostAgg>
+        <GEN_ALGCLAIM>CXC.PrimePay.StateExecutor.Implementation.GenerateALGClaimState, CXCPrimePay.dll</GEN_ALGCLAIM>
+        <GEN_ALGCLAIM_REPROCESS>CXC.PrimePay.StateExecutor.Implementation.GenerateALGClaimState, CXCPrimePay.dll</GEN_ALGCLAIM_REPROCESS>
+        <GEN_MANUALCLAIM>CXC.PrimePay.StateExecutor.Implementation.GenerateManualClaimState, CXCPrimePay.dll</GEN_MANUALCLAIM>
+        <GEN_MANUAL_ADJUSTMENT_CLAIM>CXC.PrimePay.StateExecutor.Implementation.GenerateManualAdjustmentClaimState, CXCPrimePay.dll</GEN_MANUAL_ADJUSTMENT_CLAIM>
+        <GEN_MANUALCLAIM_REPROCESS>CXC.PrimePay.StateExecutor.Implementation.GenerateManualClaimState, CXCPrimePay.dll</GEN_MANUALCLAIM_REPROCESS>
+        <GEN_MANUAL_ADJUSTMENT_CLAIM_REPROCESS>CXC.PrimePay.StateExecutor.Implementation.GenerateManualAdjustmentClaimState, CXCPrimePay.dll</GEN_MANUAL_ADJUSTMENT_CLAIM_REPROCESS>
+        <METRIC_UPDATE>CXCCore.StateExecutor.Implementation.UpdateMetricState, CXCCore.dll</METRIC_UPDATE>
+      </State>
+      
+    </Carrier>
+
+    
+    <Carrier Id="CtCare">
+      <State>
+        <INSERT_CLAIM>CXC.PrimePay.StateExecutor.Implementation.InsertConnectiCareClaimState, CXCPrimePay.dll</INSERT_CLAIM>
+        <INSERT_FACETS_CLAIM>CXC.PrimePay.StateExecutor.Implementation.InsertFacetsCtCareClaimState, CXCPrimePay.dll</INSERT_FACETS_CLAIM>
+        <INSERT_UBH_CLAIM>CXC.PrimePay.StateExecutor.Implementation.InsertConnectiCareUBHClaimState, CXCPrimePay.dll</INSERT_UBH_CLAIM>
+      </State>
+    </Carrier>
+    
+    
+    <Carrier Id="CoxHealth">
+      <State>
+        <INSERT_CLAIM>CXC.PrimePay.StateExecutor.Implementation.InsertCoxHealthMedicalClaimState, CXCPrimePay.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+   
+    
+    <Carrier Id="ExcellusBCBS">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.PrimePay.StateExecutor.Implementation.InsertExcellusMedicalClaimState, CXCPrimePay.dll</INSERT_MEDICAL_CLAIM>
+      </State>
+    </Carrier>
+
+    <Carrier Id="Oxford">
+      <State>
+        <INSERT_CLAIM>CXC.PrimePay.StateExecutor.Implementation.InsertOxfordClaimState, CXCPrimePay.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+    <Carrier Id="HighMark">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.PrimePay.StateExecutor.Implementation.InsertHighMarkMedicalClaimState, CXCPrimePay.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.PrimePay.StateExecutor.Implementation.InsertHighMarkPharmaClaimState, CXCPrimePay.dll</INSERT_PHARMA_CLAIM>
+      </State>
+    </Carrier>
+    
+  </TPA>
+
+
+
+</Executors>

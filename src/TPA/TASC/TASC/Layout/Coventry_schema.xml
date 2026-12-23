@@ -1,0 +1,71 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="true">
+<Field Name="Record_Type" DataType="String" Quoted="false" Length="1"/>
+<Field Name="Source_System_ID" DataType="String" Quoted="false" Length="3"/>
+<Field Name="Claim_Type" DataType="String" Quoted="false" Length="4"/>
+<Field Name="Claim_Number" DataType="String" Quoted="false" Length="25"/>
+<Field Name="Claim_Line_Number" DataType="String" Quoted="false" Length="2"/>
+<Field Name="Original_Claim_Number" DataType="String" Quoted="false" Length="25"/>
+<Field Name="Adjusted_Claim_Line_ID" DataType="String" Quoted="false" Length="2"/>
+<Field Name="Adjustment_Reason_Code" DataType="String" Quoted="false" Length="25"/>
+<Field Name="Adjustment_Action_Code" DataType="String" Quoted="false" Length="22"/>
+<Field Name="Claim_Plan_Type" DataType="String" Quoted="false" Length="15"/>
+<Field Name="Member_ID_number" DataType="String" Quoted="false" Length="9"/>
+<Field Name="Member_Type" DataType="String" Quoted="false" Length="2"/> 
+<Field Name="Subscriber_IDX"  DataType="String" Quoted="false" Length="11"/>
+<Field Name="Patient_SSN" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Group_Policy_Number" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Employer_EIN_OR_TIN" DataType="String" Quoted="false" Length="20"/>
+<Field Name="ASO_Flag" DataType="String" Quoted="false" Length="1"/>
+<Field Name="Subscriber_SSN" DataType="String" Quoted="false" Length="9"/>
+<Field Name="Patient_Last_Name" DataType="String" Quoted="false" Length="31"/>
+<Field Name="Patient_MI" DataType="String" Quoted="false" Length="31"/>
+<Field Name="Patient_First_Name" DataType="String" Quoted="false" Length="31"/>
+<Field Name="Suffix" DataType="String" Quoted="false" Length="5"/>
+<Field Name="Service_Start_Date" DataType="String" Quoted="false" Length="8"/>
+<Field Name="Service_End_Date" DataType="String" Quoted="false" Length="8"/>
+<Field Name="Claim_Line_Billed" DataType="String" Quoted="false" Length="10"/>
+
+<Field Name="Approved" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Deductible" DataType="String" Quoted="false" Length="10"/>
+<Field Name="CoPay" DataType="String" Quoted="false" Length="10"/>
+<Field Name="CoInsurance" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Above_U_AND_C" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Not_Covered_Member_Liability_Amount" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Not_Covered_Provider_Write_Off" DataType="String" Quoted="false" Length="10"/>
+
+
+<Field Name="Procedure_Code" DataType="String" Quoted="false" Length="8"/>
+<Field Name="Diagnosis_Code" DataType="String" Quoted="false" Length="7"/>
+<Field Name="Coverage_Category" DataType="String" Quoted="false" Length="5"/>
+<Field Name="Payee_Code" DataType="String" Quoted="false" Length="1"/>
+<Field Name="Date_Received_at_IDX" DataType="String" Quoted="false" Length="8"/>
+<Field Name="Par_Or_NonPar_Flag" DataType="String" Quoted="false" Length="1"/>
+<Field Name="HDHP_Met_Flag" DataType="String" Quoted="false" Length="1"/>
+
+<Field Name="Service_Provider_ID" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Service_Provider_Last_Name" DataType="String" Quoted="false" Length="31"/>
+<Field Name="Service_Provider_First_Name" DataType="String" Quoted="false" Length="31"/>
+<Field Name="Service_Provider_MI" DataType="String" Quoted="false" Length="31"/>
+<Field Name="Service_Provider_Suffix" DataType="String" Quoted="false" Length="10"/>
+
+<Field Name="Payee_Provider_TIN" DataType="String" Quoted="false" Length="9"/>
+<Field Name="Payee_Provider_ID" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Payee_Provider_Last_Name" DataType="String" Quoted="false" Length="31"/>
+<Field Name="Payee_Provider_First_Name" DataType="String" Quoted="false" Length="31"/>
+<Field Name="Payee_Provider_MI" DataType="String" Quoted="false" Length="31"/>
+<Field Name="Payee_Provider_Suffix" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Payee_Prov_Address_1" DataType="String" Quoted="false" Length="30"/>
+<Field Name="Payee_Prov_Address_2" DataType="String" Quoted="false" Length="30"/>
+<Field Name="Payee_Prov_City" DataType="String" Quoted="false" Length="30"/>
+<Field Name="Payee_Prov_State" DataType="String" Quoted="false" Length="2"/>
+<Field Name="Payee_Prov_Zip_Code" DataType="String" Quoted="false" Length="9"/>
+<Field Name="Payee_Prov_Country" DataType="String" Quoted="false" Length="15"/>
+<Field Name="Payee_Prov_Phone" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Bank_Routing_Number" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Bank_Account_Num" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Is_Covered_Flag" DataType="String" Quoted="false" Length="1"/>
+<Field Name="Filler" DataType="String" Quoted="false" Length="367"/>
+  
+</Table>
+
+

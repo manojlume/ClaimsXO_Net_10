@@ -1,0 +1,1 @@
+﻿update lifecycle set Pattern='PF_PayFlex_*_AnthemMedical-MultiClient_Anthem-CC.psv' where cycleid='PayFlexANTHEMCC_ClaimIns' and Pattern='PF_PayFlex_*_Various_Anthem-CC.psv'

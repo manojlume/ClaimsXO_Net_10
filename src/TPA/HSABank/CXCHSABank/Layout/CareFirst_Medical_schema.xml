@@ -1,0 +1,23 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="true" DateFormat="yyyyMMdd">
+
+  <Field Name="Record_Type" DataType="String" Length="1"/>
+  <Field Name="Participant_Id" DataType="String" Length="30"/>
+  <Field Name="Client_Id" DataType="String" Length="25"/>
+  <Field Name="Carrier_Claim_Number" DataType="String" Length="25"/>
+  <Field Name="Copay_Amount" DataType="String" Length="10"/>
+  <Field Name="Transaction_Code" DataType="String" Length="3"/>
+  <Field Name="Process_Date" DataType="DateTime" Length="8"/>
+  <Field Name="Carrier_Id" DataType="String" Length="10"/>
+  <Field Name="Adjustment_Flag" DataType="String" Length="1"/>
+  <Field Name="Deductible_Amount" DataType="String" Length="10"/>
+  <Field Name="CoInsurance_Amount" DataType="String" Length="10"/>
+  <Field Name="Date_Of_Service" DataType="DateTime" Length="8"/>
+  <Field Name="Provider_NPI" DataType="String" Length="9"/>
+  <Field Name="Provider_Name" DataType="String" Length="23"/>
+  <Field Name="Provider_Address1" DataType="String" Length="34"/>
+  <Field Name="Provider_Address2" DataType="String" Length="34"/>
+  <Field Name="Provider_City" DataType="String" Length="24"/>
+  <Field Name="Provider_State" DataType="String" Length="2"/>
+  <Field Name="Provider_ZipCode" DataType="String" Length="5"/>
+
+</Table>

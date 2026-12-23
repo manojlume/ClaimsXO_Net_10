@@ -1,0 +1,176 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="|" HasHeaderRow="true" HasTrailerRow="true">
+
+
+  <Field Name="RECORD_TYPE" DataType="String" />
+  <Field Name="CUSTOMER_ID" DataType="String" />
+  <Field Name="CARRIER_ID" DataType="String" />
+  <Field Name="GROUP_NUMBER" DataType="String" />
+  <Field Name="SEGMENT_CODE" DataType="String" />
+  <Field Name="GROUP_NAME" DataType="String" />
+  <Field Name="SUBSCRIBER_NATIONAL_PLAN" DataType="String" />
+  <Field Name="NASCO_PLAN_CODE" DataType="String" />
+  <Field Name="SUBSCRIBER_NATIONAL_PACKAGE_CODE" DataType="String" />
+  <Field Name="SOURCE_SYSTEM_CODE" DataType="String" />
+  <Field Name="CONTRACT_NUMBER" DataType="String" />
+  <Field Name="CLAIM_NUMBER" DataType="String" />
+  <Field Name="LINE_NUMBER" DataType="String" />
+  <Field Name="CLAIM_CONTROL_NUMBER" DataType="String" />
+  <Field Name="SUBSCRIBER_SSN" DataType="String" />
+  <Field Name="SUBSCRIBER_FIRST_NAME" DataType="String" />
+  <Field Name="SUBSCRIBER_MIDDLE_NAME" DataType="String" />
+  <Field Name="SUBSCRIBER_LAST_NAME" DataType="String" />
+  <Field Name="SUBSCRIBER_ZIP_CODE" DataType="String" />
+  <Field Name="MEMBER_ID" DataType="String" />
+  <Field Name="MEMBER_SSN" DataType="String" />
+  <Field Name="MEMBER_FIRST_NAME" DataType="String" />
+  <Field Name="MEMBER_MIDDLE_NAME" DataType="String" />
+  <Field Name="MEMBER_LAST_NAME" DataType="String" />
+  <Field Name="MEMBER_SUFFIX" DataType="String" />
+  <Field Name="MEMBER_DOB" DataType="String" />
+  <Field Name="MEMBER_GENDER" DataType="String" />
+  <Field Name="RELATIONSHIP_TYPE_CODE" DataType="String" />
+  <Field Name="CLAIM_TYPE" DataType="String" />
+  <Field Name="RECORD_INDICATOR" DataType="String" />
+  <Field Name="CLAIM_STATUS" DataType="String" />
+  <Field Name="RECEIPT_DATE" DataType="String" />
+  <Field Name="PAID_DATE" DataType="String" />
+  <Field Name="ADJUSTMENT_CODE" DataType="String" />
+  <Field Name="ADJUSTMENT_REASON_CODE" DataType="String" />
+  <Field Name="ADJUSTMENT_NUMBER" DataType="String" />
+
+  <Field Name="SERVICE_START_DATE" DataType="String" />
+  <Field Name="SERVICE_END_DATE" DataType="String" />
+
+
+  <Field Name="ADMISSION_DATE_KEY" DataType="String" />
+  <Field Name="DISCHARGE_DATE" DataType="String" />
+  <Field Name="FACILITY_CODE" DataType="String" />
+  <Field Name="PLACE_OF_SERVICE_CODE" DataType="String" />
+  <Field Name="TYPE_OF_BILL" DataType="String" />
+  <Field Name="ADMISSION_TYPE_CODE" DataType="String" />
+  <Field Name="ADMISSION_SOURCE_CODE" DataType="String" />
+  <Field Name="DISCHARGE_STATUS_CODE" DataType="String" />
+  <Field Name="COB_INDICATOR" DataType="String" />
+  <Field Name="COB_SAVINGS_INDICATOR" DataType="String" />
+  <Field Name="MEDICARE_INDICATOR" DataType="String" />
+  <Field Name="PRE_AUTHORIZATION_INDICATOR" DataType="String" />
+  <Field Name="EMERGENCY_INDICATOR" DataType="String" />
+  <Field Name="REFERRAL_INDICATOR" DataType="String" />
+  <Field Name="NETWORK_PAID_INDICATOR" DataType="String" />
+  <Field Name="NETWORK_PROVIDER_INDICATOR" DataType="String" />
+  <Field Name="IN_OUT_OF_PANEL_INDICATOR" DataType="String" />
+  <Field Name="PCP_RESPONSIBILITY_INDICATOR" DataType="String" />
+  <Field Name="ADMINISTRATIVE_SERVICE_ONLY_CODE" DataType="String" />
+  <Field Name="ITS_OUT_OF_AREA_INDICATOR" DataType="String" />
+  <Field Name="DRG_INDICATOR" DataType="String" />
+  <Field Name="PRINCIPAL_DIAGNOSIS_CODE" DataType="String" />
+  <Field Name="DIAGNOSIS_CODE_1" DataType="String" />
+  <Field Name="DIAGNOSIS_CODE_2" DataType="String" />
+  <Field Name="DIAGNOSIS_CODE_3" DataType="String" />
+  <Field Name="DIAGNOSIS_CODE_4" DataType="String" />
+  <Field Name="DIAGNOSIS_CODE_5" DataType="String" />
+  <Field Name="DIAGNOSIS_CODE_6" DataType="String" />
+  <Field Name="DIAGNOSIS_CODE_7" DataType="String" />
+  <Field Name="DIAGNOSIS_CODE_8" DataType="String" />
+  <Field Name="DIAGNOSIS_CODE_9" DataType="String" />
+  <Field Name="REVENUE_CODE" DataType="String" />
+  <Field Name="TYPE_OF_SERVICE" DataType="String" />
+  <Field Name="PROCEDURE_CODE" DataType="String" />
+  <Field Name="PROCEDURE_MODIFIER_1_CODE" DataType="String" />
+  <Field Name="PROCEDURE_MODIFIER_2_CODE" DataType="String" />
+  <Field Name="PROCEDURE_MODIFIER_3_CODE" DataType="String" />
+  <Field Name="ICD9_PROCEDURE_CODE_1" DataType="String" />
+  <Field Name="ICD9_PROCEDURE_CODE_2" DataType="String" />
+  <Field Name="ICD9_PROCEDURE_CODE_3" DataType="String" />
+  <Field Name="ICD9_PROCEDURE_CODE_4" DataType="String" />
+  <Field Name="ICD9_PROCEDURE_CODE_5" DataType="String" />
+  <Field Name="ICD9_PROCEDURE_CODE_6" DataType="String" />
+  <Field Name="PRESENT_ON_ADMISSION_PRINCIPAL" DataType="String" />
+  <Field Name="PRESENT_ON_ADMISSION_02" DataType="String" />
+  <Field Name="PRESENT_ON_ADMISSION_03" DataType="String" />
+  <Field Name="PRESENT_ON_ADMISSION_04" DataType="String" />
+  <Field Name="PRESENT_ON_ADMISSION_05" DataType="String" />
+  <Field Name="PRESENT_ON_ADMISSION_06" DataType="String" />
+  <Field Name="PRESENT_ON_ADMISSION_07" DataType="String" />
+  <Field Name="PRESENT_ON_ADMISSION_08" DataType="String" />
+  <Field Name="PRESENT_ON_ADMISSION_09" DataType="String" />
+  <Field Name="UNITS" DataType="String" />
+  <Field Name="COVERED_DAYS" DataType="String" />
+
+
+  <Field Name="BILLED_AMOUNT" DataType="String" />
+  <Field Name="APPRV_CHG_AMT" DataType="String" />
+  <Field Name="ALLOWED_AMOUNT" DataType="String" />
+  <Field Name="SECDY_ALLW_AMT" DataType="String" />
+  <Field Name="DISCOUNT_AMOUNT" DataType="String" />
+  <Field Name="GRP_LIAB_AMT" DataType="String" />
+  <Field Name="PAID_AMOUNT" DataType="String" />
+  <Field Name="COPAY_AMOUNT" DataType="String" />
+  <Field Name="COINSURANCE_AMOUNT" DataType="String" />
+  <Field Name="DEDUCTIBLE_AMOUNT" DataType="String" />
+
+
+  <Field Name="ACCESS_FEE_AMOUNT" DataType="String" />
+  <Field Name="OTHER_MEMBER_LIABILITY_AMOUNT" DataType="String" />
+  <Field Name="NON_COVERED_CHARGES" DataType="String" />
+  <Field Name="COB_SAVINGS" DataType="String" />
+  <Field Name="TOTAL_MEMBER_LIABILITY_AMOUNT" DataType="String" />
+  <Field Name="CHECK_NUMBER" DataType="String" />
+  <Field Name="SANCTION_CODE_1" DataType="String" />
+  <Field Name="SANCTION_CODE_2" DataType="String" />
+  <Field Name="SANCTION_CODE_3" DataType="String" />
+  <Field Name="SANCTION_CODE_4" DataType="String" />
+  <Field Name="SANCTION_AMOUNT_1" DataType="String" />
+  <Field Name="SANCTION_AMOUNT_2" DataType="String" />
+  <Field Name="SANCTION_AMOUNT_3" DataType="String" />
+  <Field Name="SANCTION_AMOUNT_4" DataType="String" />
+
+
+  <Field Name="MAJOR_DIAGNOSTIC_CATEGORY" DataType="String" />
+  <Field Name="THIRD_PARTY_ADMIN" DataType="String" />
+
+
+  <Field Name="SERVICE_PROVIDER_ID" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_TIN" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_LICENSE_NUMBER" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_NPI_NUMBER" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_FIRST_NAME" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_MIDDLE_NAME" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_LAST_NAME" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_ADDRESS_LINE_1" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_ADDRESS_LINE_2" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_CITY" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_STATE_CODE" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_ZIP_CODE" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_TYPE" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_SPECIALTY" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_SUB_SPECIALTY" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_CLASSIFICATION_CODE" DataType="String" />
+  <Field Name="SERVICE_PROVIDER_FORM_OF_PRACTICE" DataType="String" />
+
+
+
+
+
+  <Field Name="BILLING_PROVIDER_ID" DataType="String" />
+  <Field Name="BILLING_PROVIDER_TIN" DataType="String" />
+  <Field Name="BILLING_PROVIDER_LICENSE_NUMBER" DataType="String" />
+  <Field Name="BILLING_PROVIDER_NPI_NUMBER" DataType="String" />
+  <Field Name="BILLING_PROVIDER_FIRST_NAME" DataType="String" />
+  <Field Name="BILLING_PROVIDER_MIDDLE_NAME" DataType="String" />
+  <Field Name="BILLING_PROVIDER_LAST_NAME" DataType="String" />
+  <Field Name="BILLING_PROVIDER_ADDRESS_LINE_1" DataType="String" />
+  <Field Name="BILLING_PROVIDER_ADDRESS_LINE_2" DataType="String" />
+  <Field Name="BILLING_PROVIDER_CITY" DataType="String" />
+  <Field Name="BILLING_PROVIDER_STATE_CODE" DataType="String" />
+  <Field Name="BILLING_PROVIDER_ZIP_CODE" DataType="String" />
+
+
+  <Field Name="REFERRING_PROVIDER_ID" DataType="String" />
+  <Field Name="REFERRING_PROVIDER_FORM_OF_PRACTICE" DataType="String" />
+  <Field Name="ADMITTING_PROVIDER_ID" DataType="String" />
+  <Field Name="ATTENDING_PROVIDER_ID" DataType="String" />
+
+</Table>
+
+

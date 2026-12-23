@@ -1,0 +1,41 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false">
+<Field Name="HPHC_Subscriber_ID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Subscriber_SSN" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Subscriber_First_Name" DataType="String" Quoted="false" Length="30"/>
+<Field Name="Subscriber_Last_Name" DataType="String" Quoted="false" Length="30"/>
+<Field Name="HPHC_Member_ID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Member_First_Name" DataType="String" Quoted="false" Length="30"/>
+<Field Name="Member_Last_Name" DataType="String" Quoted="false" Length="30"/>
+<Field Name="Member_SSN" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Relationship_to_Subscriber_Code" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Relationship_to_Subscriber_Code2" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Relationship_to_Subscriber_Description" DataType="String" Quoted="false" Length="100"/>
+<Field Name="Carrier_ID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="External_Account_ID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="HPHC_Account_Number" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Division_Number" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Claim_Number" DataType="String" Quoted="false" Length="30"/>
+<Field Name="Service_Begin_Date" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Service_End_Date" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Coinsurance_Amount" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Copay_Amount" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Deductible_Amount" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Paid_Date" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Network_Provider_Indicator" DataType="String" Quoted="false" Length="5"/>
+<Field Name="Network_Provider_Indicator2" DataType="String" Quoted="false" Length="15"/>
+<Field Name="Servicing_Provider_First_Name" DataType="String" Quoted="false" Length="30"/>
+<Field Name="Servicing_Provider_Last_Name" DataType="String" Quoted="false" Length="30"/>
+<Field Name="Servicing_BEH_Facility_Name" DataType="String" Quoted="false" Length="50"/>
+<Field Name="Servicing_BEH_Facility_Name2" DataType="String" Quoted="false" Length="50"/>
+<Field Name="Group_Practice_Code" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Provider_Tax_ID" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Provider_Address1" DataType="String" Quoted="false" Length="100"/>
+<Field Name="Provider_Address2" DataType="String" Quoted="false" Length="100"/>
+<Field Name="Provider_City" DataType="String" Quoted="false" Length="50"/>
+<Field Name="Provider_City2" DataType="String" Quoted="false" Length="50"/>
+<Field Name="Provider_State" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Provider_Zip" DataType="String" Quoted="false" Length="20"/>
+<Field Name="Adjudication_System" DataType="String" Quoted="false" Length="20"/>
+</Table>
+
+

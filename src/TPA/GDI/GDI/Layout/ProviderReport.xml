@@ -1,0 +1,14 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter=","  HasHeaderRow="true" >
+  <Field Name="ProviderID" DataType="String"/>
+  <Field Name="TaxID" DataType="String"/>
+  <Field Name="NPI" DataType="String"/>
+  <Field Name="FirstName" DataType="String"/>
+  <Field Name="LastName" DataType="String"/>
+  <Field Name="Zip" DataType="String"/>
+  <Field Name="ContactName" DataType="String"/>
+  <Field Name="ContactNumber" DataType="String"/>
+  <Field Name="ContactEmailId" DataType="String"/>
+  <Field Name="FaxNumber" DataType="String"/>
+  <Field Name="Status" DataType="String"/>
+  <Field Name="LastUpdatedDate" DataType="String"/>
+</Table>

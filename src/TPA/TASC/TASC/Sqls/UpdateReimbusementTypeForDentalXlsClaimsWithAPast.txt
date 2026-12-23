@@ -1,0 +1,22 @@
+update Claim
+set ReimbursementType='A'
+where ServiceRecordNum in
+(
+	--todays dental xls claims for which there are processed claims from past
+	select distinct ServiceRecordNum
+	from Claim
+	where  ServiceRecordNum in 
+	(
+					--todays dental xls claims
+					select distinct ServiceRecordNum 
+					from Claim
+					where processed is null
+           			and ServiceType ='D'
+					AND EIN='360950820'
+           			and CarrierId ='ABCBS'
+					and TPAId='TASC'
+	  )
+	 and processed = 'Y'
+ )
+ and processed is null
+ and ISNULL(TotalPatientLiability,0)>0

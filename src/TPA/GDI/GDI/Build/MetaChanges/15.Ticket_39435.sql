@@ -1,0 +1,2 @@
+﻿INSERT LifeCycle (CycleId, CycleName, CycleState, CycleStateSeq, CycleEntryPoint, CycleEndPoint, CycleStartTime, CycleEndTime, ContinueOnError, [Pattern],[ConfigFile],[TPAId], [CarrierId],[MapType],[ServiceType]) 
+VALUES ('GDI_ClaimProc', 'GDI_ClaimProc', 'UPDATE_CLAIM_FOR_PROVIDER_DISCOUNT', 6, NULL, NULL, CAST(0x0700000000000000 AS Time), CAST(0x07001A7118020000 AS Time), NULL, null, null, 'GDI', null, null,'H');

@@ -1,0 +1,14 @@
+<Table Name="Pharma" FileFormat="FixedWidth" HasHeaderRow="false">
+  <Field Name="RECORD-TYPE" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MEMBER_NUMBER" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="CLAIM_NUMBER" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="PRESCRIPTION-NBR" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="DT_SERVICE" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="DEDUCT_AMOUNT" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="COPAY_AMOUNT" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="MAIL ORDER INDICATOR" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="FILLER" DataType="String" Quoted="false" Length="229"/>
+</Table>
+
+
+

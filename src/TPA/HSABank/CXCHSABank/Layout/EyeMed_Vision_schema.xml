@@ -1,0 +1,26 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false" DateFormat="MMddyyyy">
+
+  <Field Name="EMPLOYER_TAX_ID" DataType="String" />
+  <Field Name="PARTICIPANT_SSN" DataType="String" />
+  <Field Name="PARTICIPANT_LAST_NAME" DataType="String" />
+  <Field Name="PARTICIPANT_FIRST_NAME" DataType="String" />
+  <Field Name="PARTICIPANT_MIDDLE_INITIAL" DataType="String" />
+  <Field Name="PARTICIPANT_DATE_OF_BIRTH" DataType="DateTime" />
+  <Field Name="PATIENT_LAST_NAME" DataType="String" />
+  <Field Name="PATIENT_FIRST_NAME" DataType="String" />
+  <Field Name="PATIENT_MIDDLE_INITIAL" DataType="String" />
+  <Field Name="CARRIER_SYSTEM" DataType="String" />
+  <Field Name="SERVICE_START_DATE" DataType="DateTime" />
+  <Field Name="SERVICE_THRU_DATE" DataType="DateTime" />
+  <Field Name="CLAIM_NUMBER" DataType="String" />
+  <Field Name="CLAIM_AMOUNT" DataType="String" />
+  <Field Name="PROVIDER_NAME" DataType="String" />
+  <Field Name="PROVIDER_ADDRESS1" DataType="String" />
+  <Field Name="PROVIDER_ADDRESS2" DataType="String" />
+  <Field Name="PROVIDER_CITY" DataType="String" />
+  <Field Name="PROVIDER_STATE" DataType="String" />
+  <Field Name="PROVIDER_ZIP" DataType="String" />
+  <Field Name="PROVIDER_COUNTRY" DataType="String" />
+  <Field Name="CLAIM_TYPE" DataType="String" />
+
+</Table>

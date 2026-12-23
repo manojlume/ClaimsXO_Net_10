@@ -1,0 +1,1 @@
+﻿update cxcmap set TableColumnName='ReimbursementType'  where ColumnName='AdjustmentType' and MapId='HQYCarrierClaim' and TableColumnName='AdjustmentType'

@@ -1,0 +1,78 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutputPath></OutputPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	<EnableDefaultItems>false</EnableDefaultItems>
+	<ProduceReferenceAssembly>false</ProduceReferenceAssembly> 
+	<GenerateDependencyFile>true</GenerateDependencyFile>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ClassLibrary1\CXCSecurity.csproj" />
+    <ProjectReference Include="..\CXCDataAccess\CXCDataAccess.csproj" />
+    <ProjectReference Include="..\CXCNotifier\CXCNotifier.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="log4net">
+      <HintPath>..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Constants.cs" />
+    <Compile Include="Main.cs" />
+    <Compile Include="ExtractPrograms\CarriersExtract.cs" />
+    <Compile Include="ExtractPrograms\ChecksumExtract.cs" />
+    <Compile Include="ExtractPrograms\ClaimsAuditReportExtract.cs" />
+    <Compile Include="ExtractPrograms\ClaimsExtract.cs" />
+    <Compile Include="ExtractPrograms\DashBoardExtract.cs" />
+    <Compile Include="ExtractPrograms\EmployerMatchingReportExtract.cs" />
+    <Compile Include="ExtractPrograms\EmployerReportExtract.cs" />
+    <Compile Include="ExtractPrograms\FeedsExtract.cs" />
+    <Compile Include="ExtractPrograms\FlagsExtract.cs" />
+    <Compile Include="ExtractPrograms\OperationStateExtract.cs" />
+    <Compile Include="ExtractPrograms\SubstantiatedTransactionsExtract.cs" />
+    <Compile Include="ExtractPrograms\TransactionsAuditReportExtract.cs" />
+    <Compile Include="ExtractPrograms\TransactionsExtract.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Startup.cs" />
+    <Compile Include="Utility\ConfigurationHelper.cs" />
+    <Compile Include="Utility\CustomException.cs" />
+    <Compile Include="Utility\Helper.cs" />
+    <Compile Include="Utility\SqlParameters.cs" />
+    <Compile Include="Utility\SQLSource.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Build\SchemaChanges\1.Ticket_61665.sql" />
+    <Content Include="Build\SchemaChanges\2.Ticket_76668.sql" />
+	<Content Include="Build\SchemaChanges\3.Ticket_75953.sql" />
+	<Content Include="Build\SchemaChanges\4.Ticket_91323.sql" />
+	<Content Include="Build\SchemaChanges\5.Ticket_9653.sql" />
+    <Content Include="Config\cxclog.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Build\DataChanges\" />
+    <Folder Include="Build\MetaChanges\" />
+    <Folder Include="Build\SchemaChanges\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.8" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.8" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
+  </ItemGroup>
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="rmdir $(TargetDir)\config&#xD;&#xA;mkdir $(TargetDir)\config&#xD;&#xA;exit 0" />
+  </Target>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="copy $(ProjectDir)..\ClassLibrary1\Config\*.xml $(TargetDir)\config\&#xD;&#xA;copy $(ProjectDir)..\CXCDataAccess\Config\*.xml $(TargetDir)\config\&#xD;&#xA;copy $(ProjectDir)..\CXCNotifier\Config\*.xml $(TargetDir)\config\&#xD;&#xA;copy $(ProjectDir)Config\*.xml $(TargetDir)\config\&#xD;&#xA;&#xD;&#xA;" />
+  </Target>
+</Project>

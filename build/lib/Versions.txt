@@ -1,0 +1,19 @@
+- ContentSync.exe -version 1.5 -from github -author Kirill Osenkov. https://github.com/KirillOsenkov/ContentSync/releases/latest/download/ContentSync.exe
+- Microsoft.Build.Tasks.v4.0.dll -version 4.0.303019.1 -from Microsoft
+- MSBuildCommunity tasks related dependencies - version 1.5.0.196 -from github -author Paul Welter https://github.com/loresoft/msbuildtasks. once it is installed we can get above both files in the following location C:\Program Files (x86)\MSBuild\MSBuildCommunityTasks. below of two files need to copy into our msbuild lib folder. Download link: https://github.com/loresoft/msbuildtasks/releases/download/1.5.0.196/MSBuild.Community.Tasks.v1.5.0.196.msi
+	MSBuild.Community.Tasks.dll 
+	MSBuild.Community.Tasks.Targets 
+- MSBuild.Extension.Pack -version 1.8.0 -from nuget -author Mike Fourie and others
+- DecryptUtility.exe -version 1.0 -from CXC Solutions
+- ClassLibrary1.dll -version 1.0 -from CXC Solutions
+- log4net.dll -version 1.2.10.0 -from Apache Foundation 
+- SendEmail.exe  
+- DbDeploy related dependencies -fork name - brunomlopes, version number - 2.2.0.3, GitHub URL - https://github.com/brunomlopes/dbdeploy.net
+	MSBuild.Dbdeploy.Task.dll 
+	Net.sf.Dbdeploy.dll 
+	NVelocity.dll
+- ReplaceValueInFile.dll v1.0.0 (CXC library)
+- XmlPreprocess related dependencies: GitHub Author: lorenh URL - https://github.com/lorenh/xmlpreprocess
+	XmlPreprocess.exe v3.0.0.0
+	XmlPreProcess.MSBuildTasks.dll v3.0.0.0
+- BulkFileChanger.exe v1.7 - https://www.nirsoft.net/utils/bulk_file_changer.html

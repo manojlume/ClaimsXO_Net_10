@@ -1,0 +1,37 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false" DateFormat="MMddyyyy" >
+	<Field Name="SSN_PEDDING" DataType="String" Length="2"/>
+	<Field Name="MEMBER_NUMBER" DataType="String" Length="9"/>
+	<Field Name="EMPLOYEE_LAST_NAME" DataType="String" Length="15"/>
+	<Field Name="EMPLOYEE_FIRST_NAME" DataType="String" Length="10"/>
+	<Field Name="EMPLOYEE_MIDDLE_INIT" DataType="String" Length="1"/>
+	<Field Name="PATIENT_LAST_NAME" DataType="String" Length="15"/>
+	<Field Name="PATIENT_FIRST_NAME" DataType="String" Length="10"/>
+	<Field Name="PAT_MID_INIT" DataType="String" Length="1"/>
+	<Field Name="PAT_DOB" DataType="DateTime" Length="8"/>
+	<Field Name="GROUP_NUMBER" DataType="String" Length="5"/>
+	<Field Name="GROUP_SUB" DataType="String" Length="3"/>
+	<Field Name="GROUP_LOC" DataType="String" Length="5"/>
+	<Field Name="GROUP_POOL" DataType="String" Length="5"/>
+	<Field Name="SERVICE_DATE" DataType="DateTime" Length="8"/>
+	<Field Name="CHECK_DATE" DataType="DateTime" Length="8"/>
+	<Field Name="PROC_CODE" DataType="String" Length="5"/>
+	<Field Name="PROC_DESC" DataType="String" Length="11"/>
+	<Field Name="PATIENT_BALANCE" DataType="String" Length="8"/>
+	<Field Name="PAYEE_NAME" DataType="String" Length="32"/>
+	<Field Name="PAYEE_ADR1" DataType="String" Length="30"/>
+	<Field Name="PAYEE_ADR2" DataType="String" Length="30"/>
+	<Field Name="PAYEE_CITY" DataType="String" Length="15"/>
+	<Field Name="PAYEE_STATE_CODE" DataType="String" Length="2"/>
+	<Field Name="PAYEE_ZIP_CODE" DataType="String" Length="9"/>
+	<Field Name="CLM_NBR" DataType="String" Length="10"/>
+	<Field Name="LIN_NBR" DataType="String" Length="3"/>
+	<Field Name="TOOTH_NBR" DataType="String" Length="2"/>
+	<Field Name="PRVDR_NAME" DataType="String" Length="32"/>
+	<Field Name="PRVDR_ADR1" DataType="String" Length="30"/>
+	<Field Name="PRVDR_ADR2" DataType="String" Length="30"/>
+	<Field Name="PRVDR_CITY" DataType="String" Length="15"/>
+	<Field Name="PRVDR_STATE_CODE" DataType="String" Length="2"/>
+	<Field Name="PRVDR_ZIP_CODE" DataType="String" Length="9"/>
+	<Field Name="TAX_ID_NBR" DataType="String" Length="9"/>
+
+</Table>

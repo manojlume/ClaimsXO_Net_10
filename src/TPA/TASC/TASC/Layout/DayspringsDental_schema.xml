@@ -1,0 +1,15 @@
+<Table Name="Claim" FileFormat="Delimited" HasHeaderRow="true">
+<Field Name="Subscriber_SSN" DataType="String" Quoted="false" />
+<Field Name="From_Date" DataType="String" Quoted="false" />
+<Field Name="To_Date" DataType="String" Quoted="false" />
+<Field Name="Requested_Amt" DataType="String" Quoted="false" />
+<Field Name="Claim_Number" DataType="String" Quoted="false" />
+<Field Name="Patient_First" DataType="String" Quoted="false" />
+<Field Name="Patient_Last" DataType="String" Quoted="false" />
+<Field Name="Provider_Name" DataType="String" Quoted="false" />
+<Field Name="Provider_Number" DataType="String" Quoted="false"/>
+<Field Name="Service_Type" DataType="String" Quoted="false" />
+<Field Name="Svc_Type_Code" DataType="String" Quoted="false" />
+<Field Name="ICD9_Code" DataType="String" Quoted="false" />
+</Table>
+

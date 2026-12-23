@@ -1,0 +1,28 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="false" >
+  <Field Name="Employee_SSN" DataType="String" Length="9"/>
+  <Field Name="Employee_First_Name" DataType="String" Length="30"/>
+  <Field Name="Employee_Last_Name" DataType="String" Length="30"/>
+  <Field Name="Member_First_Name" DataType="String" Length="30"/>
+  <Field Name="Member_Last_Name" DataType="String" Length="30"/>
+  <Field Name="Member_SSN" DataType="String" Length="9"/>
+  <Field Name="Relationship_To_Subscriber_Code" DataType="String" Length="2"/>
+  <Field Name="External_Account_ID" DataType="String" Length="20"/>
+  <Field Name="Claim_Number" DataType="String" Length="16"/>
+  <Field Name="Service_Line_Number" DataType="String" Length="4"/>
+  <Field Name="Adjustment_Number" DataType="String" Length="2"/>
+  <Field Name="Service_Begin_Date" DataType="String" Length="10"/>
+  <Field Name="Service_End_Date" DataType="String" Length="10"/>
+  <Field Name="Coinsurance_Amount" DataType="String" Length="20"/>
+  <Field Name="Copay_Amount" DataType="String" Length="20"/>
+  <Field Name="Deductible_Amount" DataType="String" Length="20"/>
+  <Field Name="Channel" DataType="String" Length="1"/>
+  <Field Name="Provider_First_Name_Or_Provider_Facility_Name" DataType="String" Length="30"/>
+  <Field Name="Provider_Last_Name" DataType="String" Length="30"/>
+  <Field Name="Provider_Tax_ID" DataType="String" Length="9"/>
+  <Field Name="Provider_Address1" DataType="String" Length="30"/>
+  <Field Name="Provider_Address2" DataType="String" Length="30"/>
+  <Field Name="Provider_City" DataType="String" Length="30"/>
+  <Field Name="Provider_State" DataType="String" Length="2"/>
+  <Field Name="Provider_Zip" DataType="String" Length="10"/>
+  <Field Name="Procedure_Code" DataType="String" Length="10"/>
+</Table>

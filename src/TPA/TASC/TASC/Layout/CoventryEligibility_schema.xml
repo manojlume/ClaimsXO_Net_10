@@ -1,0 +1,29 @@
+<Table Name="Member" FileFormat="FixedWidth"  HasHeaderRow="true" HasTrailerRow="true">
+
+	<Field Name="RecordType" DataType="String" Quoted="false" Length="1"/> 
+	<Field Name="Incrementalcode" DataType="String" Quoted="false" Length="1"/>
+	<Field Name="MemberIDNumber" DataType="String" Quoted="false" Length="9"/>
+	<Field Name="DependantType" DataType="String" Quoted="false" Length="2"/>
+  
+  <Field Name="Prefix" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="LastName" DataType="String" Quoted="false" Length="18"/>
+  <Field Name="MiddleInitial" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="FirstName" DataType="String" Quoted="false" Length="12"/>
+  
+	<Field Name="MemberInfo" DataType="String" Quoted="false" Length="182"/>
+  
+	<Field Name="MemberSSN" DataType="String" Quoted="false" Length="9"/>
+	<Field Name="OtherInfo1" DataType="String" Quoted="false" Length="171"/>
+
+  <Field Name="CIN" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="ContractType" DataType="String" Quoted="false" Length="32"/>
+  <Field Name="SuperGroupNum" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="MasterGroupNum" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="SubGroupNum" DataType="String" Quoted="false" Length="14"/>
+
+  <Field Name="OtherInfo2" DataType="String" Quoted="false" Length="504"/>
+
+</Table>
+
+
+

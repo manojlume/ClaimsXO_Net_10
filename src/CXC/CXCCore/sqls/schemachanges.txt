@@ -1,0 +1,1861 @@
+--schema changes
+
+ALTER TABLE dbo.Schedule ALTER COLUMN ScheduleId nvarchar(30);
+ALTER TABLE dbo.Schedule ALTER COLUMN FileTypeId nvarchar(20);
+
+ALTER TABLE dbo.LifeCycle ALTER COLUMN CycleState nvarchar(20);
+ALTER TABLE LifeCycle ADD Pattern nvarchar(30) null;
+ALTER TABLE LifeCycle ADD Program nvarchar(10) null;
+
+ALTER TABLE dbo.CXCMap ALTER COLUMN ColumnName nvarchar(200);
+
+ALTER TABLE dbo.Participant ADD UserDefined1 nvarchar(30) null;
+ALTER TABLE dbo.Participant ADD UserDefined2 nvarchar(30) null;
+ALTER TABLE dbo.Participant ADD PID [int] IDENTITY(1,1) NOT NULL;
+
+ALTER TABLE dbo.Participant ADD GracePeriodEndDate datetime null;
+ALTER TABLE dbo.Participant ADD RunOutDate datetime null;
+ALTER TABLE dbo.Participant ADD CarrierId nvarchar(20) null;
+
+
+ALTER TABLE dbo.Participant ADD FirstName nvarchar(50) null;
+ALTER TABLE dbo.Participant ADD LastName nvarchar(50) null;
+ALTER TABLE dbo.Participant ADD MiddleName nvarchar(50) null;
+ALTER TABLE dbo.Participant ADD LastUpdatedDate datetime null;
+ALTER TABLE dbo.Participant ADD EmployerName nvarchar(200) null;
+ALTER TABLE dbo.Participant ADD GroupId nvarchar(20) null;
+ALTER TABLE dbo.Participant ADD TPACode nvarchar(10) null;
+ALTER TABLE dbo.Participant ADD ParticipantPartialId nvarchar(50) null;
+
+
+ALTER TABLE dbo.Claim ADD XOFileName nvarchar(100) null;
+ALTER TABLE dbo.Claim ADD Owner varchar(13) null;
+ALTER TABLE dbo.Claim ADD ProcessedDate datetime null;
+ALTER TABLE dbo.Claim ADD DivisionId nvarchar(20) null;
+ALTER TABLE dbo.Claim ADD ProviderNum nvarchar(20) null;
+
+exec sp_rename 'dbo.Claim.PatientId', 'PatientSSN', 'COLUMN'
+ALTER TABLE dbo.Claim ADD PatientId nvarchar(50) null;
+ALTER TABLE dbo.Claim ADD DependencyCode nvarchar(10) null;
+ALTER TABLE dbo.Claim ADD Location nvarchar(10) null;
+ALTER TABLE dbo.Claim ADD InNetwork nvarchar(5) null;
+ALTER TABLE dbo.Claim ADD AdjustmentType nvarchar(10) null;
+
+ALTER TABLE dbo.Claim ADD UserDefined1 nvarchar(100) null;
+ALTER TABLE dbo.Claim ADD UserDefined2 nvarchar(30) null;
+ALTER TABLE dbo.Claim ADD UserDefined3 nvarchar(30) null;
+ALTER TABLE dbo.Claim ADD UserDefined4 nvarchar(30) null;
+ALTER TABLE dbo.Claim ADD UserDefined5 nvarchar(30) null;
+ALTER TABLE dbo.Claim ADD UserDefined6 datetime null;
+ALTER TABLE dbo.Claim ADD UserDefined7 datetime null;
+ALTER TABLE dbo.Claim ADD UserDefined8 nvarchar(30) null;
+
+ALTER TABLE dbo.Claim ADD OtherPR smallmoney null;
+ALTER TABLE dbo.Claim ADD UserDefined9 nvarchar(30) null;
+
+ALTER TABLE dbo.Claim ADD EmployeeFirstName nvarchar(50) null;
+ALTER TABLE dbo.Claim ADD EmployeeLastName nvarchar(50) null;
+
+ALTER TABLE dbo.Claim ADD TargetSystem nvarchar(30) null;
+ALTER TABLE dbo.Claim ADD SourceFileDate datetime null;
+ALTER TABLE dbo.Claim ADD SourceClaimNumber nvarchar(50) null;
+ALTER TABLE dbo.Claim ADD HasDummyClaimLineNumber nvarchar(10) null;
+
+ALTER TABLE dbo.Claim ADD RenderingProviderFirstName nvarchar(50) null;
+ALTER TABLE dbo.Claim ADD RenderingProviderLastName nvarchar(50) null;
+ALTER TABLE dbo.Claim ADD EmployerName nvarchar(100) null;
+ALTER TABLE dbo.Claim ADD OrgReimbursementType nvarchar(10) null;
+ALTER TABLE dbo.Claim ADD PatientDOB datetime null;
+
+ALTER TABLE dbo.Claim ADD P2PStatus nvarchar(20) null;
+ALTER TABLE dbo.Claim ADD Payee nvarchar(30) null;
+
+ALTER TABLE dbo.Claim DROP COLUMN  ServiceRecordNum;
+ALTER TABLE dbo.Claim ADD ServiceRecordNum  AS ClaimNumber + '-' + ClaimRecordNum + '-' + ServiceType + '-' + CarrierId + '-' + EIN PERSISTED  NOT NULL ;
+
+
+
+ALTER TABLE dbo.Claim ALTER COLUMN FileInstanceId nvarchar(50);
+ALTER TABLE dbo.Claim ALTER COLUMN ServiceTypeCode nvarchar(50);
+ALTER TABLE dbo.Claim ALTER COLUMN Processed varchar(20);
+ALTER TABLE dbo.Claim ALTER COLUMN ProviderName nvarchar(100) null;
+ALTER TABLE dbo.Claim ALTER COLUMN ProviderLastName nvarchar(100) null;
+
+ALTER TABLE dbo.Claim ALTER COLUMN ProviderFirstName nvarchar(100) null;
+ALTER TABLE dbo.Claim ALTER COLUMN RenderingProviderFirstName nvarchar(100) null;
+ALTER TABLE dbo.Claim ALTER COLUMN RenderingProviderLastName nvarchar(100) null;
+ALTER TABLE dbo.Claim ALTER COLUMN AmtCharged money null;
+ALTER TABLE dbo.Claim ALTER COLUMN AmtPaid money null;
+ALTER TABLE dbo.Claim ALTER COLUMN AmtAllowed money null;
+
+
+ALTER TABLE dbo.Claim ADD OrgCopay smallmoney null;
+ALTER TABLE dbo.Claim ADD OrgDeductible smallmoney null;
+ALTER TABLE dbo.Claim ADD OrgCoins smallmoney null;
+ALTER TABLE dbo.Claim ADD ExpenseBucketCoverage int null;
+
+
+
+ALTER TABLE dbo.ClaimArchive ALTER COLUMN ProviderName nvarchar(100) null;
+ALTER TABLE dbo.ClaimArchive ALTER COLUMN ProviderLastName nvarchar(100) null;
+ALTER TABLE dbo.ClaimArchive ALTER COLUMN ProviderFirstName nvarchar(100) null;
+ALTER TABLE dbo.ClaimArchive ALTER COLUMN RenderingProviderFirstName nvarchar(100) null;
+ALTER TABLE dbo.ClaimArchive ALTER COLUMN RenderingProviderLastName nvarchar(100) null;
+ALTER TABLE dbo.ClaimArchive ALTER COLUMN AmtCharged money null;
+ALTER TABLE dbo.ClaimArchive ALTER COLUMN AmtPaid money null;
+ALTER TABLE dbo.ClaimArchive ALTER COLUMN AmtAllowed money null;
+
+
+ALTER TABLE dbo.ClaimArchive ADD OrgCopay smallmoney null;
+ALTER TABLE dbo.ClaimArchive ADD OrgDeductible smallmoney null;
+ALTER TABLE dbo.ClaimArchive ADD OrgCoins smallmoney null;
+ALTER TABLE dbo.ClaimArchive ADD ExpenseBucketCoverage int null;
+
+
+ALTER TABLE dbo.LifeCycle ADD ConfigFile nvarchar(30);
+ALTER TABLE dbo.LifeCycle ADD TPAId nvarchar(20) null;
+ALTER TABLE dbo.LifeCycle ADD CarrierId nvarchar(20) null;
+ALTER TABLE dbo.LifeCycle ADD MapType nvarchar(20) null;
+ALTER TABLE dbo.LifeCycle ADD ServiceType nvarchar(20) null;
+ALTER TABLE dbo.LifeCycle ADD EIN nvarchar(50) null;
+
+
+
+ 
+ALTER TABLE dbo.FileTypeMaster ALTER COLUMN FileTypeId nvarchar(50);
+ALTER TABLE dbo.FileTypeMaster ALTER COLUMN FileTypeName nvarchar(50);
+ALTER TABLE dbo.Schedule ALTER COLUMN ScheduleId nvarchar(50);
+ALTER TABLE dbo.Schedule ALTER COLUMN FileTypeId nvarchar(50);
+ALTER TABLE dbo.LifeCycle ALTER COLUMN CycleId nvarchar(50);
+ALTER TABLE dbo.LifeCycle ALTER COLUMN CycleName nvarchar(50);
+ALTER TABLE dbo.LifeCycleOverride ALTER COLUMN CycleId nvarchar(50);
+ALTER TABLE dbo.FileLifeCycle ALTER COLUMN FileTypeId nvarchar(50);
+ALTER TABLE dbo.FileLifeCycle ALTER COLUMN CycleId nvarchar(50);
+ALTER TABLE dbo.CXCMap ALTER COLUMN MapId nvarchar(50);
+ALTER TABLE dbo.CXCMapMaster ALTER COLUMN MapId nvarchar(50);
+ALTER TABLE dbo.CXCMapMaster ALTER COLUMN MapType nvarchar(50);
+ALTER TABLE dbo.Claim ALTER COLUMN FileTypeId nvarchar(50);
+ALTER TABLE dbo.ClaimArchive ALTER COLUMN FileTypeId nvarchar(50);
+
+ALTER TABLE dbo.LifeCycle ALTER COLUMN MapType nvarchar(50);
+ALTER TABLE dbo.LifeCycle ALTER COLUMN CycleState nvarchar(50);
+ALTER TABLE dbo.LifeCycle ALTER COLUMN ConfigFile nvarchar(50);
+ALTER TABLE  LifeCycle ALTER COLUMN Pattern [nvarchar](50) NULL
+ALTER TABLE dbo.Claim ALTER COLUMN FileInstanceId nvarchar(100);
+
+
+
+CREATE TABLE [dbo].[ClaimReasonCodes](
+	[Code] [nvarchar](50) NULL,
+	[Description] [nvarchar](400) NULL,
+	[QMEInd] [nvarchar](50) NULL,
+	[DateUpdated] [date] NULL
+) ON [PRIMARY];
+ALTER TABLE [dbo].[ClaimReasonCodes] ADD  CONSTRAINT [DF_ClaimReasonCodes_DateUpdated]  DEFAULT (getdate()) FOR [DateUpdated];
+
+
+
+CREATE TABLE [dbo].[AuditTrail]
+(
+	[Id] [int] NOT NULL,
+	[Type] [nvarchar](20) NOT NULL,
+	[FileName] [nvarchar](100) NOT NULL,
+	[ProcessedDate] [datetime] NOT NULL
+) ON [PRIMARY];
+
+
+
+CREATE TABLE Flag
+(
+	[Name] [nvarchar](7) NOT NULL,
+	[Type] [nvarchar](20) NOT NULL,
+	[TPAId][nvarchar](20) NOT NULL,
+	[Desc] [nvarchar](250) NULL,
+);
+ ALTER TABLE Flag ALTER column Name [nvarchar](20) not NULL;
+
+
+CREATE TABLE GroupMap
+(
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NOT NULL,
+	[GroupId] [nvarchar](20) NOT NULL,
+	[EIN] [nvarchar](50) NOT NULL,
+) ON [PRIMARY];
+
+
+
+CREATE TABLE [dbo].[ClaimArchive](
+	[ArchiveDate] datetime NOT NULL,
+	[Id] [int] NOT NULL,
+	[FileTypeId] [nvarchar](20) NOT NULL,
+	[FileInstanceId] [nvarchar](50) NULL,
+	[PlanId] [nvarchar](20) NULL,
+	[GroupId] [nvarchar](20) NULL,
+	[SubscriberId] [nvarchar](50) NULL,
+	[CarrierId] [nvarchar](20) NULL,
+	[ServiceFrom] [date] NULL,
+	[ServiceTo] [date] NULL,
+	[ServiceType] [nvarchar](20) NULL,
+	[ServiceCode] [nvarchar](20) NULL,
+	[TotalPatientLiability] [smallmoney] NULL,
+	[Copay] [smallmoney] NULL,
+	[Deductible] [smallmoney] NULL,
+	[CoIns] [smallmoney] NULL,
+	[OverBeyond] [smallmoney] NULL,
+	[NotCovered] [smallmoney] NULL,
+	[Notes] [nvarchar](2000) NULL,
+	[TPAId] [nvarchar](20) NULL,
+	[TPAParticipantId] [nvarchar](50) NULL,
+	[PatientSSN] [nvarchar](50) NULL,
+	[PatientFirstName] [nvarchar](50) NULL,
+	[PatientMiddleName] [nvarchar](50) NULL,
+	[PatientLastName] [nvarchar](50) NULL,
+	[PatientSuffix] [nvarchar](50) NULL,
+	[ProviderId] [nvarchar](20) NULL,
+	[ProviderName] [nvarchar](50) NULL,
+	[CrossOverDate] [date] NULL,
+	[ReimbursementType] [nchar](10) NULL,
+	[ClaimNumber] [nvarchar](50) NOT NULL,
+	[ClaimRecordNum] [nvarchar](50) NULL,
+	[AdjClaimNumber] [nvarchar](50) NULL,
+	[PayorId] [nvarchar](50) NULL,
+	[QME] [nchar](10) NULL,
+	[QMECode] [nvarchar](50) NULL,
+	[LOB] [nchar](10) NULL,
+	[EIN] [nvarchar](50) NULL,
+	[Program] [nchar](10) NULL,
+	[ProcedureCode] [nvarchar](50) NULL,
+	[ReimbursementDate] [date] NULL,
+	[AmtCharged] [smallmoney] NULL,
+	[AmtAllowed] [smallmoney] NULL,
+	[AmtPaid] [smallmoney] NULL,
+	[Provider] [nvarchar](100) NULL,
+	[ProviderFirstName] [nvarchar](50) NULL,
+	[ProviderLastName] [nvarchar](50) NULL,
+	[ProviderAddress1] [nvarchar](100) NULL,
+	[ProviderAddress2] [nvarchar](100) NULL,
+	[ProviderCity] [nvarchar](50) NULL,
+	[ProviderState] [nvarchar](50) NULL,
+	[ProviderZip] [nvarchar](20) NULL,
+	[PayTheProvider] [nchar](10) NULL,
+	[DisallowedReasonCode] [nchar](10) NULL,
+	[TotalPatientLiabilityZD] [nvarchar](50) NULL,
+	[CacheParticipantId] [nvarchar](50) NULL,
+	[RemainingAmount] [smallmoney] NULL,
+	[Processed] [varchar](7) NULL,
+	[ServiceTypeCode] [nvarchar](50) NULL,
+	[ClaimReceiptType] [nvarchar](20) NULL,
+	[TypeOfService] [nvarchar](20) NULL,
+	[RemAmtUpdate] [date] NULL,
+	[XOFileName] [nvarchar](100) NULL,
+	[Owner] [varchar](13) NULL,
+	[ProcessedDate] [datetime] NULL,
+	[DivisionId] [nvarchar](20) NULL,
+	[ProviderNum] [nvarchar](20) NULL,
+	[PatientId] [nvarchar](50) NULL,
+	[DependencyCode] [nvarchar](10) NULL,
+	[Location] [nvarchar](10) NULL,
+	[InNetwork] [nvarchar](5) NULL,
+	[AdjustmentType] [nvarchar](10) NULL,
+	[UserDefined1] [nvarchar](30) NULL,
+	[UserDefined2] [nvarchar](30) NULL,
+	[UserDefined3] [nvarchar](30) NULL,
+	[UserDefined4] [nvarchar](30) NULL,
+	[UserDefined5] [nvarchar](30) NULL,
+	[UserDefined6] [datetime] NULL,
+	[UserDefined7] [datetime] NULL,
+	[UserDefined8] [varchar](30) NULL,
+	[OtherPR] [smallmoney] NULL,
+	[UserDefined9] [nvarchar](30) NULL,
+	[EmployeeFirstName] [nvarchar](50) NULL,
+	[EmployeeLastName] [nvarchar](50) NULL,
+	[TargetSystem] [nvarchar](30) NULL,
+	[ServiceRecordNum]  [nvarchar](143) NOT NULL
+) ON [PRIMARY]
+
+
+ALTER TABLE dbo.ClaimArchive ADD SourceFileDate datetime null;
+ALTER TABLE dbo.ClaimArchive ADD SourceClaimNumber nvarchar(50) null;
+ALTER TABLE dbo.ClaimArchive ADD HasDummyClaimLineNumber nvarchar(10) null;
+ALTER TABLE dbo.ClaimArchive ADD RenderingProviderFirstName nvarchar(50) null;
+ALTER TABLE dbo.ClaimArchive ADD RenderingProviderLastName nvarchar(50) null;
+ALTER TABLE dbo.ClaimArchive ADD EmployerName nvarchar(100) null;
+ALTER TABLE dbo.ClaimArchive ADD OrgReimbursementType nvarchar(10) null;
+ALTER TABLE dbo.ClaimArchive ADD PatientDOB datetime null;
+ALTER TABLE dbo.ClaimArchive ADD P2PStatus nvarchar(20) null;
+ALTER TABLE dbo.ClaimArchive ADD Payee nvarchar(30) null;
+
+ALTER TABLE dbo.ClaimArchive ADD ServiceRecordNum2 nvarchar(143);
+update ClaimArchive set ServiceRecordNum2=ServiceRecordNum ;
+ALTER TABLE ClaimArchive DROP COLUMN ServiceRecordNum;
+sp_rename 'ClaimArchive.ServiceRecordNum2' , 'ServiceRecordNum', 'COLUMN';
+
+
+ALTER TABLE dbo.ClaimArchive ADD UserDefined1 nvarchar(100) null;
+
+ALTER TABLE dbo.ClaimArchive ALTER COLUMN Processed varchar(20);
+
+
+CREATE TABLE CheckSum
+(
+	[TPaid] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20)  NULL,
+	[ServiceType] [nvarchar](20)  NULL,
+	[Type] [nvarchar](20) NULL,
+    [SubType] [nvarchar](20) NULL,
+	
+	[ProcessedDate] [datetime] NOT NULL,
+	[CrossoverDate] [datetime]  NULL,
+	
+	[FileName] [nvarchar](100) NOT NULL,
+	
+	[RowCount] [int] NOT NULL,
+	
+	[TotalAmount1] [money] NOT NULL,
+	[TotalAmount2] [money]  NULL,
+	[UserDefined1] [nvarchar](30) NULL
+) ON [PRIMARY];
+
+
+
+
+CREATE TABLE Client
+(
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NOT NULL,
+	[ServiceType] [nvarchar](20) NULL,
+	[Account] [nvarchar](50) NULL,
+	[EIN] [nvarchar](50) NOT NULL,
+	[Name] [nvarchar](100) NULL,
+	[GroupId] [nvarchar](20) NULL,
+	[PlanId] [nvarchar](20) NULL,
+	[StartDate] datetime NULL,
+	[EndDate] datetime NULL,
+	[RunOutDate] datetime NOT NULL,
+	[TargetSystem] [nvarchar](20) NULL,
+	[LastUpdatedDate] datetime default(getdate())
+) ON [PRIMARY];
+
+
+ALTER TABLE Client ADD PayTheProvider nvarchar(10) null;
+ALTER TABLE Client ADD [EmployerCode] [nvarchar](50) NULL;
+ALTER TABLE Client ADD Payee nvarchar(30) null;
+
+
+ALTER TABLE Client ADD MedEmployeeOnly [nvarchar](10) NULL;
+ALTER TABLE Client ADD MedCopay [nvarchar](10) NULL;
+ALTER TABLE Client ADD MedDeductible  [nvarchar](10) NULL;
+ALTER TABLE Client ADD MedCoins [nvarchar](10) NULL;
+ALTER TABLE Client ADD PharmaEmployeeOnly [nvarchar](10) NULL;
+ALTER TABLE Client ADD PharmaCopay [nvarchar](10) NULL;
+ALTER TABLE Client ADD PharmaDeductible [nvarchar](10) NULL;
+ALTER TABLE Client ADD PharmaCoins [nvarchar](10) NULL;
+ALTER TABLE Client ADD Dental [nvarchar](10) NULL;
+
+
+CREATE TABLE Control
+(
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NOT NULL,
+	[ServiceType] [nvarchar](20) NULL,
+	
+	[EIN] [nvarchar](50) NULL,
+	[EmployerName] [nvarchar](100) NULL,
+	[DivisionId] [nvarchar](20) NULL,
+
+	[PlanId] [nvarchar](20) NULL,
+	[PlanName] [nvarchar](50) NULL,
+	[PPDBNumber] [nvarchar](20) NULL,
+
+	[StartDate] datetime NULL,
+	[RunOutDate] datetime NOT NULL,
+	
+	[HasCoinsurance] [nvarchar](10) NULL,
+	[PlanIsBasedOnCoinsurance] [nvarchar](10) NULL,
+	[PlanIsBasedOnDivision] [nvarchar](10) NULL,
+	[PlanIsBasedOnCopay] [nvarchar](10) NULL,
+    [HasDeductible] [nvarchar](10) NULL,
+	[HasMedCopay] [nvarchar](10) NULL,
+	[HasPharmaCopay] [nvarchar](10) NULL,
+
+	[SSNIsEmbedded] [nvarchar](10) NULL,
+	[CopayReductionAmount] [money] NULL,
+	[PayTheProvider] [nvarchar](10) NULL,
+	[HasPharmacyFile] [nvarchar](10) NULL,
+	[TargetSystem] [nvarchar](20) NULL 
+) ON [PRIMARY];
+
+
+
+CREATE TABLE Monitor
+(
+	[WeekFlag] [smallint] NULL,
+	[Pattern] [nvarchar](50)  NULL,
+	[DayOfWeek] [smallint]  NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NOT NULL,
+	[ServiceType] [nvarchar](20) NULL,
+	[DayOfMonth] [smallint] NULL,
+	
+) ON [PRIMARY];
+
+ALTER TABLE Monitor ADD Id int IDENTITY(1,1)  not null;
+
+
+
+CREATE TABLE MemberMap
+(
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NOT NULL,
+	[MemberId] [nvarchar](50) NOT NULL,
+	[MemberSSN] [nvarchar](50) NOT NULL,
+	[FirstName] [nvarchar](50) NULL,
+	[LastName] [nvarchar](50)  NULL,
+	[EIN] [nvarchar](20)  NULL,
+	[LastUpdatedDate] datetime default(getdate())
+) ON [PRIMARY];
+
+ALTER TABLE dbo.MemberMap ADD MiddleName nvarchar(50) null;
+
+CREATE TABLE CarrierTrail
+(
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NOT NULL,
+	[FirstCrossoverDate] datetime NOT NULL,
+	[LastUpdatedDate] datetime default(getdate())
+) ON [PRIMARY];
+
+ALTER TABLE CarrierTrail ADD GroupCount smallint ;
+ALTER TABLE CarrierTrail ADD ParticipantCount smallint ;
+ALTER TABLE CarrierTrail ADD ClaimCount int ;
+
+
+
+
+CREATE TABLE Snapshot
+(
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NOT NULL,
+	[Metric] [nvarchar](200) NOT NULL,
+	[Period] [nvarchar](20) NOT NULL,
+	[Value] int,
+	[LastUpdatedDate] datetime default(getdate())
+) ON [PRIMARY];
+
+
+
+CREATE TABLE Job
+(
+	[Type] [nvarchar](20) NOT NULL,
+	[Name] [nvarchar](50) NOT NULL,
+	[Desc] [nvarchar](250) NULL,
+	[On] [nvarchar](250) NOT NULL,
+	[At] [nvarchar](10) NOT NULL,
+	[Command] [nvarchar](50) NULL,
+	[Enabled] smallint NOT NULL
+) ON [PRIMARY];
+
+
+
+
+CREATE TABLE Eligibility
+(
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	
+
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NOT NULL,
+	[Channel] [nvarchar](20) NOT NULL,
+	[Account] [nvarchar](20) NOT NULL,
+	[EIN] [nvarchar](50) NULL,
+	[CoverageType] [nvarchar](20) NULL,
+	[IsStatic] [nvarchar](10) NOT NULL,
+
+	[RecordType] [nvarchar](10) NULL,
+	[PersonNumber] smallint NULL,
+
+	[SubscriberId] [nvarchar](50) NULL,
+	[SubscriberSSN] [nvarchar](50) NULL,	
+	[SubscriberEmploymentDate] date NULL,
+	[SubscriberRetirementDate] date NULL,
+
+	[MemberSSN] [nvarchar](50) NULL,
+	[MemberFirstName] [nvarchar](50) NOT NULL,
+	[MemberMiddleName] [nvarchar](50)  NULL,
+	[MemberLastName] [nvarchar](50) NOT NULL,
+	[MemberDateOfBirth] date NOT NULL,
+	[MemberMaritalStatus] [nvarchar](10) NULL,
+	[MemberSex] [nvarchar](10) NULL,
+	[RelationshipCode] [nvarchar](10) NULL,
+
+	[MailingAddress1] [nvarchar](100) NULL,
+	[MailingAddress2] [nvarchar](100) NULL,
+	[MailingCity] [nvarchar](50) NULL,
+	[MailingState] [nvarchar](50) NULL,
+	[MailingZip] [nvarchar](20) NULL,
+	
+
+	[ResidenceAddress1] [nvarchar](100) NULL,
+	[ResidenceAddress2] [nvarchar](100) NULL,
+	[ResidenceCity] [nvarchar](50) NULL,
+	[ResidenceState] [nvarchar](50) NULL,
+	[ResidenceZip] [nvarchar](50) NULL,
+		
+	
+	[PayeeSSN] [nvarchar](50) NULL,
+	[PayeeFirstName] [nvarchar](50)  NULL,
+	[PayeeLastName] [nvarchar](50)  NULL,
+
+	
+	
+	[GroupId] [nvarchar](20) NULL,
+	[DivisionId] [nvarchar](20) NULL,
+	[BranchId] [nvarchar](20) NULL,
+
+    [BenefitId] [nvarchar](20) NULL,
+	[CategoryId] [nvarchar](20) NULL,
+
+    [PlanId] [nvarchar](20) NULL,
+	[PlanType] [nvarchar](10) NULL,
+	[PlanStartDate] date NULL,
+	
+
+	[BenefitEffectiveDate] date NOT NULL,
+	[BenefitTermDate] date NULL,
+    [BenefitTermReasonCode] [nvarchar](50) NULL,
+		
+	[CoverageCode] [nvarchar](10) NULL,
+
+	[VersionIndicator] [nvarchar](10) NULL,
+	[PayeeIndicator] [nvarchar](10) NULL,
+    [StatusIndicator] [nvarchar](10) NULL,
+	[IneligibleIndicator] [nvarchar](10) NULL,
+	[EntitlementIndicator] [nvarchar](10) NULL,
+
+	[XOFileName] [nvarchar](100) NULL,
+	[LastUpdatedDate] datetime NOT NULL,
+
+	[UserDefined1] [nvarchar](30) NULL,
+	[UserDefined2] [nvarchar](30) NULL,
+	[UserDefined3] [nvarchar](30) NULL,
+	[UserDefined4] [nvarchar](30) NULL,
+	[UserDefined5] [nvarchar](30) NULL,
+
+	[UserDefined6] date NULL,
+	[UserDefined7] date NULL,	
+
+) ON [PRIMARY];
+
+ALTER TABLE Eligibility ADD [FilterType] [nvarchar](20)  NULL;
+ALTER TABLE Eligibility ADD [SubscriberFirstName] [nvarchar](50)  NULL;
+ALTER TABLE Eligibility ADD [SubscriberLastName] [nvarchar](50)  NULL;
+ALTER TABLE Eligibility ALTER COLUMN [MemberFirstName] [nvarchar](50) NULL;
+ALTER TABLE Eligibility ALTER COLUMN [MemberLastName] [nvarchar](50) NULL;
+ALTER TABLE Eligibility ALTER COLUMN [Account] [nvarchar](20) NULL;
+ALTER TABLE Eligibility ALTER COLUMN [MemberDateOfBirth] date NULL;
+ALTER TABLE Eligibility ALTER COLUMN [BenefitEffectiveDate] date NULL;
+ALTER TABLE Eligibility ALTER COLUMN [Channel] [nvarchar](20)  NULL;
+
+
+ALTER TABLE Eligibility ADD [EmployerCode] [nvarchar](50) NULL;
+ALTER TABLE Eligibility ADD [EmployerName] [nvarchar](100) NULL;
+ALTER TABLE Eligibility ADD [HasEmbeddedPlan] [nvarchar](20) NULL;
+ALTER TABLE Eligibility ALTER COLUMN [UserDefined1] [nvarchar](100)  NULL;
+ALTER TABLE Eligibility ALTER COLUMN [CarrierId] [nvarchar](20)  NULL;
+
+ALTER TABLE Eligibility ADD [MemberPhoneNumber] [nvarchar](20) NULL;
+ALTER TABLE Eligibility ADD ExpenseType [nvarchar](50) NULL;
+
+CREATE TABLE Feed
+(
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NOT NULL,
+	[Channel] [nvarchar](20) NULL,
+	[EIN] [nvarchar](50) NULL,
+	[CrossoverDate] [date] NOT NULL,
+	[Type][nvarchar](20) NOT NULL,
+	[Name] [nvarchar](100) NOT NULL
+
+)
+
+ 
+
+ ALTER TABLE dbo.Claim ADD P2PLastProcessedDate datetime null;
+ ALTER TABLE dbo.Claim ADD InvoiceLineId int  null;
+ ALTER TABLE dbo.Claim ADD BillingProviderId int  null;
+ ALTER TABLE dbo.Claim ADD TPAApprovedAmt smallmoney null;
+ ALTER TABLE dbo.Claim ADD TotalTPAApprovedAmt smallmoney null;
+ 
+ 
+
+ 
+ ALTER TABLE dbo.ClaimArchive ADD P2PLastProcessedDate datetime null;
+ ALTER TABLE dbo.ClaimArchive ADD InvoiceLineId int  null;
+ ALTER TABLE dbo.ClaimArchive ADD BillingProviderId int  null;
+ ALTER TABLE dbo.ClaimArchive ADD TPAApprovedAmt smallmoney null;
+ ALTER TABLE dbo.ClaimArchive ADD TotalTPAApprovedAmt smallmoney null;
+ 
+
+ 
+CREATE TABLE [dbo].[StatusTrail](
+	[Type] [nchar](30) NOT NULL,
+	[Entity] [nchar](20) NOT NULL,
+	[Status] [nchar](30) NOT NULL,
+	[Id] [nchar](30) NOT NULL,
+	[DateUpdated] [datetime] NOT NULL,
+	[TPAApprovedAmt] [smallmoney] NULL,
+	[ClaimId] [nchar](30) NULL,
+	[TotalTPAApprovedAmt] [smallmoney] NULL
+) ON [PRIMARY]
+ 
+
+
+
+CREATE TABLE [dbo].[Approval](
+	[TPAApprovalId] [int] IDENTITY(1,1) NOT NULL,
+	[SourceFileName] [nvarchar](200) NOT NULL,
+	[CrossoverDate] [datetime] NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NOT NULL,
+	[Channel] [nvarchar](20) NOT NULL,
+	[EIN] [nvarchar](50) NOT NULL,
+	[ClaimNumber] [nvarchar](50) NOT NULL,
+	[ServiceLineNumber] [nvarchar](5) NOT NULL,
+	[TPAReferenceNumber] [nvarchar](50) NULL,
+	[XOClaimId] [int] NOT NULL,
+	[ApprovalDate] [datetime] NOT NULL,
+	[SubmittedAmt] [smallmoney] NULL,
+	[TPAApprovedAmt] [smallmoney] NOT NULL,
+	[DeniedAmt] [smallmoney] NULL,
+	[Note] [nvarchar](200) NULL,
+	[Status] [nvarchar](30) NULL,
+	[LastProcessedDate] [datetime] NULL,
+	[ParticipantSSN] [nvarchar](50) NULL,
+	[ParticipantFirstName] [nvarchar](50) NULL,
+	[ParticipantMiddleName] [nvarchar](50) NULL,
+	[ParticipantLastName] [nvarchar](50) NULL,
+	[RecipientName] [nvarchar](100) NULL,
+	[ExpenseCategory] [nvarchar](30) NULL,
+	[ExpenseType] [nvarchar](50) NULL,
+	[ImportFileName] [nvarchar](200) NOT NULL,
+ CONSTRAINT [PK_Approval] PRIMARY KEY CLUSTERED 
+(
+	[TPAApprovalId] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+ALTER TABLE dbo.Approval ADD DiscountAmt smallmoney null;
+ALTER TABLE dbo.Approval ADD AfterDiscountAmt smallmoney not null; -- copy submitted amt into this column and make this column not null
+ALTER TABLE dbo.Approval ADD FullApprovedAmt smallmoney null; 
+ALTER TABLE dbo.Approval ADD PendingAmt smallmoney null;
+ALTER TABLE dbo.Approval ADD PatientResponsibilityAmt smallmoney null;  
+
+
+
+CREATE TRIGGER [dbo].[LogClaimStatus] 
+ON [dbo].[Claim] 
+FOR update AS
+ if (UPDATE(TPAApprovedAmt) or UPDATE(P2PStatus))
+   Begin
+    set nocount on
+		insert into StatusTrail ([Type], Entity, [Status], Id, ClaimId, TPAApprovedAmt, TotalTPAApprovedAmt, DateUpdated) select 'NEW','Claim', ins.P2PStatus, ins.Id, ins.Id, ins.TPAApprovedAmt, ins.TotalTPAApprovedAmt, GETDATE()  FROM inserted ins
+  END
+	
+	
+
+CREATE TRIGGER [dbo].[LogApprovalStatus]
+ON [dbo].[Approval]
+FOR update AS
+ if ( UPDATE(Status))
+   Begin
+     set nocount on
+	insert into StatusTrail ([Type], Entity, [Status], Id, ClaimId, TPAApprovedAmt, DateUpdated) select 'NEW','Approval', ins.Status, ins.TPAApprovalId, ins.XOClaimId, ins.TPAApprovedAmt, GETDATE()  FROM inserted ins
+  END
+
+
+
+CREATE TABLE [dbo].[Provider](
+	[ProviderId] [int] IDENTITY(1,1) NOT NULL,
+	[TaxId] [nvarchar](20) NULL,
+	[NPI] [nvarchar](20) NULL,
+	[MerchantCode] [nvarchar](20) NULL,
+	[FirstName] [nvarchar](50) NULL,
+	[LastName] [nvarchar](100) NULL,
+	[Address1] [nvarchar](100) NULL,
+	[Address2] [nvarchar](100) NULL,
+	[City] [nvarchar](20) NULL,
+	[State] [nvarchar](20) NULL,
+	[Zip] [nvarchar](20) NULL,
+	[ContactName] [nvarchar](100) NULL,
+	[ContactNumber] [nvarchar](10) NULL,
+	[ContactEmailId] [nvarchar](20) NULL,
+	[AutoApprovePayment] [varchar](1) NOT NULL,
+	[IsActive] [varchar](1) NOT NULL,
+	[LastUpdatedDate] [datetime] NOT NULL,
+	[FaxNumber] [nvarchar](10) NULL,
+	[Status] [nvarchar](20) NOT NULL,
+    CONSTRAINT [PK_Provider] PRIMARY KEY CLUSTERED 
+(
+	[ProviderId] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+
+CREATE TABLE [dbo].[Payer](
+	[PayerId] [int] IDENTITY(1,1) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[BankNumber] [nvarchar](30) NOT NULL,
+	[BankName] [nvarchar](100) NOT NULL,
+	[CompanyNumber] [nvarchar](30) NOT NULL,
+	[OrganizationId] [nvarchar](30) NOT NULL,
+	[UserId] [nvarchar](30) NOT NULL,
+	[Password] [nvarchar](30) NOT NULL,
+	[CreditLimit] [smallmoney] NULL,
+	[IsActive] [varchar](1) NOT NULL,
+	[LastUpdatedDate] [datetime] NOT NULL,
+ CONSTRAINT [PK_Payer] PRIMARY KEY CLUSTERED 
+(
+	[PayerId] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+
+
+
+CREATE TABLE [dbo].[Invoice](
+	[InvoiceId] [int] IDENTITY(1000,1) NOT NULL,
+	[PayerId] [int] NOT NULL,
+	[MerchantCode] [nvarchar](20) NOT NULL,
+	[InvoiceDate] [datetime] NOT NULL,
+	[TotalAmt] [smallmoney] NULL,
+	[Status] [nvarchar](30) NOT NULL,
+	[Note] [nvarchar](200) NULL,
+	[ProviderId] [int] NOT NULL,
+	[LastUpdatedDate] [datetime] NULL,
+ CONSTRAINT [PK_Invoice] PRIMARY KEY CLUSTERED 
+(
+	[InvoiceId] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+ALTER TABLE Invoice ALTER COLUMN [TotalAmt] money NULL;
+
+
+CREATE TABLE [dbo].[InvoiceLine](
+	[InvoiceLineId] [int] IDENTITY(1,1) NOT NULL,
+	[InvoiceId] [int] NOT NULL,
+	[TPAId] [nvarchar](20) NULL,
+	[Amt] [smallmoney] NULL,
+	[ClaimId] [int] NOT NULL,
+ CONSTRAINT [PK_InvoiceLine] PRIMARY KEY CLUSTERED 
+(
+	[InvoiceLineId] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+
+CREATE TABLE [dbo].[Payment](
+	[PaymentId] [int] IDENTITY(1,1) NOT NULL,
+	[InvoiceId] [int] NOT NULL,
+	[CardNumber] [nvarchar](100) NOT NULL,
+	[CardSecurityCode] [nvarchar](50) NOT NULL,
+	[CardExpirationDate] [datetime] NOT NULL,
+	[EmailPIN] [nvarchar](50) NULL,
+	[PaymentAmt] [smallmoney] NULL,
+	[CardIssuedDate] [datetime] NOT NULL,
+	[PaymentCollectedDate] [datetime] NULL,
+	[Status] [nvarchar](20) NOT NULL,
+	[Note] [nvarchar](200) NULL,
+	[ProviderId] [int] NOT NULL,
+	[CardVendorRequestId] [nvarchar](30) NULL,
+	[LastUpdatedDate] [datetime] NULL,
+ CONSTRAINT [PK_Payment] PRIMARY KEY CLUSTERED 
+(
+	[PaymentId] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+ALTER TABLE dbo.Payment ADD [TPAId] [nvarchar](20) NOT NULL;
+ALTER TABLE Payment ALTER COLUMN [PaymentAmt] money NULL;
+
+
+CREATE TABLE [dbo].[Fax](
+	[FaxId] [int] IDENTITY(1,1) NOT NULL,
+	[PaymentId] [int] NOT NULL,
+	[FaxServerName] [nvarchar](50) NOT NULL,
+	[Date] [datetime] NOT NULL,
+	[TransactionId] [nvarchar](20) NOT NULL,
+	[StatusCode] [nvarchar](20) NULL,
+	[Status] [nvarchar](20) NOT NULL,
+	[LastUpdatedDate] [datetime] NULL,
+ CONSTRAINT [PK_Fax] PRIMARY KEY CLUSTERED 
+(
+	[FaxId] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+
+
+
+CREATE TABLE [dbo].[P2PStatus](
+	[Name] [nvarchar](20) NOT NULL,
+	[Type] [nvarchar](20) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[Desc] [nvarchar](250) NULL,
+	[AppliesTo] [nvarchar](20) NOT NULL,
+ CONSTRAINT [PK_Status] PRIMARY KEY CLUSTERED 
+(
+	[Name] ASC,
+	[AppliesTo] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+
+
+--ProviderMaster Create Schema
+
+CREATE TABLE [dbo].[ProviderMaster](
+	[ProviderId] [int] IDENTITY(1,1) NOT NULL,
+	[GeneratedId] [varchar](20) NOT NULL,
+	[TPAId] [varchar](20) NOT NULL,
+	[Name] [varchar](100) NOT NULL,
+	[Address1] [varchar](100) NULL,
+	[Address2] [varchar](100) NULL,
+	[City] [varchar](50) NULL,
+	[State] [varchar](50) NULL,
+	[Zip] [varchar](20) NULL,
+	[PhoneNumber] [varchar](10) NULL,
+	[TaxId] [varchar](20) NULL,
+	[TPAProviderStatus] [varchar](10) NULL,
+	[Status] [varchar](15) NOT NULL,
+	[CreatedDate] [datetime] NOT NULL,
+	[LastUpdateDate] [datetime] NULL,
+	[UserDefinedField1] [varchar](20)  NULL
+) ON [PRIMARY]
+
+
+
+-- Operation state schema
+
+CREATE TABLE [dbo].[OperationState]( 
+    [Id] [int] NOT NULL Identity(1,1), 
+    [TpaId] [nvarchar](20) NOT NULL, 
+    [OperationName] [nvarchar](100) NOT NULL, 
+    [TimeStamp] [datetime] NOT NULL, 
+    [ExitCode] [int] NULL, 
+    [State] [nvarchar](15) NOT NULL 
+    CONSTRAINT [PK_OperationState] PRIMARY KEY CLUSTERED 
+( 
+    [Id] ASC 
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] 
+) ON [PRIMARY]
+
+
+
+ALTER TABLE [dbo].[Claim]  WITH CHECK ADD  CONSTRAINT [FK_Claim_Provider] FOREIGN KEY([BillingProviderId])
+REFERENCES [dbo].[Provider] ([ProviderId])
+GO
+ALTER TABLE [dbo].[Claim] CHECK CONSTRAINT [FK_Claim_Provider]
+GO
+
+
+
+ALTER TABLE [dbo].[Claim]  WITH CHECK ADD  CONSTRAINT [FK_Claim_InvoiceLine] FOREIGN KEY([InvoiceLineId])
+REFERENCES [dbo].[InvoiceLine] ([InvoiceLineId])
+GO
+ALTER TABLE [dbo].[Claim] CHECK CONSTRAINT [FK_Claim_InvoiceLine]
+GO
+
+
+
+ALTER TABLE [dbo].[Invoice]  WITH CHECK ADD  CONSTRAINT [FK_Invoice_Payer] FOREIGN KEY([PayerId])
+REFERENCES [dbo].[Payer] ([PayerId])
+GO
+ALTER TABLE [dbo].[Invoice] CHECK CONSTRAINT [FK_Invoice_Payer]
+GO
+
+ 
+
+ALTER TABLE [dbo].[Invoice]  WITH CHECK ADD  CONSTRAINT [FK_Invoice_Provider] FOREIGN KEY([ProviderId])
+REFERENCES [dbo].[Provider] ([ProviderId])
+GO
+ALTER TABLE [dbo].[Invoice] CHECK CONSTRAINT [FK_Invoice_Provider]
+GO
+
+
+
+ALTER TABLE [dbo].[InvoiceLine]  WITH CHECK ADD  CONSTRAINT [FK_InvoiceLine_Invoice] FOREIGN KEY([InvoiceId])
+REFERENCES [dbo].[Invoice] ([InvoiceId])
+GO
+ALTER TABLE [dbo].[InvoiceLine] CHECK CONSTRAINT [FK_InvoiceLine_Invoice]
+GO
+
+
+
+ALTER TABLE [dbo].[InvoiceLine]  WITH CHECK ADD  CONSTRAINT [FK_InvoiceLine_Claim] FOREIGN KEY([ClaimId])
+REFERENCES [dbo].[Claim] ([Id])
+GO
+ALTER TABLE [dbo].[InvoiceLine] CHECK CONSTRAINT [FK_InvoiceLine_Claim]
+GO
+
+
+
+
+
+ALTER TABLE [dbo].[Payment]  WITH CHECK ADD  CONSTRAINT [FK_Payment_Invoice] FOREIGN KEY([InvoiceId])
+REFERENCES [dbo].[Invoice] ([InvoiceId])
+GO
+ALTER TABLE [dbo].[Payment] CHECK CONSTRAINT [FK_Payment_Invoice]
+GO
+
+
+
+
+ALTER TABLE [dbo].[Payment]  WITH CHECK ADD  CONSTRAINT [FK_Payment_Provider] FOREIGN KEY([ProviderId])
+REFERENCES [dbo].[Provider] ([ProviderId])
+GO
+ALTER TABLE [dbo].[Payment] CHECK CONSTRAINT [FK_Payment_Provider]
+GO
+
+
+
+ALTER TABLE [dbo].[Fax]  WITH CHECK ADD  CONSTRAINT [FK_Fax_Payment] FOREIGN KEY([PaymentId])
+REFERENCES [dbo].[Payment] ([PaymentId])
+GO
+ALTER TABLE [dbo].[Fax] CHECK CONSTRAINT [FK_Fax_Payment]
+GO
+
+
+ALTER TABLE Payer ADD [Name] [nvarchar](20)  NULL;
+ALTER TABLE Payer ADD [Address1] [nvarchar](50)  NULL;
+ALTER TABLE Payer ADD [Address2] [nvarchar](50)  NULL;
+ALTER TABLE Payer ADD [City] [nvarchar](50)  NULL;
+ALTER TABLE Payer ADD [State] [nvarchar](50)  NULL;
+ALTER TABLE Payer ADD [Zip] [nvarchar](50)  NULL;
+ALTER TABLE Payer ADD [PhoneNumber] [nvarchar](50)  NULL;
+ALTER TABLE Payer ADD [FaxNumber] [nvarchar](50)  NULL;
+ALTER TABLE Payer ADD [EmailId] [nvarchar](50)  NULL;
+ALTER TABLE Payer ADD [WebUrl] [nvarchar](50)  NULL;
+ALTER TABLE Payer ADD [NoOfDaysToKeepCardActive] int NULL;
+
+
+ALTER TABLE Eligibility ADD MemberId nvarchar(50) NULL;
+
+--CREATE TABLE [dbo].[EmployerCarrier](
+--	[Id] [int] IDENTITY(1,1) NOT NULL,
+--	[TPAId] [nvarchar](20) NOT NULL,
+--	[EIN] [nvarchar](20) NOT NULL,
+--	[CarrierId] [nvarchar](20) NOT NULL,
+--	[Channel] [nvarchar](20) NOT NULL,
+--	[LastUpdatedDate] [datetime] NULL,
+-- CONSTRAINT [PK_EmployerCarrier] PRIMARY KEY CLUSTERED 
+--(
+--	[Id] ASC
+--)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+--) ON [PRIMARY]
+
+
+
+
+
+ 
+ALTER TABLE Claim ADD [EmployeeMiddleName] [nvarchar](50) NULL;
+ALTER TABLE ClaimArchive ADD [EmployeeMiddleName] [nvarchar](50) NULL;
+
+ALTER TABLE Claim ALTER COLUMN [Copay] money null;
+ALTER TABLE Claim ALTER COLUMN [Deductible] money null;
+ALTER TABLE Claim ALTER COLUMN [Coins] money null;
+ALTER TABLE Claim ALTER COLUMN [TotalPatientLiability] money null;
+ALTER TABLE Claim ALTER COLUMN [PayTheProvider] nvarchar(10) null;
+ALTER TABLE Claim ALTER COLUMN [ReimbursementType] nvarchar(10) null;
+ALTER TABLE Claim ALTER COLUMN [Program] nvarchar(10) null;
+ 
+
+ALTER TABLE ClaimArchive ALTER COLUMN [Copay] money null;
+ALTER TABLE ClaimArchive ALTER COLUMN [Deductible] money null;
+ALTER TABLE ClaimArchive ALTER COLUMN [Coins] money null;
+ALTER TABLE ClaimArchive ALTER COLUMN [TotalPatientLiability] money null;
+ALTER TABLE ClaimArchive ALTER COLUMN [PayTheProvider] nvarchar(10) null;
+ALTER TABLE ClaimArchive ALTER COLUMN [ReimbursementType] nvarchar(10) null;
+ALTER TABLE ClaimArchive ALTER COLUMN [Program] nvarchar(10) null;
+
+ALTER TABLE ConsolidatedClaim ALTER COLUMN [ReimbursementType] nvarchar(10) not null
+ALTER Table ConsolidatedClaim ALTER column [ProviderCity] nvarchar(50) null
+ 
+ALTER TABLE Eligibility ADD [GracePeriodEndDate] [date] NULL; 
+ALTER TABLE Eligibility ADD [RunoutDate] [date] NULL; 
+ALTER TABLE Eligibility ADD [SubscriberMiddleName] [nvarchar](50) NULL;
+
+ALTER TABLE Eligibility ADD [PlanEndDate] date NULL;
+ALTER TABLE Eligibility ADD [TPASubscriberId] [nvarchar](50) NULL;
+
+ALTER TABLE dbo.Flag ADD AppliesTo nvarchar(20) not null;  
+
+
+ALTER TABLE Job ALTER COLUMN [Name] nvarchar(100) not null;
+ALTER TABLE Job ALTER COLUMN [Command] nvarchar(100) null;
+
+
+
+ALTER TABLE [dbo].[Feed] ADD  CONSTRAINT [UC_Feed_TPAId_Name] UNIQUE NONCLUSTERED 
+(
+ [TPAId] ASC,
+ [Name] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+
+
+ALTER TABLE [dbo].[Claim]  WITH CHECK ADD  CONSTRAINT [FK_Claim_Feed] FOREIGN KEY([TPAId], [XOFileName])
+REFERENCES [dbo].[Feed] ([TPAId], [Name])
+GO
+ALTER TABLE [dbo].[Claim] CHECK CONSTRAINT [FK_Claim_Feed]
+GO
+
+
+
+ALTER TABLE Flag ADD CONSTRAINT PK_Flag PRIMARY KEY CLUSTERED (TPAId,AppliesTo,Name); 
+
+
+
+
+
+
+--Indexes
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+CREATE NONCLUSTERED INDEX [IDX_Carrierid] ON [dbo].[Claim] 
+(
+	[CarrierId] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [IDX_XOFileName] ON [dbo].[Claim] 
+(
+	[XOFileName] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+
+
+DROP INDEX [IDX_Processed] ON [dbo].[Claim] 
+GO
+
+CREATE NONCLUSTERED INDEX [IDX_TPAProcessed] ON [dbo].[Claim] 
+(
+	[TPAId] ASC,
+	[Processed] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [IDX_UnprocessedDupCheck] ON [dbo].[Claim] 
+( 
+[TPAId] ASC, 
+[ServiceRecordNum] ASC, 
+[ReimbursementType] ASC, 
+[Processed] 
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] 
+GO 
+
+
+
+CREATE NONCLUSTERED INDEX [IDX_ParticipantCC] ON [dbo].[ConsolidatedClaim] 
+(
+ [TPAId] ASC,
+ [EIN] ASC,
+ [ParticipantSSN] ASC,
+ [Status] ASC,
+ [BalanceAmt] ASC,
+ [ServiceFrom] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [IDX_CrossoverDateCC] ON [dbo].[ConsolidatedClaim] 
+(
+[CrossoverDate] ASC
+ 
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [IDX_ParticipantStatusCC] ON [dbo].[ConsolidatedClaim] 
+(
+ [TPAId] ASC,
+ [ParticipantSSN] ASC,
+ [Status] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [IDX_ClaimNumberCC] ON [dbo].[ConsolidatedClaim] 
+(
+ [TPAId] ASC,
+ [ClaimNumber] ASC
+  
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [IDX_CrossoverDateStatusCC] ON [dbo].[ConsolidatedClaim] 
+(
+ [CrossoverDate] ASC,
+ [Status] ASC
+  
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+
+
+
+CREATE NONCLUSTERED INDEX [IDX_LastUpdatedDateStatusSSNCC] ON [dbo].[ConsolidatedClaim] 
+(
+[TPAId] ASC,
+[LastUpdatedDate] ASC,
+[Status] ASC,
+[ParticipantSSN] ASC 
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+
+
+
+CREATE NONCLUSTERED INDEX [IDX_ProcessedProcessedDate] ON [dbo].[Claim]
+(
+[TPAId] ASC,
+[Processed] ASC,
+[ProcessedDate] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+
+
+
+CREATE NONCLUSTERED INDEX [IDX_IncludeCrossoverDateFileCarrierChannelCC] ON [dbo].[ConsolidatedClaim]
+(
+[TPAId] ASC)
+Include (
+crossoverdate,
+xofilename ,
+carrierid ,
+channel
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+--Steps to do when adding a new column in Claim table. Note: the corresponding column needs to be added in ClaimArchive table as well
+------------------------------------------------------------------------------------------------------------------------------------
+ ----Claim table
+ --DROP INDEX [IDX_ServiceRecordNum] ON [dbo].[Claim] 
+ --DROP INDEX [IDX_Processed_Covering] ON [dbo].[Claim] 
+  
+ --ALTER TABLE dbo.Claim DROP COLUMN  ServiceRecordNum;
+
+ --ALTER TABLE dbo.Claim ADD P2PStatus nvarchar(20) null; -- new column
+
+ --ALTER TABLE dbo.Claim ADD ServiceRecordNum  AS ClaimNumber + '-' + ClaimRecordNum + '-' + ServiceType + '-' + CarrierId + '-' + EIN PERSISTED  NOT NULL ;
+ --CREATE NONCLUSTERED INDEX [IDX_ServiceRecordNum] ON [dbo].[Claim] 
+ --(
+ --	[ServiceRecordNum] ASC
+ --)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+
+ 
+--CREATE NONCLUSTERED INDEX [IDX_Processed_Covering] on
+--Claim (Processed)
+--INCLUDE (TPAId, ReimbursementType, ServiceRecordNum)    
+		 
+
+
+----ClaimArchive table
+--ALTER TABLE dbo.ClaimArchive ADD P2PStatus nvarchar(20) null; -- new column
+		 
+		 
+--ALTER TABLE dbo.ClaimArchive ADD ServiceRecordNum2 nvarchar(143);
+--update ClaimArchive set ServiceRecordNum2=ServiceRecordNum ;
+--ALTER TABLE ClaimArchive DROP COLUMN ServiceRecordNum;
+--sp_rename 'ClaimArchive.ServiceRecordNum2' , 'ServiceRecordNum', 'COLUMN';	
+
+------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+--Substantiation related tables
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+CREATE TABLE [dbo].[DebitCardTransaction](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[TPAParentTransactionId] [nvarchar](20) NOT NULL,
+	[TPATransactionId] [nvarchar](20) NOT NULL,
+
+	
+	[XOFileName] [nvarchar] (100) NOT NULL,
+	[CrossoverDate] [date] NOT NULL,
+
+	[Channel] [nvarchar](20) NOT NULL,
+	[ServiceDate] [date] NOT NULL,
+	[TransactionDate] [date] NOT NULL,
+	[Amt] [money] NOT NULL,
+
+	[EIN] [nvarchar](20) NOT NULL,
+	[EmployerName] [nvarchar](100) NULL,
+
+	[ProviderName] [nvarchar](100) NULL,
+
+	[ParticipantSSN] [nvarchar](50) NULL,
+	[ParticipantId] [nvarchar](50) NULL,
+	[ParticipantFirstName] [nvarchar](50) NOT NULL,
+	[ParticipantMiddleName] [nvarchar](50) NULL,
+	[ParticipantLastName] [nvarchar](50) NOT NULL,
+
+
+	[Status] [nvarchar](20) NULL,
+	[IsSubstantiated] [bit] NOT NULL,
+	[LastUpdatedDate] [datetime] NULL,
+	[ChannelCode] [varchar](20) NULL,
+
+ CONSTRAINT [PK_DebitCardTransaction] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+
+CREATE TABLE [dbo].[SubstantiatedTransaction](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[TransactionId] [int] NOT NULL,
+	[TPAParentTransactionId] [nvarchar](20) NOT NULL,
+	[TPATransactionId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NULL,
+	[Channel] [nvarchar](20) NOT NULL,
+	[EIN] [nvarchar](20) NOT NULL,
+	[ConsolidatedClaimId] int NOT NULL,
+	[ClaimNumber] [nvarchar](20) NOT NULL,
+	[Amt] [money] NOT NULL,
+	[Status] [nvarchar](20) NULL,
+	[IsDeleted] [bit] NOT NULL,
+	[LastUpdatedDate] [datetime] NULL,
+	[MatchingRule] [nvarchar](20) NULL,
+	[SubstantiationOrder] int NOT NULL,
+ CONSTRAINT [PK_SubstantiatedTransaction] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+
+CREATE TABLE [dbo].[ConsolidatedClaim](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+
+	[CrossoverDate] [date] NOT NULL,
+	[XOFileName] [nvarchar](100) NOT NULL,
+
+	[ServiceFrom] [date] NOT NULL,
+	[ServiceTo] [date] NOT NULL,
+
+	[CarrierId] [nvarchar](20) NOT NULL,
+	[Channel] [nvarchar](20) NOT NULL,
+	[EIN] [nvarchar](20) NOT NULL,
+
+	[ClaimNumber] [nvarchar](50) NOT NULL,
+	[ReimbursementType] [nchar] (10) NOT NULL,
+
+	[Copay] [money] NULL,
+	[Deductible] [money] NULL,
+	[Coins] [money] NULL,
+	[OtherPR] [money] NULL,
+	
+	[Status] [nvarchar](20)  NULL,
+	[BalanceAmt] [money] NULL,
+	[LastUpdatedDate] [datetime] NULL,
+
+	[ParticipantSSN] [nvarchar](50) NULL,
+	[ParticipantId] [nvarchar](50) NULL,
+	[ParticipantFirstName] [nvarchar](50)  NULL,
+	[ParticipantMiddleName] [nvarchar](50)  NULL,
+	[ParticipantLastName] [nvarchar](50)  NULL,
+
+	[PatientSSN] [nvarchar](50) NULL,
+	[PatientId] [nvarchar](50) NULL,
+	[PatientFirstName] [nvarchar](50) NOT NULL,
+	[PatientMiddleName] [nvarchar](50) NULL,
+	[PatientLastName] [nvarchar](50) NOT NULL,
+
+	[ProviderId] [nvarchar](20) NULL,
+	[ProviderName] [nvarchar](100) NULL,
+	[ProviderCity] [nvarchar](20) NULL,
+	[ProviderState] [nvarchar](20) NULL,
+	[GroupId] [nvarchar](20) NULL, 	
+ CONSTRAINT [PK_ConsolidatedClaim] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+ALTER TABLE [dbo].[SubstantiatedTransaction]  WITH CHECK ADD  CONSTRAINT [FK_SubstantiatedTransaction_DebitCardTransaction] FOREIGN KEY([TransactionId])
+REFERENCES [dbo].[DebitCardTransaction] ([Id])
+GO
+ALTER TABLE [dbo].[SubstantiatedTransaction] CHECK CONSTRAINT [FK_SubstantiatedTransaction_DebitCardTransaction]
+GO
+
+
+
+ALTER TABLE [dbo].[SubstantiatedTransaction]  WITH CHECK ADD  CONSTRAINT [FK_SubstantiatedTransaction_ConsolidatedClaim] FOREIGN KEY([ConsolidatedClaimId])
+REFERENCES [dbo].ConsolidatedClaim ([Id])
+GO
+ALTER TABLE [dbo].[SubstantiatedTransaction] CHECK CONSTRAINT [FK_SubstantiatedTransaction_ConsolidatedClaim]
+GO
+
+ALTER TABLE SubstantiatedTransaction ALTER COLUMN Claimnumber nvarchar(30) not null;
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+-- For Substantiation Portal Auth & Auth
+------------------------------------------------------------------------------------------------------------------------------------
+CREATE TABLE [dbo].[User](
+	[UserId] [int] IDENTITY(1,1) NOT NULL,
+	[UserFirstName] [nvarchar](256) NOT NULL,
+	[UserLastName] [nvarchar](256) NOT NULL,
+	[UserLogin] [nvarchar](100) NOT NULL,
+	[Pswd] [nvarchar](100) NOT NULL,
+	[EmailId] [nvarchar](100) NULL,
+	[IsApproved] [bit] NOT NULL,
+	[PswdQuestion] [nvarchar](256) NULL,
+	[PswdAnswer] [nvarchar](128) NULL,
+	[IsLockedOut] [bit] NOT NULL,
+	[LockedOutDate] [datetime] NULL,
+	[FailedLoginAttemptCount] [int] NOT NULL,
+	[PasswordResetToken] [nvarchar](50) NULL,
+	[PasswordResetExpiration] [datetime] NULL,
+	[IsLoggedIn] [bit] NULL,
+	[CreatedDate] [datetime] NOT NULL,
+	[LastLoginDate] [datetime] NULL,
+	[IPAddress] [nvarchar](20) NULL,
+	[Deactivated] [bit] NULL,
+ CONSTRAINT [PK_User] PRIMARY KEY CLUSTERED 
+(
+	[UserId] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
+CREATE TABLE [dbo].[Role](
+	[RoleId] [int] IDENTITY(1,1) NOT NULL,
+	[RoleName] [nvarchar](30) NOT NULL,
+	[Description] [nvarchar](256) NULL,
+ CONSTRAINT [PK_Role] PRIMARY KEY CLUSTERED 
+(
+	[RoleId] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+CREATE TABLE [dbo].[UserRole](
+	[UserId] [int] NOT NULL,
+	[RoleId] [int] NOT NULL,
+ CONSTRAINT [PK_UserRole] PRIMARY KEY CLUSTERED 
+(
+	[UserId] ASC,
+	[RoleId] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+/****** Object:  ForeignKey [FK_UserRole_Role]    Script Date: 11/20/2014 10:44:36 ******/
+ALTER TABLE [dbo].[UserRole]  WITH CHECK ADD  CONSTRAINT [FK_UserRole_Role] FOREIGN KEY([RoleId])
+REFERENCES [dbo].[Role] ([RoleId])
+GO
+ALTER TABLE [dbo].[UserRole] CHECK CONSTRAINT [FK_UserRole_Role]
+GO
+/****** Object:  ForeignKey [FK_UserRole_User]    Script Date: 11/20/2014 10:44:36 ******/
+ALTER TABLE [dbo].[UserRole]  WITH CHECK ADD  CONSTRAINT [FK_UserRole_User] FOREIGN KEY([UserId])
+REFERENCES [dbo].[User] ([UserId])
+GO
+ALTER TABLE [dbo].[UserRole] CHECK CONSTRAINT [FK_UserRole_User]
+GO
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--Added for Metric Data
+
+CREATE TABLE [dbo].[Metric]( 
+    [Id] [int] IDENTITY(1,1) NOT NULL, 
+    [TPAId] [nvarchar](20) NOT NULL, 
+    [Type] [nvarchar](20) NOT NULL, 
+    [Year] int NOT NULL, 
+    [Name] [nvarchar](40) NOT NULL, 
+    [Value] [nvarchar](20) NOT NULL, 
+    [IsLatest] [bit] NOT NULL, 
+    [AsOnDate] [datetime] NOT NULL, 
+    [ValueType] [nvarchar](10) NOT NULL, 
+CONSTRAINT [PK_Metric] PRIMARY KEY CLUSTERED 
+( 
+    [Id] ASC 
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] 
+) ON [PRIMARY]
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--Added for Purge Data
+
+create table PurgeTemp (
+	TableName nvarchar(50) null,
+	Id int null,
+	Value nvarchar(70) null
+)
+
+
+--create script for DiscountedCopay
+
+CREATE TABLE [dbo].[DiscountedCopay](
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NOT NULL,
+	[EIN] [nvarchar](50) NULL,
+	[Channel] [nvarchar](20) NULL,
+	[Providers] [nvarchar](500) NULL,
+	[Copay] [smallmoney] NULL,
+	[DiscountedCopay] [smallmoney] NULL,
+	[FlagNonDiscountedProviders] [bit] NOT NULL,
+	[FlagNonDiscountedCopay] [bit] NOT NULL 
+)  ON [PRIMARY]
+GO
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ALTER TABLE [dbo].[Claim] ALTER COLUMN Program nvarchar(20) null; 
+ALTER TABLE [dbo].[ClaimArchive] ALTER COLUMN Program nvarchar(20) null; 
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+create table EmployerRule (
+	Id int IDENTITY(1,1) not null,
+	TPAId nvarchar(20) not null,
+	TPAEmployerId nvarchar(50) not null,
+	EmployerName nvarchar(100) not null,
+	CrossoverDate date null,
+	RuleName nvarchar(50) not null,
+	RuleValue nvarchar(50) not null
+)
+
+alter table DebitCardTransaction alter column TPAParentTransactionId nvarchar(20) null
+alter table SubstantiatedTransaction alter column TPAParentTransactionId nvarchar(20) null
+
+alter table [dbo].[EmployerRule] add CarrierId varchar(20) NULL
+alter table [dbo].[EmployerRule] add ProviderId varchar(20) NULL
+ 
+ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[FinalizedClaim](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CrossoverDate] [date] NOT NULL,
+	[ClaimNumber] [nvarchar](50) NOT NULL,
+	[XOFileName] [nvarchar](100) NOT NULL,
+	[Status] [nvarchar](20) NULL,
+	[LastUpdatedDateTime] [datetime] NULL
+ CONSTRAINT [PK_FinalizedClaim] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+CREATE TABLE [dbo].[FinalizedTransaction](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[CrossoverDate] [date] NOT NULL,
+	[TPATransactionId] [nvarchar](20) NOT NULL,
+	[XOFileName] [nvarchar](100) NOT NULL,
+	[Status] [nvarchar](20) NULL,
+	[LastUpdatedDateTime] [datetime] NULL
+ CONSTRAINT [PK_FinalizedTransaction] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+ 
+ 
+CREATE TABLE [dbo].[ReversalHistory](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[FinalizedTPATransactionId] [nvarchar](20) NULL,
+	[FinalizedConsolidatedClaimId] [int] NULL,
+	[FinalizedClaimNumber][nvarchar](50) NULL,
+	[TPATransactionId] [nvarchar](20) NOT NULL,
+	[ConsolidatedClaimId] [int] NOT NULL,
+	[ClaimNumber] [nvarchar](50) NOT NULL,
+	[TransactionAmt] [money] NOT NULL,
+	[ClaimBalanceAmt] [money] NOT NULL,
+	[MatchedAmt] [money] NOT NULL,
+	[MatchingRule] [nvarchar](20) NOT NULL,
+	[TransactionStatus] [nvarchar](20) NOT NULL,
+	[ClaimStatus] [nvarchar](20) NOT NULL,
+	[SubstantiationDateTime] [datetime] NOT NULL,
+	[ReversalDateTime] [datetime] NOT NULL,
+	[CXCSubstantiatedTransactionId] [int] NOT NULL,
+	[TransactionId] [int] NOT NULL
+ CONSTRAINT [PK_ReversalHistory] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+
+ALTER Table SubstantiatedTransaction ALTER column [MatchingRule] nvarchar(20) not null
+Alter table [dbo].[Eligibility] add OrgGracePeriodEndDate date NULL
+
+
+alter table [dbo].[ConsolidatedClaim] add SourceClaimNumber nvarchar(50) null
+
+
+CREATE TABLE [dbo].[STZeroAmt](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TPAId] [nvarchar](20) NOT NULL,
+	[TransactionId] [int] NOT NULL,
+	[TPAParentTransactionId] [nvarchar](20) NULL,
+	[TPATransactionId] [nvarchar](20) NOT NULL,
+	[CarrierId] [nvarchar](20) NULL,
+	[Channel] [nvarchar](20) NOT NULL,
+	[EIN] [nvarchar](20) NOT NULL,
+	[ConsolidatedClaimId] [int] NOT NULL,
+	[ClaimNumber] [nvarchar](30) NOT NULL,
+	[Amt] [money] NOT NULL,
+	[Status] [nvarchar](20) NULL,
+	[IsDeleted] [bit] NOT NULL,
+	[LastUpdatedDate] [datetime] NULL,
+	[MatchingRule] [nvarchar](20) NOT NULL,
+	[SubstantiationOrder] [int] NOT NULL
+) 
+
+
+
+alter table Feed add Status nvarchar(20) null; 
+
+
+--Add a computed column in DT Table
+ALTER TABLE DebitCardTransaction
+ADD DupCheckKey AS (TPATransactionID +'-' + Channel +'-' + EIN) PERSISTED NOT NULL
+
+
+--Add index in DT table based on DupCheckKey column
+CREATE NONCLUSTERED INDEX [IDX_DupCheckKeyDT] ON [dbo].DebitCardTransaction 
+(
+[TPAId] ASC,
+[DupCheckKey] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+GO
+
+
+----Added isSensitive column in claim table
+ DROP INDEX [IDX_ServiceRecordNum] ON [dbo].[Claim] 
+ DROP INDEX [IDX_Processed_Covering] ON [dbo].[Claim] 
+ DROP INDEX [IDX_UnprocessedDupCheck] ON [dbo].[Claim] 
+ 
+  
+ ALTER TABLE dbo.Claim DROP COLUMN  ServiceRecordNum;
+
+ alter table [dbo].[claim] add IsSensitive bit null
+
+ ALTER TABLE dbo.Claim ADD ServiceRecordNum  AS ClaimNumber + '-' + ClaimRecordNum + '-' + ServiceType + '-' + CarrierId + '-' + EIN PERSISTED  NOT NULL ;
+ CREATE NONCLUSTERED INDEX [IDX_ServiceRecordNum] ON [dbo].[Claim] 
+ (
+ 	[ServiceRecordNum] ASC
+ )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+
+  
+CREATE NONCLUSTERED INDEX [IDX_Processed_Covering] on
+Claim (Processed)
+INCLUDE (TPAId, ReimbursementType, ServiceRecordNum)    
+
+
+CREATE NONCLUSTERED INDEX [IDX_UnprocessedDupCheck] ON [dbo].[Claim] 
+( 
+[TPAId] ASC, 
+[ServiceRecordNum] ASC, 
+[ReimbursementType] ASC, 
+[Processed] 
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] 
+GO
+
+alter table Client alter column RunOutDate datetime null
+alter table client add GracePeriodEndDate datetime null
+alter table Client add TPAStatus nvarchar(20) null;
+
+alter table debitcardtransaction add TPAStatus nvarchar(20) null;
+alter table debitcardtransaction add AccountType nvarchar(10) null;
+alter table debitcardtransaction add [Type] nvarchar(10) null;
+alter table debitcardtransaction add Division nvarchar(100) null;
+alter table debitcardtransaction add UserDefined1 nvarchar(30) null;
+alter table debitcardtransaction add UserDefined2 nvarchar(30) null;
+alter table debitcardtransaction alter column TPATransactionId nvarchar(50) not null
+
+alter table substantiatedtransaction alter column TPATransactionId nvarchar(50) not null
+alter table substantiatedtransaction alter column ClaimNumber nvarchar(50) not null
+
+alter table FinalizedTransaction alter column TPATransactionId nvarchar(50) not null
+
+alter table ReversalHistory alter column FinalizedTPATransactionId nvarchar(50) null
+alter table ReversalHistory alter column TPATransactionId nvarchar(50) not null
+
+
+ALTER TABLE ConsolidatedClaim ALTER COLUMN PatientFirstName nvarchar(50) NULL
+ALTER TABLE ConsolidatedClaim ALTER COLUMN PatientLastName nvarchar(50) NULL
+
+--Adding SettlementDate column in DebitCardTransaction table
+DROP INDEX [IDX_DupCheckKeyDT] ON [dbo].[DebitCardTransaction]  
+ALTER TABLE dbo.DebitCardTransaction DROP COLUMN  DupCheckKey;
+ALTER TABLE dbo.DebitCardTransaction ADD SettlementDate date null;
+ALTER TABLE DebitCardTransaction
+ADD DupCheckKey AS (TPATransactionID +'-' + Channel +'-' + EIN) PERSISTED NOT NULL
+
+
+ALTER TABLE lifecycle ALTER COLUMN Pattern nvarchar(60) null
+
+CREATE NONCLUSTERED INDEX [IDX_StatusTxnIdDT] ON [dbo].[DebitCardTransaction]
+(
+	[TPAId] ASC,
+	[Status] ASC,
+	[TPATransactionId] ASC	
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [IDX_IsDeletedTxnIdST] ON [dbo].[SubstantiatedTransaction]
+(
+	[TPAId] ASC,
+	[IsDeleted] ASC,
+	[TPATransactionId] ASC	
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+alter table Eligibility add TargetSystem nvarchar(10) null;
+alter table Eligibility add PlanName nvarchar(100) null;
+alter table Eligibility add PlanPeriod nvarchar(100) null;
+alter table Eligibility alter column EmployerName nvarchar(150) null;
+
+ALTER TABLE dbo.DebitCardTransaction ALTER COLUMN ServiceDate date null;
+
+
+alter table Feed alter column CarrierId nvarchar(20) null;
+
+
+ALTER TABLE Claim
+ALTER COLUMN OrgCopay money;
+
+ALTER TABLE Claim
+ALTER COLUMN OrgDeductible money;
+
+ALTER TABLE Claim
+ALTER COLUMN OrgCoins money;
+alter table Eligibility alter column EmployerName nvarchar(150) null;
+
+
+
+ DROP INDEX [IDX_ServiceRecordNum] ON [dbo].[Claim] 
+ DROP INDEX [IDX_Processed_Covering] ON [dbo].[Claim] 
+ DROP INDEX [IDX_UnprocessedDupCheck] ON [dbo].[Claim] 
+ 
+  
+ ALTER TABLE dbo.Claim DROP COLUMN  ServiceRecordNum;
+
+ alter table [dbo].[claim] add PatientGender nvarchar(1) null
+
+ ALTER TABLE dbo.Claim ADD ServiceRecordNum  AS ClaimNumber + '-' + ClaimRecordNum + '-' + ServiceType + '-' + CarrierId + '-' + EIN PERSISTED  NOT NULL ;
+ CREATE NONCLUSTERED INDEX [IDX_ServiceRecordNum] ON [dbo].[Claim] 
+ (
+ 	[ServiceRecordNum] ASC
+ )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+
+  
+CREATE NONCLUSTERED INDEX [IDX_Processed_Covering] on
+Claim (Processed)
+INCLUDE (TPAId, ReimbursementType, ServiceRecordNum)    
+
+
+CREATE NONCLUSTERED INDEX [IDX_UnprocessedDupCheck] ON [dbo].[Claim] 
+( 
+[TPAId] ASC, 
+[ServiceRecordNum] ASC, 
+[ReimbursementType] ASC, 
+[Processed] 
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY] 
+GO
+
+
+CREATE NONCLUSTERED INDEX IDX_EligibilityCoveringIDNameTargetSystem ON [dbo].[Eligibility]
+(
+    [TPAId] ASC
+)
+INCLUDE ([Id],[SubscriberFirstName],[SubscriberLastName],[TargetSystem])
+WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+
+
+CREATE NONCLUSTERED INDEX IDX_EligibilitySSNCoveringID ON [dbo].[Eligibility]
+(
+   [TPAId] ASC,
+   [SubscriberSSN] ASC
+)
+INCLUDE ([Id])
+WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+
+
+
+--Adding Indexes in ClaimsXO db to prevent timeout issues in portal
+
+USE [cxc]
+GO
+CREATE NONCLUSTERED INDEX [IDX_Owner_Include_Channel_CrossoverDate]
+ON [dbo].[Claim] ([CarrierId],[TPAId],[Owner])
+INCLUDE ([ServiceType],[CrossOverDate])
+GO
+
+USE [cxc]
+GO
+CREATE NONCLUSTERED INDEX [IDX_Owner_Include_ReimbursementType_CrossoverDate]
+ON [dbo].[Claim] ([CarrierId],[TPAId],[Owner])
+INCLUDE ([ReimbursementType],[CrossOverDate])
+
+USE [cxc]
+
+CREATE NONCLUSTERED INDEX [IDX_Include_Amounts_CrossoverDate_Processed>]
+ON [dbo].[Claim] ([CarrierId],[TPAId])
+INCLUDE ([TotalPatientLiability],[Copay],[Deductible],[CoIns],[OverBeyond],[NotCovered],[CrossOverDate],[Processed])
+GO
+
+USE [cxc]
+GO
+CREATE NONCLUSTERED INDEX [IDX_Channel_Include_Amounts_CrossoverDate_SSN_EIN_Processed]
+ON [dbo].[Claim] ([CarrierId],[TPAId],[ServiceType])
+INCLUDE ([Copay],[Deductible],[CoIns],[OverBeyond],[NotCovered],[CrossOverDate],[PayorId],[EIN],[Processed])
+GO
+
+
+--Adding Indexes in ClaimsXO db to prevent timeout issues during post validation of claims on Mondays when the volume of HSAB Claims is high.
+
+
+CREATE NONCLUSTERED INDEX IDX_EligibilitySubscriberSSNId
+ON dbo.Eligibility (TPAId, SubscriberSSN, Id DESC)
+INCLUDE (TargetSystem, SubscriberFirstName, SubscriberLastName)
+GO
+
+CREATE NONCLUSTERED INDEX IDX_ClaimProcessedPayorId
+ON dbo.Claim (TPAId, Processed, PayorId)
+GO
+
+CREATE NONCLUSTERED INDEX IDX_EligibilityEINSSN
+ON dbo.Eligibility (TPAId, EIN, SubscriberSSN)
+GO
+
+CREATE NONCLUSTERED INDEX IDX_ClaimEINPayorIdProcessed
+ON dbo.Claim (TPAId, EIN, PayorId, Processed)
+GO
+
+
+--Add Index(es) to optimize the query to retrieve Unsubstantiated Txns and Coverage Period for Participant in HQY DB
+
+CREATE NONCLUSTERED INDEX IDX_Eligibility_SSNEINCoveragePeriodCovering
+ON dbo.Eligibility
+(
+    TPAId,
+    SubscriberSSN,
+    BenefitEffectiveDate,
+    GracePeriodEndDate
+)
+INCLUDE
+(
+    EIN,
+    BenefitTermDate,
+    PlanType
+);
+GO
+ 
+
+CREATE NONCLUSTERED INDEX IDX_EINSSNTranDateCoveringDT
+ON dbo.DebitCardTransaction
+(
+    TPAId,
+	EIN,
+    ParticipantSSN,
+    TransactionDate
+)
+INCLUDE
+(
+    Id,
+    TPAParentTransactionId,
+    TPATransactionId,
+    Channel,
+    Amt,
+    ProviderName
+)
+WHERE Status = 'TOBESUBSTANTIATED';
+GO
+
+
+--Add the following 3 indexes to optimize performance of Search Claims and Search Txn pages:
+
+ 
+CREATE NONCLUSTERED INDEX [Index_CData_ClaimNumber] 
+ON [dbo].[ClaimsData]
+(
+	[ClaimNumber] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY] 
+GO
+ 
+
+
+CREATE NONCLUSTERED INDEX [IndexSTData_TransactionID] 
+ON [dbo].[SubstantiatedTransactionsData]
+(
+	[TPATransactionID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY] 
+GO
+
+
+ 
+CREATE NONCLUSTERED INDEX [IndexSTData_ClaimNumber] 
+ON [dbo].[SubstantiatedTransactionsData]
+(
+	[ClaimNumber] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY] 
+GO

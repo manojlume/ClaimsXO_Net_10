@@ -1,0 +1,16 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="false" HasTrailerRow="false" DateFormat="MM/dd/yyyy">
+  <Field Name="EMPLOYERGROUPID" DataType="String"/>
+  <Field Name="SUBSCRIBERID" DataType="String"/>
+  <Field Name="SUBSCRIBERFIRSTNAME" DataType="String"/>
+  <Field Name="SUBSCRIBERLASTNAME" DataType="String"/>
+  <Field Name="EMPLOYEEID" DataType="String"/>
+  <Field Name="SUBSCRIBERDOB" DataType="DateTime"/>
+  <Field Name="CLAIMNUMBER" DataType="String"/>
+  <Field Name="BEGINDATE" DataType="DateTime"/>
+  <Field Name="ENDDATE" DataType="DateTime"/>
+  <Field Name="CLAIMANTFIRSTNAME" DataType="String"/>
+  <Field Name="CLAIMANTLASTNAME" DataType="String"/>
+  <Field Name="PROVIDERNAME" DataType="String"/>
+  <Field Name="PROVIDERTAXID" DataType="String"/>
+  <Field Name="PATIENTLIABILITY" DataType="String"/>
+</Table>

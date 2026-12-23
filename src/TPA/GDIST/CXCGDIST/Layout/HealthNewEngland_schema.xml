@@ -1,0 +1,42 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="|" HasHeaderRow="true" HasTrailerRow="true" >
+  <Field Name="LOCATION" DataType="String"/>
+  <Field Name="PRODUCT_TYPE" DataType="String"/>
+  <Field Name="SUBSCRIBER_HNE_MEMBER_ID" DataType="String"/>
+  <Field Name="SUBSCRIBER_FIRST_NAME" DataType="String"/>
+  <Field Name="SUBSCRIBER_MIDDLE_INITIAL" DataType="String"/>
+  <Field Name="SUBSCRIBER_LAST_NAME" DataType="String"/>
+  <Field Name="SUBSCRIBER_SUFFIX" DataType="String"/>
+  <Field Name="PATIENT_HNE_MEMBER_ID" DataType="String"/>
+  <Field Name="PATIENT_FIRST_NAME" DataType="String"/>
+  <Field Name="PATIENT_MIDDLE_INITIAL" DataType="String"/>
+  <Field Name="PATIENT_LAST_NAME" DataType="String"/>
+  <Field Name="PATIENT_SUFFIX" DataType="String"/>
+  <Field Name="RELATIONSHIP_TO_CONTRACT_HOLDER" DataType="String"/>
+  <Field Name="HNE_CLAIM_ID" DataType="String"/>
+  <Field Name="HNE_SERVICE_LINE_ID" DataType="String"/>
+  <Field Name="CLAIM_TYPE" DataType="String"/>
+  <Field Name="CLAIM_SUBTYPE" DataType="String"/>
+  <Field Name="PATIENT_ACCOUNT_NBR" DataType="String"/>
+  <Field Name="PROVIDER_NAME" DataType="String"/>
+  <Field Name="PROVIDER_NPI" DataType="String"/>
+  <Field Name="PROVIDER_TIN" DataType="String"/>
+  <Field Name="PROVIDER_ADDRESS1" DataType="String"/>
+  <Field Name="PROVIDER_ADDRESS2" DataType="String"/>
+  <Field Name="PROVIDER_CITY" DataType="String"/>
+  <Field Name="PROVIDER_STATE" DataType="String"/>
+  <Field Name="PROVIDER_ZIP" DataType="String"/>
+  <Field Name="PROVIDER_PHONE" DataType="String"/>
+  <Field Name="SERVICE_START_DT" DataType="String"/>
+  <Field Name="SERVICE_END_DT" DataType="String"/>
+  <Field Name="CLAIM_PAID_DT" DataType="String"/>
+  <Field Name="AMT_CHARGED" DataType="String"/>
+  <Field Name="AMT_PAID_BY_HNE" DataType="String"/>
+  <Field Name="AMT_COINSURANCE" DataType="String"/>
+  <Field Name="AMT_COPAY" DataType="String"/>
+  <Field Name="AMT_DEDUCTIBLE" DataType="String"/>
+  <Field Name="ADJUSTMENT_IND" DataType="String"/>
+  <Field Name="NETWORK_IND" DataType="String"/>
+  <Field Name="PRIVACY_IND" DataType="String"/>
+</Table>
+
+

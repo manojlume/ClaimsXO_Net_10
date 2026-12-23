@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Executors>
+
+  <TPA Id="GDIST">
+
+    <Carrier Id="Default">
+      <State>
+
+        <INSERT_GROUP_MAP>CXCCore.StateExecutor.Implementation.InsertGroupMapState, CXCCore.dll</INSERT_GROUP_MAP>
+        <INSERT_EMPLOYER_RULE>CXCCore.StateExecutor.Implementation.InsertEmployerRuleState, CXCCore.dll</INSERT_EMPLOYER_RULE>
+        <INSERT_ELIGIBILITY_FILTER>CXC.GDIST.StateExecutor.Implementation.InsertEligibilityFilterState, CXCGDIST.dll</INSERT_ELIGIBILITY_FILTER>
+
+        <RESET_XXOUT_CONSOLIDATED_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ResetXXOutConsolidatedClaimState, CXCPayFlex.dll</RESET_XXOUT_CONSOLIDATED_CLAIM>
+        <RESET_XXOUT_TRANSACTION>CXC.PayFlex.StateExecutor.Implementation.ResetXXOutDebitCardTransactionState, CXCPayFlex.dll</RESET_XXOUT_TRANSACTION>
+
+        <POSTINSERT_CLAIM>CXC.GDIST.StateExecutor.Implementation.PostClaimsInsertState, CXCGDIST.dll</POSTINSERT_CLAIM>
+        <VALIDATE_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ValidateClaimState, CXCPayFlex.dll</VALIDATE_CLAIM>
+    	<AGG_CLAIM>CXCCore.StateExecutor.Implementation.AggregateClaimsState, CXCCore.dll</AGG_CLAIM>
+
+        <CONSOLIDATE_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ConsolidateClaimState, CXCPayFlex.dll</CONSOLIDATE_CLAIM>
+	    <POSTCONSOLIDATION_CLAIM>CXC.GDIST.StateExecutor.Implementation.PostClaimsConsolidationState, CXCGDIST.dll</POSTCONSOLIDATION_CLAIM>
+        <VALIDATE_CONSOLIDATED_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ValidateConsolidatedClaimState, CXCPayFlex.dll</VALIDATE_CONSOLIDATED_CLAIM>
+
+	    <!--<MOVE_ERROR_FILES_FOR_STAGING>CXC.PayFlex.StateExecutor.Implementation.MoveErrorFilesForStagingState, CXCPayFlex.dll</MOVE_ERROR_FILES_FOR_STAGING> -->
+		<GEN_MANUALEMPLOYEE>CXC.PayFlex.StateExecutor.Implementation.GenerateManualEmployeeState, CXCPayFlex.dll</GEN_MANUALEMPLOYEE>
+		<CXCCLAIMAUDIT>CXC.PayFlex.StateExecutor.Implementation.AuditClaimState, CXCPayFlex.dll</CXCCLAIMAUDIT>
+
+        <INSERT_TRANSACTION>CXC.PayFlex.StateExecutor.Implementation.InsertDebitCardTransactionState, CXCPayFlex.dll</INSERT_TRANSACTION>
+        <POSTINSERT_TRANSACTION>CXC.GDIST.StateExecutor.Implementation.PostTransactionsInsertState, CXCGDIST.dll</POSTINSERT_TRANSACTION>
+        <CHECK_DUPLICATE_CLAIM>CXC.PayFlex.StateExecutor.Implementation.CheckDuplicateClaimState, CXCPayFlex.dll</CHECK_DUPLICATE_CLAIM>
+        <CHECK_DUPLICATE_TRANSACTION>CXC.PayFlex.StateExecutor.Implementation.CheckDuplicateTransactionState, CXCPayFlex.dll</CHECK_DUPLICATE_TRANSACTION>
+        <VALIDATE_TRANSACTION>CXC.PayFlex.StateExecutor.Implementation.ValidateDebitCardTransactionState, CXCPayFlex.dll</VALIDATE_TRANSACTION>
+
+        <MATCH_CLAIM>CXC.PayFlex.StateExecutor.Implementation.MatchClaimsWithTransactions, CXCPayFlex.dll</MATCH_CLAIM>
+        <GEN_SUBSTANT_TRANSACTION>CXC.GDIST.StateExecutor.Implementation.GenerateSubstantiatedTransactionsState, CXCGDIST.dll</GEN_SUBSTANT_TRANSACTION>
+
+	    <METRIC_UPDATE>CXC.PayFlex.StateExecutor.Implementation.UpdateSubstantiationMetricState, CXCPayFlex.dll</METRIC_UPDATE>  
+    	<CXCTRANSACTIONAUDIT>CXC.PayFlex.StateExecutor.Implementation.AuditTransactionsState, CXCPayFlex.dll</CXCTRANSACTIONAUDIT>
+
+	    <XOUT_VALID_CONSOLIDATED_CLAIMS>CXC.PayFlex.StateExecutor.Implementation.XOutValidConsolidatedClaimsState, CXCPayFlex.dll</XOUT_VALID_CONSOLIDATED_CLAIMS>
+	    <XOUT_VALID_TRANSACTIONS>CXC.PayFlex.StateExecutor.Implementation.XOutValidTransactionsState, CXCPayFlex.dll</XOUT_VALID_TRANSACTIONS>
+
+	  </State>
+
+    </Carrier>
+
+
+
+    <Carrier Id="Aetna">
+      <State>
+        <INSERT_STD_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAetnaWeeklyStdMedicalClaimState, CXCGDI.dll</INSERT_STD_MEDICAL_CLAIM>
+        <INSERT_STD_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAetnaWeeklyStdPharmaClaimState, CXCGDI.dll</INSERT_STD_PHARMA_CLAIM>
+      </State>
+    </Carrier>
+
+
+    <Carrier Id="Allways">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAllwaysMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_BEHAVIORAL_HEALTH_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertClaimState, CXCGDI.dll</INSERT_BEHAVIORAL_HEALTH_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAllwaysPharmaClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+      </State>
+    </Carrier>
+
+
+    <Carrier Id="Anthem">
+      <State>
+        <INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAnthemNHClaimState, CXCGDI.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+
+    <Carrier Id="AnthemMEABT">
+      <State>
+        <INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAnthemWithSGClaimState, CXCGDI.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+
+    <Carrier Id="AnthemWithSG">
+      <State>
+        <INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAnthemWithSGClaimState, CXCGDI.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+
+    <Carrier Id="BSNENY">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertBSNENYMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+      </State>
+    </Carrier>
+
+
+    <Carrier Id="CHO">
+      <State>
+        <INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertCommunityHealthOptionsClaimState, CXCGDI.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+	
+	<Carrier Id="Cigna">
+      <State>
+        <INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertCignaClaimState, CXCGDI.dll</INSERT_CLAIM>
+        <INSERT_DENTAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertCignaDentalClaimState, CXCGDI.dll</INSERT_DENTAL_CLAIM>
+      </State>
+    </Carrier>
+	
+	
+    <Carrier Id="CtCare">
+      <State>
+        <INSERT_FACETS_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertFacetsCtCareClaimState, CXCGDI.dll</INSERT_FACETS_CLAIM>
+      </State>
+    </Carrier>
+
+	
+    <Carrier Id="Fallon">
+      <State>
+        <INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertFallonHealthClaimState, CXCGDI.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+    
+	<Carrier Id="HealthPlans">
+      <State>
+        <INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertHealthPlansClaimState, CXCGDI.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+    
+	<Carrier Id="HNE">
+      <State>
+        <INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertHNEClaimState, CXCGDI.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+
+    <Carrier Id="HPHC">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertHPMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+      </State>
+    </Carrier>
+
+
+    <Carrier Id="MMS">
+      <State>
+        <INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertClaimState, CXCGDI.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+
+    <Carrier Id="MVP">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertMVPMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertMVPPharmaClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+      </State>
+    </Carrier>
+
+
+    <Carrier Id="Tufts">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertTuftsMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertTuftsPharmaClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+		<INSERT_TEMP_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertLRGHMedicalClaimState, CXCGDI.dll</INSERT_TEMP_MEDICAL_CLAIM>
+      </State>
+    </Carrier>
+	
+	
+	<Carrier Id="UB">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertUltraBenefitsMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+      </State>
+    </Carrier>
+	
+
+    <Carrier Id="UHC">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertUHCMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_MEDICAL_CDD_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertUHCCDDMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CDD_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertUHCPharmaClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+        <INSERT_PHARMA_CDD_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertUHCCDDPharmaClaimState, CXCGDI.dll</INSERT_PHARMA_CDD_CLAIM>
+      </State>
+    </Carrier>
+
+
+
+  </TPA>
+
+</Executors>

@@ -1,0 +1,20 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="true" DateFormat="yyyyMMdd">
+
+  <Field Name="RECORD_TYPE" DataType="String" Length="1" />
+  <Field Name="SUBSCRIBER_SSN" DataType="String" Length="9" />
+  <Field Name="CLIENT_NUM" DataType="String" Length="7" />
+  <Field Name="SUBCLIENT_NUM" DataType="String" Length="9" />
+  <Field Name="SUBSCRIBER_LAST_NAME" DataType="String" Length="24" />
+  <Field Name="SUBSCRIBER_FIRST_NAME" DataType="String" Length="24" />
+  <Field Name="PERSON_LAST_NAME" DataType="String" Length="24" />
+  <Field Name="PERSON_FIRST_NAME" DataType="String" Length="24" />
+  <Field Name="CLAIM_NUM" DataType="String" Length="27" />
+  <Field Name="SERVICE_LINE_NUM" DataType="String" Length="2" />
+  <Field Name="ADJUSTMENT_CLAIM_IND" DataType="String" Length="1" />
+  <Field Name="CLAIM_TYPE" DataType="String" Length="2" />
+  <Field Name="PAID_DATE" DataType="DateTime" Length="8" />
+  <Field Name="DOS" DataType="String" Length="8" />
+  <Field Name="PROCEDURE_CODE" DataType="String" Length="5" />
+  <Field Name="PATIENT_PAY" DataType="String" Length="8" />
+
+</Table>

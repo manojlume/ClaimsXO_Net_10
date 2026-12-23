@@ -1,0 +1,32 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="~" HasHeaderRow="true" HasTrailerRow="false" >
+
+  <Field Name="Employee_SSN" DataType="String"/>
+  <Field Name="Employee_First_Name" DataType="String"/>
+  <Field Name="Employee_Last_Name" DataType="String"/>
+  <Field Name="Member_First_Name" DataType="String"/>
+  <Field Name="Member_Last_Name" DataType="String"/>
+  <Field Name="Member_SSN" DataType="String"/>
+  <Field Name="Relationship_to_Subscriber_Code" DataType="String"/>
+  <Field Name="External_Account_ID" DataType="String"/>
+  <Field Name="Offer_Number" DataType="String"/>
+  <Field Name="Claim_Number" DataType="String"/>
+  <Field Name="Service_Begin_Date" DataType="String"/>
+  <Field Name="Service_End_Date" DataType="String"/>
+  <Field Name="Coinsurance_Amount" DataType="String"/>
+  <Field Name="Copay_Amount" DataType="String"/>
+  <Field Name="Deductible_Amount" DataType="String"/>
+  <Field Name="Paid_Date" DataType="String"/>
+  <Field Name="Pharmacy_Claim" DataType="String"/>
+  <Field Name="Provider_First_Name" DataType="String"/>
+  <Field Name="Provider_Last_Name" DataType="String"/>
+  <Field Name="Provider_Tax_ID" DataType="String"/>
+  <Field Name="Provider_ADD1" DataType="String"/>
+  <Field Name="Provider_ADD2" DataType="String"/>
+  <Field Name="Provider_City" DataType="String"/>
+  <Field Name="Provider_State" DataType="String"/>
+  <Field Name="Provider_ZIP" DataType="String"/>
+
+
+</Table>
+
+

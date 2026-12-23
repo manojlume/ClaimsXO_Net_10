@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Executors>
+
+
+
+  <TPA Id="Default">
+
+    <Carrier Id="Default">
+      <State>
+        <ADJUST>CXCCore.StateExecutor.Implementation.StandardizeSecureData, CXCCore.dll</ADJUST>
+
+        <PULL>CXCCore.StateExecutor.Implementation.PullState, CXCCore.dll</PULL>
+        <ARCHIVE>CXCCore.StateExecutor.Implementation.ArchiveState, CXCCore.dll</ARCHIVE>
+        <PUSH>CXCCore.StateExecutor.Implementation.PushState, CXCCore.dll</PUSH>
+        <PUSH_XOFILTER>CXCCore.StateExecutor.Implementation.PushXOFilterState, CXCCore.dll</PUSH_XOFILTER>
+
+        <INSERT_CLIENT>CXCCore.StateExecutor.Implementation.InsertClientState, CXCCore.dll</INSERT_CLIENT>
+        
+        <TRUNCATE>CXCCore.StateExecutor.Implementation.TruncateState, CXCCore.dll</TRUNCATE>
+        <PROCESS_XOFILTER>CXCCore.StateExecutor.Implementation.ProcessXOFState, CXCCore.dll</PROCESS_XOFILTER>
+
+
+        <INSERT_EMPLOYER_RULE>CXCCore.StateExecutor.Implementation.InsertEmployerRuleState, CXCCore.dll</INSERT_EMPLOYER_RULE>
+        <INSERT_CLAIM>CXCCore.StateExecutor.Implementation.InsertClaimState, CXCCore.dll</INSERT_CLAIM>
+        <INSERT_MEDICAL_CLAIM>CXCCore.StateExecutor.Implementation.InsertClaimState, CXCCore.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXCCore.StateExecutor.Implementation.InsertClaimState, CXCCore.dll</INSERT_PHARMA_CLAIM>
+        <INSERT_DENTAL_CLAIM>CXCCore.StateExecutor.Implementation.InsertClaimState, CXCCore.dll</INSERT_DENTAL_CLAIM>
+        <INSERT_VISION_CLAIM>CXCCore.StateExecutor.Implementation.InsertClaimState, CXCCore.dll</INSERT_VISION_CLAIM>
+        <INSERT_DEPCARE_CLAIM>CXCCore.StateExecutor.Implementation.InsertClaimState, CXCCore.dll</INSERT_DEPCARE_CLAIM>
+        <INSERT_MEDICARE_CLAIM>CXCCore.StateExecutor.Implementation.InsertClaimState, CXCCore.dll</INSERT_MEDICARE_CLAIM>
+
+        <PREPARE_TO_REPROCESS_CLAIM>CXCCore.StateExecutor.Implementation.PrepareToReprocessClaimState, CXCCore.dll</PREPARE_TO_REPROCESS_CLAIM>
+        
+        <Validate_Claim>CXCCore.StateExecutor.Implementation.ValidateClaimState, CXCCore.dll</Validate_Claim>
+        <Agg_Claim>CXCCore.StateExecutor.Implementation.AggregateClaimsState, CXCCore.dll</Agg_Claim>
+        <APPLY_PROVIDER_DISCOUNT>CXCCore.StateExecutor.Implementation.ApplyProviderDiscountForClaimState, CXCCore.dll</APPLY_PROVIDER_DISCOUNT>
+
+        <Gen_Claim>CXCCore.StateExecutor.Implementation.GenerateClaimState, CXCCore.dll</Gen_Claim>
+        <Gen_ManualClaim>CXCCore.StateExecutor.Implementation.GenerateManualClaimState, CXCCore.dll</Gen_ManualClaim>
+
+        <CLAIMARCH>CXCCore.StateExecutor.Implementation.ArchiveClaimState, CXCCore.dll</CLAIMARCH>
+        <Push_Claim>CXCCore.StateExecutor.Implementation.PushClaimState, CXCCore.dll</Push_Claim>
+
+        <CXCAUDIT>CXCCore.StateExecutor.Implementation.AuditState, CXCCore.dll</CXCAUDIT>
+        
+        <CXCAUDIT_REPROCESS>CXCCore.StateExecutor.Implementation.AuditState, CXCCore.dll</CXCAUDIT_REPROCESS>
+
+        <GEN_EXCEPTIONREPORT>CXCCore.StateExecutor.Implementation.GenerateExceptionReportState, CXCCore.dll</GEN_EXCEPTIONREPORT>
+        <PUSH_REPORT>CXCCore.StateExecutor.Implementation.PushReportState, CXCCore.dll</PUSH_REPORT>
+
+        <RESET_PROCESSEDCLAIM>CXCCore.StateExecutor.Implementation.ResetProcessedClaimsForRegenState, CXCCore.dll</RESET_PROCESSEDCLAIM>
+
+        <MISSING_CLAIM_FEED>CXCCore.StateExecutor.Implementation.Alerts.MissingCarrierClaimFeedAlertState, CXCCore.dll</MISSING_CLAIM_FEED>
+        <INSERT_MEMBERMAP>CXCCore.StateExecutor.Implementation.InsertMemberMapState, CXCCore.dll</INSERT_MEMBERMAP>
+
+        <INSERT_JOB>CXCCore.StateExecutor.Implementation.InsertJobState, CXCCore.dll</INSERT_JOB>
+
+        <POPULATE_NEWPROVIDER>CXCCore.StateExecutor.Implementation.PopulateNewProvidersState, CXCCore.dll</POPULATE_NEWPROVIDER>
+        <GENERATE_PROVIDERREPORT>CXCCore.StateExecutor.Implementation.GenerateProviderReportState, CXCCore.dll</GENERATE_PROVIDERREPORT>
+        
+        <INSERT_APPROVED_CLAIM>CXCCore.StateExecutor.Implementation.InsertTPAApprovedClaimState, CXCCore.dll</INSERT_APPROVED_CLAIM>
+        <VALIDATE_APPROVED_CLAIM>CXCCore.StateExecutor.Implementation.ValidateTPAApprovedClaimsState, CXCCore.dll</VALIDATE_APPROVED_CLAIM>
+        <MATCH_APPROVED_CLAIM>CXCCore.StateExecutor.Implementation.MatchTPAApprovedClaimsState, CXCCore.dll</MATCH_APPROVED_CLAIM>
+
+        <CHECK_PROVIDER>CXCCore.StateExecutor.Implementation.CheckProviderState, CXCCore.dll</CHECK_PROVIDER>
+        <RECHECK_PROVIDER>CXCCore.StateExecutor.Implementation.ReCheckProviderState, CXCCore.dll</RECHECK_PROVIDER>
+
+        <GENERATE_INVOICE>CXCCore.StateExecutor.Implementation.GenerateInvoicesForTPAClaimsState, CXCCore.dll</GENERATE_INVOICE>
+        <REQUEST_FOR_PAYMENT>CXCCore.StateExecutor.Implementation.RequestForPaymentState, CXCCore.dll</REQUEST_FOR_PAYMENT>
+        <SEND_PAYMENT_NOTIFICATION>CXCCore.StateExecutor.Implementation.SendPaymentNotificationState, CXCCore.dll</SEND_PAYMENT_NOTIFICATION>
+        <CXCAUDIT_PROVIDERPAYMENT>CXCCore.StateExecutor.Implementation.AuditProviderPaymentState, CXCCore.dll</CXCAUDIT_PROVIDERPAYMENT>
+        
+
+        <GENERATE_HPAY_FEED>CXCCore.StateExecutor.Implementation.GenerateClaimForHPayState, CXCCore.dll</GENERATE_HPAY_FEED>
+
+        <CHECK_FAX>CXCCore.StateExecutor.Implementation.CheckFaxStatusState, CXCCore.dll</CHECK_FAX>
+        <PROC_WEXLOG>CXCCore.StateExecutor.Implementation.ProcessWexTransactionLogState, CXCCore.dll</PROC_WEXLOG>
+        <GENERATE_PAYMENTRECONREPORT>CXCCore.StateExecutor.Implementation.GeneratePaymentReconciliationReportState, CXCCore.dll</GENERATE_PAYMENTRECONREPORT>
+        <INSERT_PROVIDER_MASTER>CXCCore.StateExecutor.Implementation.InsertProviderState, CXCCore.dll</INSERT_PROVIDER_MASTER>
+        
+    
+    </State>
+    </Carrier>
+  
+  </TPA>
+  
+
+  
+ 
+</Executors>

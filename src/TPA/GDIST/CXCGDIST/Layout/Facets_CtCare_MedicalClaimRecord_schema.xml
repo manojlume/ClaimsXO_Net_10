@@ -1,0 +1,21 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false">
+  <Field Name="RECORD_TYPE" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MEMBER_NUMBER" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="SERV_NUMBER" DataType="String" Quoted="false" Length="16"/>
+  <Field Name="AMT_COPAY" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="AMT_DEDUCT" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="AMT_COINS" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="CLAIM_TYPE" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="TP_ALLOW" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="TP_PAY" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="STATUS" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="YMDEFF" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="YMDPAID" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="RECORD_NUMBER" DataType="String" Quoted="false" Length="17"/>
+  <Field Name="LOCATION_CODE" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="IN_OUT_PATIENT_INDICATOR" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="PATIENT_CONTROL_NUMBER" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="FILLER" DataType="String" Quoted="false" Length="128"/>
+</Table>
+
+

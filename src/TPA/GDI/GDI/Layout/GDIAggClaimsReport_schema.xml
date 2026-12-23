@@ -1,0 +1,33 @@
+<Table Name="Participant" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+  
+  <Field  Name="UniqueID" />
+  <Field  Name="ParticipantID" />
+  <Field  Name="EmployeeSSN" />
+  <Field  Name="PatientFirstName" />
+  <Field  Name="PatientLastName" />
+  <Field  Name="PatientSSN" />
+  <Field  Name="Employer" />
+  <Field  Name="CrossoverDate" />
+  <Field  Name="ClaimNumber" />
+  <Field  Name="ClaimSeqNum" />
+  <Field  Name="ServiceDate" />
+  <Field  Name="Channel" />
+  <Field  Name="Reimb" />
+  <Field  Name="Ded" />
+  <Field  Name="Copay" />
+  <Field  Name="Coins" />
+  <Field  Name="NotCov" />
+  <Field  Name="OverAndBeyond" />
+  <Field  Name="PatientLiability" />
+  <Field  Name="StatusFlag" />
+  <Field  Name="CXCID" />
+  <Field  Name="Provider" />
+  <Field  Name="AmtCharged" />
+  <Field  Name="SourceFileName" />
+  <Field  Name="Carrier" />
+  <Field  Name="AlternateClaimNumber" />
+  <Field  Name="AdjustmentType" />
+
+</Table>
+
+

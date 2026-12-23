@@ -1,0 +1,16 @@
+﻿<Table Name="EmployeeClaimBalanceAmt" FileFormat="Delimited" Delimiter="|" HasHeaderRow="true" HasTrailerRow="false">
+
+  <Meta HasHeaderRow="true" />
+  <Header>
+    <Field Name="NUMBER_OF_RECORDS" />
+  </Header>
+  
+  <Field Name="TPAEmployerId" DataType="String" Quoted="false"  />
+  <Field Name="EIN" DataType="String" Quoted="false"  />
+  <Field Name="EmployeeSSN" DataType="String" Quoted="false"  />
+  <Field Name="Channel" DataType="String" Quoted="false"  />
+  <Field Name="PlanEndDate" DataType="String" Quoted="false"  />
+  <Field Name="BalanceAmount" DataType="String" Quoted="false"  />
+  <Field Name="NoteDetails" DataType="String" Quoted="false"  />
+
+</Table>

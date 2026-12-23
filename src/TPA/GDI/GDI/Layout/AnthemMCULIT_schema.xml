@@ -1,0 +1,41 @@
+﻿<Table Name="Claim" FileFormat="Delimited" HasHeaderRow="true" >
+
+  <Field Name="SUBSCRIBER_ID" DataType="String" Prefixed="true" />
+  <Field Name="SUBSCRIBER_SSN" DataType="String" Prefixed="true" />
+  <Field Name="SUB_FIRST_NAME" DataType="String" />
+  <Field Name="SUB_LAST_NAME" DataType="String" />
+  <Field Name="MEMBER_ID" DataType="String" Prefixed="true" />
+  <Field Name="MEMBER_FIRST_NAME" DataType="String" />
+  <Field Name="MEMBER_LAST_NAME" DataType="String" />
+  <Field Name="MEMBER_SSN" DataType="String" Prefixed="true" />
+  <Field Name="RELATIONSHIP_TO_SUB_CODE" DataType="String" Prefixed="true" />
+  <Field Name="RELATIONSHIP_TO_SUB_DESC" DataType="String" />
+  <Field Name="CARRIER_ID" DataType="String" />
+  <Field Name="EXTERNAL_ACCOUNT_ID" DataType="String" Prefixed="true" />
+  <Field Name="ACCOUNT_ID" DataType="String" Prefixed="true" />
+  <Field Name="SUBGRP_NBR" DataType="String" Prefixed="true" />
+  <Field Name="CLAIM_NUMBER" DataType="String" Prefixed="true" />
+  <Field Name="SERVICE_BEGIN_DATE" DataType="String" />
+  <Field Name="SERVICE_END_DATE" DataType="String" />
+  <Field Name="COINSRN_AMT" DataType="String" />
+  <Field Name="CPAY_AMT" DataType="String" />
+  <Field Name="DDCTBL_AMT" DataType="String" />
+  <Field Name="PAID_DATE" DataType="String" />
+  <Field Name="NETWORK_PROVIDER_IND" DataType="String" />
+  <Field Name="RX_IND" DataType="String" />
+  <Field Name="ADJUSTMENT_IND" DataType="String" />
+  <Field Name="PROVIDER_FIRST_NAME" DataType="String" />
+  <Field Name="PROVIDER_LAST_NAME" DataType="String" />
+  <Field Name="FACILITY_NAME" DataType="String" />
+  <Field Name="PROVIDER_TAX_ID" DataType="String" Prefixed="true"/>
+  <Field Name="REND_PROVIDER_ADRS" DataType="String" />
+  <Field Name="REND_PROVIDER_CITY" DataType="String" />
+  <Field Name="REND_PROVIDER_STATE" DataType="String" />
+  <Field Name="REND_PROVIDER_ZIP" DataType="String" Prefixed="true"/>
+  <Field Name="BILL_PROVIDER_ADRS" DataType="String" />
+  <Field Name="BILL_PROVIDER_CITY" DataType="String" />
+  <Field Name="BILL_PROVIDER_STATE" DataType="String" />
+  <Field Name="BILL_PROVIDER_ZIP" DataType="String" Prefixed="true"/>
+</Table>
+
+

@@ -1,0 +1,23 @@
+<Table Name="Provider" FileFormat="FixedWidth" HasHeaderRow="false">
+  <Field Name="RECORD_TYPE" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MEMBER_NUMBER" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="SERV_NUMBER" DataType="String" Quoted="false" Length="16"/>
+  <Field Name="PROVIDER_NUM" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="PROVIDER_ID" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="PROVIDER_FIRSTNAME" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="PROVIDER_LASTNAME" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="ADDRESS1" DataType="String" Quoted="false" Length="36"/>
+  <Field Name="ADDRESS2" DataType="String" Quoted="false" Length="36"/>
+  <Field Name="CITY" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="STATE" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="ZIP" DataType="String" Quoted="false" Length="10"/>  
+  <Field Name="CLAIM_PAYMENT_STATUS" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="PHONE" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="PAYEE_NAME" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="PROVIDER_STATUS" DataType="String" Quoted="false" Length="1"/> 
+  <Field Name="FILLER" DataType="String" Quoted="false" Length="76"/>
+</Table>
+
+
+
+

@@ -1,0 +1,34 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="|" HasHeaderRow="true">
+  
+  <Field Name="SubNum" DataType="String" Quoted="false" />
+  <Field Name="SubSocSecNum" DataType="String" Quoted="false" />
+  <Field Name="IntClmNum" DataType="String" Quoted="false" />
+  <Field Name="SubLastName" DataType="String" Quoted="false" />
+  <Field Name="SubFirstName" DataType="String" Quoted="false" />
+  <Field Name="SubMidInit" DataType="String" Quoted="false" />
+  <Field Name="MemLastName" DataType="String" Quoted="false" />
+  <Field Name="MemFirstName" DataType="String" Quoted="false" />
+  <Field Name="MemMidInit" DataType="String" Quoted="false" />
+  <Field Name="GrpNum" DataType="String" Quoted="false" />
+  <Field Name="AcctDesc" DataType="String" Quoted="false" />
+  <Field Name="AcctNum" DataType="String" Quoted="false" />
+  <Field Name="CoinsAmtPhasrv" DataType="String" Quoted="false" />
+  <Field Name="CopayAmtPhasrv" DataType="String" Quoted="false" />
+  <Field Name="DeductAmtPhasrv" DataType="String" Quoted="false" />
+  <Field Name="FirstSrvDtDay" DataType="String" Quoted="false" />
+  <Field Name="LastSrvDtDay" DataType="String" Quoted="false" />
+  <Field Name="PharmName" DataType="String" Quoted="false" />
+  <Field Name="CurrClmInd" DataType="String" Quoted="false" />
+  <Field Name="PaidDtDay" DataType="String" Quoted="false" />
+  <Field Name="ClmLineNum" DataType="String" Quoted="false" />
+  <Field Name="BprvNum" DataType="String" Quoted="false" />
+  <Field Name="BprvStreet1" DataType="String" Quoted="false" />
+  <Field Name="BprvStreet2" DataType="String" Quoted="false" />
+  <Field Name="BprvCity" DataType="String" Quoted="false" />
+  <Field Name="BprvState" DataType="String" Quoted="false" />
+  <Field Name="BprvZipCd" DataType="String" Quoted="false" />
+  <Field Name="BprvTaxId" DataType="String" Quoted="false" />
+  <Field Name="PyeTypeCd" DataType="String" Quoted="false" />
+       
+</Table>
+

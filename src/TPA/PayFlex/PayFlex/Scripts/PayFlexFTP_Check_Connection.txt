@@ -1,0 +1,4 @@
+option batch on
+option confirm off
+open %CXC_TPA_FTP_CONNECTION%
+exit

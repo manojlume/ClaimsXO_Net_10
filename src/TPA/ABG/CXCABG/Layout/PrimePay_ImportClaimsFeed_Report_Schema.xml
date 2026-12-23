@@ -1,0 +1,26 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+  
+  <Field  Name="RepordID" DataType="String" Quoted="false" Length="2"/>
+  <Field  Name="TPAID" DataType="String" Quoted="false" Length="6"/>
+  <Field  Name="EmployerId" DataType="String" Quoted="false" Length="9"/>
+  <Field  Name="EmployeeID" DataType="String" Quoted="false" Length="20"/>
+  <Field  Name="DependentID" DataType="String" Quoted="false" Length="20"/>
+  <Field  Name="DateOfServiceFROM" DataType="String" Quoted="false" Length="8"/>
+  <Field  Name="DateOfServiceTO" DataType="String" Quoted="false" Length="8"/>
+  <Field  Name="ApprovedClaimAmount" DataType="String" Quoted="false" Length="19"/>
+  <Field  Name="AccountTypeCode" DataType="String" Quoted="false" Length="4"/>
+  <Field  Name="ServiceCategoryCode" DataType="String" Quoted="false" Length="10"/>
+  <Field  Name="ClaimsCrossoverAutoPay" DataType="String" Quoted="false" Length="1"/>
+  <Field  Name="PayProvider" DataType="String" Quoted="false" Length="1"/>
+  <Field  Name="ReimbursementMethod" DataType="String" Quoted="false" Length="1"/>
+  <Field  Name="ProviderID" DataType="String" Quoted="false" Length="11"/> 
+  <Field  Name="EnforceAccountEffectiveDates" DataType="String" Quoted="false" Length="1"/>
+  <Field  Name="TrackingNumberEOB" DataType="String" Quoted="false" Length="20"/>
+  <Field  Name="ExternalClaimNumber" DataType="String" Quoted="false" Length="20"/>
+  <Field  Name="MerchantNameProvider" DataType="String" Quoted="false" Length="50"/>
+  <Field  Name="Notes" DataType="String" Quoted="false" Length="255"/>
+  
+</Table>
+
+
+

@@ -1,0 +1,8 @@
+select * from Claim
+where ReimbursementType='N'
+AND processed is null
+AND ServiceType ='D'
+AND EIN='360950820'
+AND CarrierId ='ABCBS'
+AND TPAId='TASC'
+ORDER BY ClaimNumber, ClaimRecordNum, Id Desc

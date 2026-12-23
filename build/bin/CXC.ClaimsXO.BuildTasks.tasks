@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <!--Refer this task for db deploy.-->
+  <UsingTask TaskName="MSBuild.Dbdeploy.Task.Dbdeploy" AssemblyFile="$(MSBuildDbdeployTaskDbdeploy)"/>
+
+  
+
+  <!--Refer this task for config changes-->
+  <UsingTask TaskName="XmlPreprocess" AssemblyFile="$(XmlPreProcessorLibrary)"/>
+
+  <!--Refer to the ReplaceValueInFile to update Xml config value. This is used to find and replace values into config files.-->
+  <UsingTask TaskName="FindAndReplace" AssemblyFile="$(FindAndReplaceTaskLibrary)" />
+  
+  <UsingTask TaskName="CommandFileTransformation" AssemblyFile="$(CommandFileTransformationLibrary)" />
+
+  <!-- GitHub HTTPS: Authorization Basic header for PAT (MSBuild property functions cannot encode UTF-8). -->
+  <UsingTask TaskName="ComputeGitHubAuthHeader" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+  	<ParameterGroup>
+  		<Pat ParameterType="System.String" Required="true" />
+  		<AuthorizationHeader ParameterType="System.String" Output="true" />
+  	</ParameterGroup>
+  	<Task>
+  		<Using Namespace="System" />
+  		<Using Namespace="System.Text" />
+  		<Code Type="Fragment" Language="cs">
+  			<![CDATA[
+             AuthorizationHeader = "Authorization: Basic " + Convert.ToBase64String(Encoding.UTF8.GetBytes("x-access-token:" + Pat));
+         ]]>
+  		</Code>
+  	</Task>
+  </UsingTask>  
+   
+  <!--This target will use custom c# code which accept input of current assembly version and return updated assembly version.-->
+  <UsingTask TaskName="GenerateNewAssemblyVersionNumber" TaskFactory="CodeTaskFactory"  AssemblyFile="$(MicrosoftBuildTasks)" >
+
+    <ParameterGroup>
+      <OldAssemblyVersion ParameterType="System.String" Required="true"/>
+      <NewAssemblyVersion ParameterType="System.String" Output="true"/>
+    </ParameterGroup>
+    <Task>
+      <Code Type="Fragment" Language="cs">
+        <![CDATA[ 
+        
+             string[] assemblyParts = OldAssemblyVersion.Split('.');
+
+            if (assemblyParts.Length != 4)
+            {
+                throw new Exception("Invalid assembly version");
+            }
+            
+            var major = assemblyParts[0];
+            var minor = assemblyParts[1];
+            var revision = assemblyParts[2];
+            
+
+            string year = System.DateTime.Now.Year.ToString();
+            string currentMonth = System.DateTime.Now.ToString("MM");
+            
+            if ( major != year)
+            {
+                NewAssemblyVersion = year + "." + currentMonth + ".01.0";    
+
+            }
+            else
+            {
+                if (minor != currentMonth)
+                {
+                    NewAssemblyVersion = year + "." + currentMonth + ".01.0";
+                }
+                else
+                {
+                    int setVersionNumber = Convert.ToInt32(revision) + 1;
+                    NewAssemblyVersion = year + "." + currentMonth + "." + setVersionNumber.ToString("D2") + ".0";    
+                }
+                
+                
+            }
+        
+        
+      ]]>
+      </Code>
+    </Task>
+  </UsingTask>
+
+
+</Project>

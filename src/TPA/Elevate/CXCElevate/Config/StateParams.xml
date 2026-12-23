@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<StateParams>
+
+
+  <TPA Id="Elevate">
+
+    <Carrier Id="Default">
+
+      <TRUNCATE>
+        <CLIENT_FILTER>
+          <TABLE_NAME>Client</TABLE_NAME>
+        </CLIENT_FILTER>
+
+        <ELIGIBILITY_FILTER>
+          <TABLE_NAME>Eligibility</TABLE_NAME>
+          <COLUMN_NAME>FilterType</COLUMN_NAME>
+          <COLUMN_VALUE>Eligibility</COLUMN_VALUE>
+        </ELIGIBILITY_FILTER>
+      </TRUNCATE>
+
+      <INSERT_CLIENT>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <TARGET_SYSTEM>LH1</TARGET_SYSTEM>
+        </DEFAULT_VALUES>
+      </INSERT_CLIENT>
+
+      <INSERT_ELIGIBILITY_FILTER>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <DATA_TYPE>Eligibility</DATA_TYPE>
+        </DEFAULT_VALUES>
+      </INSERT_ELIGIBILITY_FILTER>
+    
+      
+      <PREPARE_TO_REPROCESS_CLAIM>
+        <REPROCESS_CLAIM>true</REPROCESS_CLAIM>
+        <PROCESSED_FLAGS>INVPART,INVPLAN,INVLH1Code,SDF</PROCESSED_FLAGS>
+      </PREPARE_TO_REPROCESS_CLAIM>
+
+      <GEN_CLAIM>
+        <TARGET_INFO>
+          <FILE_NAME>elevate_CURRENTDATETIME.csv</FILE_NAME>
+          <SORT_ORDER>ClaimNumber, ClaimRecordNum</SORT_ORDER>
+        </TARGET_INFO>
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>False</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+        <TPA_VALUES>
+          <RECORD_TYPE>CLAIMS</RECORD_TYPE>
+          <ID_SOURCE>SSN</ID_SOURCE>
+          <PROVIDER_BILLING_COUNTRY>US</PROVIDER_BILLING_COUNTRY>
+        </TPA_VALUES>
+      </GEN_CLAIM>
+
+      <GEN_CLAIM_REPROCESS>
+
+        <TARGET_INFO>
+          <FILE_NAME>ELEVATE_REPROCESS_CURRENTDATETIME.csv</FILE_NAME>
+          <SORT_ORDER>ClaimNumber, ClaimRecordNum</SORT_ORDER>
+        </TARGET_INFO>
+
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>False</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+        <TPA_VALUES>
+          <RECORD_TYPE>CLAIMS</RECORD_TYPE>
+          <ID_SOURCE>SSN</ID_SOURCE>
+          <PROVIDER_BILLING_COUNTRY>US</PROVIDER_BILLING_COUNTRY>
+        </TPA_VALUES>
+        
+      </GEN_CLAIM_REPROCESS>
+
+      <GEN_MANUALCLAIM>
+        <TARGET_INFO>
+          <FILE_NAME>Elevate_MANUAL_CURRENTDATETIME.csv</FILE_NAME>
+          <SORT_ORDER>Processed, EIN, ServiceType, PayorId, PatientFirstName, PatientLastName, ClaimNumber</SORT_ORDER>
+          <FORMAT>DELIMITED</FORMAT>
+        </TARGET_INFO>
+
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+        </FLAGS>
+      </GEN_MANUALCLAIM>
+
+      <GEN_MANUALCLAIM_REPROCESS>
+
+        <TARGET_INFO>
+          <FILE_NAME>ELEVATE_REPROCESS_MANUAL_CURRENTDATETIME.csv</FILE_NAME>
+          <SORT_ORDER>Processed, EIN, ServiceType, PayorId, PatientFirstName, PatientLastName, ClaimNumber</SORT_ORDER>
+          <FORMAT>DELIMITED</FORMAT>
+        </TARGET_INFO>
+
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+        </FLAGS>
+      </GEN_MANUALCLAIM_REPROCESS>
+
+      <CXCAUDIT>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ElevateToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>alertsqa@cxcnetwork.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+        <LIFECYCLE_FOR_PUSHING_AUTOMATED_FILES>Elevate_ClaimGen:PUSH</LIFECYCLE_FOR_PUSHING_AUTOMATED_FILES>
+        <PUT_OUTPUTS_ON_HOLD_ON_MISMATCH>true</PUT_OUTPUTS_ON_HOLD_ON_MISMATCH>
+      </CXCAUDIT>
+
+      <CXCAUDIT_REPROCESS>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ElevateToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>alertsqa@cxcnetwork.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+        <LIFECYCLE_FOR_PUSHING_AUTOMATED_FILES>Elevate_RClaimGen:Push_Claim</LIFECYCLE_FOR_PUSHING_AUTOMATED_FILES>
+        <PUT_OUTPUTS_ON_HOLD_ON_MISMATCH>true</PUT_OUTPUTS_ON_HOLD_ON_MISMATCH>
+      </CXCAUDIT_REPROCESS>
+      
+    </Carrier>
+
+    <Carrier Id="EXCELLUS">
+      <INSERT_MEDICAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_MEDICAL_CLAIM>
+
+      <INSERT_PHARMA_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_PHARMA_CLAIM>
+    </Carrier>
+
+
+
+
+  </TPA>
+
+</StateParams>

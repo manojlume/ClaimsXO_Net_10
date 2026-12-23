@@ -1,0 +1,33 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="|" HasHeaderRow="false">
+  <Field Name="HierarchyLevel3" DataType="String"/>
+  <Field Name="HierarchyLevel5" DataType="String"/>
+  <Field Name="HierarchyLevel6" DataType="String"/>
+  <Field Name="EmployeesSSNNumber" DataType="String"/>
+  <Field Name="EmployeeLastName" DataType="String"/>
+  <Field Name="EmployeeFirstName" DataType="String"/>
+  <Field Name="EmployeeZipCode" DataType="String"/>
+  <Field Name="NonSSNEmployeeId" DataType="String"/>
+  <Field Name="PatientLastName" DataType="String"/>
+  <Field Name="PatientFirstName" DataType="String"/>
+  <Field Name="PatientGender" DataType="String"/>
+  <Field Name="MembersRelationshiptoEmployee"/>
+  <Field Name="MembersDOB" DataType="String"/>
+  <Field Name="ClaimeCategory" DataType="String"/>
+  <Field Name="RXClaimId" DataType="String"/>
+  <Field Name="PrescriptionNumber" DataType="String"/>
+  <Field Name="PrescribingPhysicianId" DataType="String"/>
+  <Field Name="PharmacyId" DataType="String"/>
+  <Field Name="PharmacyName" DataType="String"/>
+  <Field Name="PharmacyZipCode" DataType="String"/>
+  <Field Name="DateProcessed" DataType="String"/>
+  <Field Name="DispenseDate" DataType="String"/>
+  <Field Name="NDC" DataType="String"/>
+  <Field Name="LabelName" DataType="String"/>
+  <Field Name="Deductible" DataType="String"/>
+  <Field Name="MemberOutofPocketAmt" DataType="String"/>
+  <Field Name="PaidAmount" DataType="String"/>
+  <Field Name="AHFPaidAmt" DataType="String"/>
+  <Field Name="NewOrRefillCount" DataType="String"/>
+  <Field Name="AdjustmentInd" DataType="String"/>
+  <Field Name="ClaimReferenceNumber" DataType="String"/>
+</Table>

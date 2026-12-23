@@ -1,0 +1,11 @@
+﻿<Table Name="ConsolidatedClaim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+  <Field  Name="Reason" />
+  <Field  Name="EmployeeFirstName" />
+  <Field  Name="EmployeeLastName" />
+  <Field  Name="EmployeeSSN" />
+  <Field  Name="EmployerId" />
+  <Field  Name="Carrier" />
+ </Table>
+
+
+

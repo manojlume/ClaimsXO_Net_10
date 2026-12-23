@@ -1,0 +1,13 @@
+option batch on
+option confirm off
+open s_CXC_p@sftp.payflex.com
+
+lcd \ftp\PayFlex\fromCXC\manual\encrypted
+cd "FLEX\IN\Manual"
+put *.gz.pgp
+
+lcd \ftp\PayFlex\fromCXC\transactions\encrypted
+cd "..\Transactions"
+put *.gz.pgp
+
+exit

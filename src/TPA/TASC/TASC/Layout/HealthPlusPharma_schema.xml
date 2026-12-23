@@ -1,0 +1,45 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false">
+  <Field Name="ClaimNumber" DataType="String" Quoted="false" Length="16"/>
+  <Field Name="ContractNumber" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="MemberSuffix" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="SubscriberSSN" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="ServiceDate" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="DatePaid" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="AmtAllowed" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Copay" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="OtherOOP" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="AmtPaid" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="NDC" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="PrescriberInfo" DataType="String" Quoted="false" Length="178"/>
+  
+  <!--
+  <Field Name="Prescriber NPI" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Prescriber Fed Tax ID" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Prescriber Name" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="Prescriber Address1 " DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Prescriber Address2" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Prescriber City" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Prescriber State " DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Prescriber Zip Code" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Prescriber Phone Number" DataType="String" Quoted="false" Length="10"/>-->
+  
+  <Field Name="ProdType" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="Formulary" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="GroupName" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="GroupNumber" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="GroupSuffix" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="PatientDateOfBirth" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="PatientFirstName" DataType="String" Quoted="false" Length="25"/>
+  <Field Name="PatientLastName" DataType="String" Quoted="false" Length="25"/>
+  <Field Name="PatientRelationship" DataType="String" Quoted="false" Length="35"/>
+  <Field Name="PatientGender" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="SubscriberFirstName" DataType="String" Quoted="false" Length="25"/>
+  <Field Name="SubscriberLastName" DataType="String" Quoted="false" Length="25"/>
+  <Field Name="SubscriberAddress1" DataType="String" Quoted="false" Length="36"/>
+  <Field Name="SubscriberAddress2" DataType="String" Quoted="false" Length="36"/>
+  <Field Name="SubscriberCity" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="SubscriberState" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="SubscriberZipCode" DataType="String" Quoted="false" Length="10"/>
+</Table>
+
+

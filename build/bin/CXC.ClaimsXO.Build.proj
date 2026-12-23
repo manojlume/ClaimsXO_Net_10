@@ -1,0 +1,1210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Target_Run">
+
+  <!-- Region Import External target -->
+
+  <Import Project="CXC.ClaimsXO.Assembly.Version.Targets"/>
+  <Import Project="CXC.ClaimsXO.DbDeploy.targets"/>
+  <Import Project="CXC.ClaimsXO.Backup.targets"/>
+  <Import Project="CXC.SubstantiationXO.DbExtract.targets"/>
+
+
+  <!-- EndRegion -->
+
+
+  <ItemGroup>
+    <CXCEngineSolutionFile Include="$(RootDirForSourceCode)\CXC\CXCEngine.sln"></CXCEngineSolutionFile>
+    <UpdateAssemblyVersionTarget Include="CustomAfterMicrosoftCommonTargets=$(MSBuildThisFileDirectory)\CXC.ClaimsXO.Assembly.Version.Targets;Configuration=$(Configuration)"></UpdateAssemblyVersionTarget>
+    <IG_FileNameWithPathForReadMeFileNameHolderInTempDir Include="$(FileNameWithPathForReadMeFileNameHolderInTempDir)"/>
+  </ItemGroup>
+
+  <Target Name="Target_Init">
+
+    <Message Text="Environment: $(Environment)"></Message>
+    <CallTarget Targets="Target_CheckChangeLogTableExist"></CallTarget>
+
+  </Target>
+
+  <Target Name="Target_DecryptSqlServerValue">
+
+    <ItemGroup>
+      <OutputFileName Include="$(LibDir)\DecryptUtility\Output.txt"/>
+    </ItemGroup>
+
+    <Exec Command='$(LibDir)\DecryptUtility\DecryptUtility.exe $(SqlServerName)' />
+    <ReadLinesFromFile File="@(OutputFileName)">
+      <Output TaskParameter="Lines" PropertyName="DecryptSqlServerName" />
+    </ReadLinesFromFile>
+
+
+    <Exec Command='$(LibDir)\DecryptUtility\DecryptUtility.exe $(ApplicationDatabaseName)'/>
+
+    <ReadLinesFromFile File="@(OutputFileName)">
+      <Output TaskParameter="Lines" PropertyName="DecryptSqlApplicationDatabaseName" />
+    </ReadLinesFromFile>
+
+    <Exec Command='$(LibDir)\DecryptUtility\DecryptUtility.exe $(ApplicationDbExtractDatabaseName)' Condition= "'$(ApplicationDbExtractDatabaseName)'!=''" />
+
+    <ReadLinesFromFile File="@(OutputFileName)" Condition= "'$(ApplicationDbExtractDatabaseName)'!=''" >
+      <Output TaskParameter="Lines" PropertyName="DecryptSqlApplicationDbExtractDatabaseName" />
+    </ReadLinesFromFile>
+
+
+    <Exec Command='$(LibDir)\DecryptUtility\DecryptUtility.exe $(DbDeployDatabaseName)' />
+    <ReadLinesFromFile File="@(OutputFileName)">
+      <Output TaskParameter="Lines" PropertyName="DecryptDbDeployDatabaseName" />
+    </ReadLinesFromFile>
+
+  </Target>
+
+
+  <Target Name="Target_DecryptSqlServerUserInfoValue"  Condition=" '$(IsSqlWindowsAuthentication)' =='false'">
+
+    <Exec Command='$(LibDir)\DecryptUtility\DecryptUtility.exe $(SqlServerUserName)' />
+
+    <ReadLinesFromFile File="@(OutputFileName)">
+      <Output TaskParameter="Lines" PropertyName="DecryptSqlServerUserName" />
+    </ReadLinesFromFile>
+
+
+    <Exec Command='$(LibDir)\DecryptUtility\DecryptUtility.exe $(SqlServerPassword)' />
+    <ReadLinesFromFile File="@(OutputFileName)">
+      <Output TaskParameter="Lines" PropertyName="DecryptSqlServerPassword" />
+    </ReadLinesFromFile>
+
+  </Target>
+
+
+  <Target Name="Target_CheckChangeLogTableExist" DependsOnTargets="Target_DecryptSqlServerValue;Target_DecryptSqlServerUserInfoValue">
+
+    <PropertyGroup>
+      <DatabaseConnectionString Condition="$(IsSqlWindowsAuthentication)=='true'">Server=$(DecryptSqlServerName);Initial Catalog=$(DecryptDbDeployDatabaseName);Integrated Security=SSPI</DatabaseConnectionString>
+      <DatabaseConnectionString Condition="$(IsSqlWindowsAuthentication)=='false'">Server=$(DecryptSqlServerName);Initial Catalog=$(DecryptDbDeployDatabaseName);User Id=$(DecryptSqlServerUserName);Password=$(DecryptSqlServerPassword)</DatabaseConnectionString>
+    </PropertyGroup>
+
+    <MSBuild.ExtensionPack.SqlServer.SqlExecute
+      TaskAction="ExecuteScalar"
+      UseTransaction="true"
+      Sql="select case when exists((select * from information_schema.tables where table_name = '$(DatabaseChangeLogTableName)')) then 1 else 0 end"
+      ConnectionString="$(DatabaseConnectionString)">
+      <Output PropertyName="IsTableExist" TaskParameter="ScalarResult"/>
+    </MSBuild.ExtensionPack.SqlServer.SqlExecute>
+    <Message Text="$(DatabaseChangeLogTableName) table is exist"></Message>
+
+    <!--Raise an error if changelog table is not exist into dbDeploy database-->
+    <Error Text="Please specify assembly version number in property file for this release." Condition=" '$(IsTableExist)' == '0' and $(AssemblyBuildNumber) == '' "/>
+
+  </Target>
+
+
+
+  <Target Name="Target_CreateFolderStructure">
+
+    <RemoveDir Directories="$(RootDirForSourceCode)" Condition="$(ForceSourceOverwrite)== 'true'"/>
+    <MakeDir Directories="$(RootDir)" Condition="!Exists('$(RootDir)')"/>
+    <!--<MakeDir Directories="$(RootDirForSourceCode)" Condition="!Exists('$(RootDirForSourceCode)')"/>-->
+    <MakeDir Directories="$(BackupDirForSource)" Condition="!Exists('$(BackupDirForSource)')"/>
+
+
+    <MakeDir Directories="$(BuildDirForClaimsXO)" Condition="!Exists('$(BuildDirForClaimsXO)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaimsXOApp)" Condition="!Exists('$(BuildDirForClaimsXOApp)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaimsXODbDeployInput)" Condition="!Exists('$(BuildDirForClaimsXODbDeployInput)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaimsXODbDeployOutput)" Condition="!Exists('$(BuildDirForClaimsXODbDeployOutput)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaimsXOWorkflowFiles)" Condition="!Exists('$(BuildDirForClaimsXOWorkflowFiles)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaimsXOCommonWorkflowScript)" Condition="!Exists('$(BuildDirForClaimsXOCommonWorkflowScript)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForCXCCoreSchemaChangesSql)" Condition="!Exists('$(BuildDirForCXCCoreSchemaChangesSql)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForCXCCoreMetaChangesSql)" Condition="!Exists('$(BuildDirForCXCCoreMetaChangesSql)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaimsXOCXCCoreSchemaChangesSql)" Condition="!Exists('$(BuildDirForClaimsXOCXCCoreSchemaChangesSql)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaimsXOCXCCoreMetaChangesSql)" Condition="!Exists('$(BuildDirForClaimsXOCXCCoreMetaChangesSql)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+
+    <MakeDir Directories="$(DeploymentDirForClaimsXO)" Condition="!Exists('$(DeploymentDirForClaimsXO)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForClaimsXOApp)" Condition="!Exists('$(DeploymentDirForClaimsXOApp)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForClaimsXODbDeploy)" Condition="!Exists('$(DeploymentDirForClaimsXODbDeploy)') and $(BuildClaimsXOTPASolution) == 'true' "/>
+
+
+    <MakeDir Directories="$(BuildDirForSubstantiationXO)" Condition="!Exists('$(BuildDirForSubstantiationXO)') and $(BuildPayFlex) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForSubstantiationXOApp)" Condition="!Exists('$(BuildDirForSubstantiationXOApp)') and $(BuildPayFlex) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForSubstantiationXODbDeployInput)" Condition="!Exists('$(BuildDirForSubstantiationXODbDeployInput)') and $(BuildPayFlex) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForSubstantiationXODbDeployOutput)" Condition="!Exists('$(BuildDirForSubstantiationXODbDeployOutput)') and $(BuildPayFlex) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForSubstantiationXOWorkflowFiles)" Condition="!Exists('$(BuildDirForSubstantiationXOWorkflowFiles)') and $(BuildPayFlex) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForSubstantiationXOCommonWorkflowScript)" Condition="!Exists('$(BuildDirForSubstantiationXOCommonWorkflowScript)') and $(BuildPayFlex) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForSubstantiationXOCXCCoreSchemaChangesSql)" Condition="!Exists('$(BuildDirForSubstantiationXOCXCCoreSchemaChangesSql)') and $(BuildPayFlex) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForSubstantiationXOCXCCoreMetaChangesSql)" Condition="!Exists('$(BuildDirForSubstantiationXOCXCCoreMetaChangesSql)') and $(BuildPayFlex) == 'true' "/>
+
+    <MakeDir Directories="$(DeploymentDirForSubstantiationXO)" Condition="!Exists('$(DeploymentDirForSubstantiationXO)') and $(BuildPayFlex) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForSubstantiationXOApp)" Condition="!Exists('$(DeploymentDirForSubstantiationXOApp)') and $(BuildPayFlex) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForSubstantiationXODbDeploy)" Condition="!Exists('$(DeploymentDirForSubstantiationXODbDeploy)') and $(BuildPayFlex) == 'true' "/>
+
+
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationXO)" Condition="!Exists('$(BuildDirForHQYSubstantiationXO)') and $(BuildHQY) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationXOApp)" Condition="!Exists('$(BuildDirForHQYSubstantiationXOApp)') and $(BuildHQY) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationXODbDeployInput)" Condition="!Exists('$(BuildDirForHQYSubstantiationXODbDeployInput)') and $(BuildHQY) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationXODbDeployOutput)" Condition="!Exists('$(BuildDirForHQYSubstantiationXODbDeployOutput)') and $(BuildHQY) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationXOWorkflowFiles)" Condition="!Exists('$(BuildDirForHQYSubstantiationXOWorkflowFiles)') and $(BuildHQY) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationXOCommonWorkflowScript)" Condition="!Exists('$(BuildDirForHQYSubstantiationXOCommonWorkflowScript)') and $(BuildHQY) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationXOCXCCoreSchemaChangesSql)" Condition="!Exists('$(BuildDirForHQYSubstantiationXOCXCCoreSchemaChangesSql)') and $(BuildHQY) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationXOCXCCoreMetaChangesSql)" Condition="!Exists('$(BuildDirForHQYSubstantiationXOCXCCoreMetaChangesSql)') and $(BuildHQY) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYSubstantiationXO)" Condition="!Exists('$(DeploymentDirForHQYSubstantiationXO)') and $(BuildHQY) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYSubstantiationXOApp)" Condition="!Exists('$(DeploymentDirForHQYSubstantiationXOApp)') and $(BuildHQY) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYSubstantiationXODbDeploy)" Condition="!Exists('$(DeploymentDirForHQYSubstantiationXODbDeploy)') and $(BuildHQY) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYSubstantiationDbDeployOutput)" Condition="!Exists('$(DeploymentDirForHQYSubstantiationDbDeployOutput)') and $(BuildHQY) == 'true' "/>
+
+
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationXO)" Condition="!Exists('$(BuildDirForClaritySubstantiationXO)') and $(BuildClarity) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationXOApp)" Condition="!Exists('$(BuildDirForClaritySubstantiationXOApp)') and $(BuildClarity) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationXODbDeployInput)" Condition="!Exists('$(BuildDirForClaritySubstantiationXODbDeployInput)') and $(BuildClarity) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationXODbDeployOutput)" Condition="!Exists('$(BuildDirForClaritySubstantiationXODbDeployOutput)') and $(BuildClarity) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationXOWorkflowFiles)" Condition="!Exists('$(BuildDirForClaritySubstantiationXOWorkflowFiles)') and $(BuildClarity) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationXOCommonWorkflowScript)" Condition="!Exists('$(BuildDirForClaritySubstantiationXOCommonWorkflowScript)') and $(BuildClarity) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationXOCXCCoreSchemaChangesSql)" Condition="!Exists('$(BuildDirForClaritySubstantiationXOCXCCoreSchemaChangesSql)') and $(BuildClarity) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationXOCXCCoreMetaChangesSql)" Condition="!Exists('$(BuildDirForClaritySubstantiationXOCXCCoreMetaChangesSql)') and $(BuildClarity) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForClaritySubstantiationXO)" Condition="!Exists('$(DeploymentDirForClaritySubstantiationXO)') and $(BuildClarity) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForClaritySubstantiationXOApp)" Condition="!Exists('$(DeploymentDirForClaritySubstantiationXOApp)') and $(BuildClarity) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForClaritySubstantiationXODbDeploy)" Condition="!Exists('$(DeploymentDirForClaritySubstantiationXODbDeploy)') and $(BuildClarity) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForClaritySubstantiationDbDeployOutput)" Condition="!Exists('$(DeploymentDirForClaritySubstantiationDbDeployOutput)') and $(BuildClarity) == 'true' "/>
+
+
+    <MakeDir Directories="$(BuildDirForGDISubstantiationXO)" Condition="!Exists('$(BuildDirForGDISubstantiationXO)')"/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationXOApp)" Condition="!Exists('$(BuildDirForGDISubstantiationXOApp)')"/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationXODbDeployInput)" Condition="!Exists('$(BuildDirForGDISubstantiationXODbDeployInput)')"/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationXODbDeployOutput)" Condition="!Exists('$(BuildDirForGDISubstantiationXODbDeployOutput)')"/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationXOWorkflowFiles)" Condition="!Exists('$(BuildDirForGDISubstantiationXOWorkflowFiles)')"/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationXOCommonWorkflowScript)" Condition="!Exists('$(BuildDirForGDISubstantiationXOCommonWorkflowScript)')"/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationXOCXCCoreSchemaChangesSql)" Condition="!Exists('$(BuildDirForGDISubstantiationXOCXCCoreSchemaChangesSql)')"/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationXOCXCCoreMetaChangesSql)" Condition="!Exists('$(BuildDirForGDISubstantiationXOCXCCoreMetaChangesSql)')"/>
+    <MakeDir Directories="$(DeploymentDirForGDISubstantiationXO)" Condition="!Exists('$(DeploymentDirForGDISubstantiationXO)')"/>
+    <MakeDir Directories="$(DeploymentDirForGDISubstantiationXOApp)" Condition="!Exists('$(DeploymentDirForGDISubstantiationXOApp)')"/>
+    <MakeDir Directories="$(DeploymentDirForGDISubstantiationXODbDeploy)" Condition="!Exists('$(DeploymentDirForGDISubstantiationXODbDeploy)')"/>
+    <MakeDir Directories="$(DeploymentDirForGDISubstantiationDbDeployOutput)" Condition="!Exists('$(DeploymentDirForGDISubstantiationDbDeployOutput)')"/>
+
+
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationXO)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationXO)') and $(BuildHQYV5) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationXOApp)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationXOApp)') and $(BuildHQYV5) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationXODbDeployInput)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationXODbDeployInput)') and $(BuildHQYV5) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationXODbDeployOutput)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationXODbDeployOutput)') and $(BuildHQYV5) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationXOWorkflowFiles)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationXOWorkflowFiles)') and $(BuildHQYV5) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationXOCommonWorkflowScript)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationXOCommonWorkflowScript)') and $(BuildHQYV5) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationXOCXCCoreSchemaChangesSql)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationXOCXCCoreSchemaChangesSql)') and $(BuildHQYV5) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationXOCXCCoreMetaChangesSql)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationXOCXCCoreMetaChangesSql)') and $(BuildHQYV5) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYV5SubstantiationXO)" Condition="!Exists('$(DeploymentDirForHQYV5SubstantiationXO)') and $(BuildHQYV5) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYV5SubstantiationXOApp)" Condition="!Exists('$(DeploymentDirForHQYV5SubstantiationXOApp)') and $(BuildHQYV5) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYV5SubstantiationXODbDeploy)" Condition="!Exists('$(DeploymentDirForHQYV5SubstantiationXODbDeploy)') and $(BuildHQYV5) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYV5SubstantiationDbDeployOutput)" Condition="!Exists('$(DeploymentDirForHQYV5SubstantiationDbDeployOutput)') and $(BuildHQYV5) == 'true' "/>
+
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationXO)" Condition="!Exists('$(BuildDirForTASCSubstantiationXO)')"/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationXOApp)" Condition="!Exists('$(BuildDirForTASCSubstantiationXOApp)')"/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationXODbDeployInput)" Condition="!Exists('$(BuildDirForTASCSubstantiationXODbDeployInput)')"/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationXODbDeployOutput)" Condition="!Exists('$(BuildDirForTASCSubstantiationXODbDeployOutput)')"/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationXOWorkflowFiles)" Condition="!Exists('$(BuildDirForTASCSubstantiationXOWorkflowFiles)')"/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationXOCommonWorkflowScript)" Condition="!Exists('$(BuildDirForTASCSubstantiationXOCommonWorkflowScript)')"/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationXOCXCCoreSchemaChangesSql)" Condition="!Exists('$(BuildDirForTASCSubstantiationXOCXCCoreSchemaChangesSql)')"/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationXOCXCCoreMetaChangesSql)" Condition="!Exists('$(BuildDirForTASCSubstantiationXOCXCCoreMetaChangesSql)')"/>
+	<MakeDir Directories="$(DeploymentDirForTASCSubstantiationXO)" Condition="!Exists('$(DeploymentDirForTASCSubstantiationXO)')"/>
+	<MakeDir Directories="$(DeploymentDirForTASCSubstantiationXOApp)" Condition="!Exists('$(DeploymentDirForTASCSubstantiationXOApp)')"/>
+	<MakeDir Directories="$(DeploymentDirForTASCSubstantiationXODbDeploy)" Condition="!Exists('$(DeploymentDirForTASCSubstantiationXODbDeploy)')"/>
+	<MakeDir Directories="$(DeploymentDirForTASCSubstantiationDbDeployOutput)" Condition="!Exists('$(DeploymentDirForTASCSubstantiationDbDeployOutput)')"/>
+
+    <MakeDir Directories="$(BuildDirForSubstantiationDbExtract)" Condition="!Exists('$(BuildDirForSubstantiationDbExtract)') and $(BuildSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForSubstantiationDbExtractApp)" Condition="!Exists('$(BuildDirForSubstantiationDbExtractApp)') and $(BuildSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForSubstantiationDbExtractDbDeployInput)" Condition="!Exists('$(BuildDirForSubstantiationDbExtractDbDeployInput)') and $(BuildSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForSubstantiationDbExtractDbDeployOutput)" Condition="!Exists('$(BuildDirForSubstantiationDbExtractDbDeployOutput)') and $(BuildSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForSubstantiationDbExtractWorkflowFiles)" Condition="!Exists('$(BuildDirForSubstantiationDbExtractWorkflowFiles)') and $(BuildSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForSubstantiationDbExtract)" Condition="!Exists('$(DeploymentDirForSubstantiationDbExtract)') and $(BuildSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForSubstantiationDbExtractApp)" Condition="!Exists('$(DeploymentDirForSubstantiationDbExtractApp)') and $(BuildSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForSubstantiationDbExtractDbDeploy)" Condition="!Exists('$(DeploymentDirForSubstantiationDbExtractDbDeploy)') and $(BuildSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForSubstantiationDbDeployOutput)" Condition="!Exists('$(DeploymentDirForSubstantiationDbDeployOutput)') and $(BuildSubstantiationDbExtract) == 'true' "/>
+
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationDbExtract)" Condition="!Exists('$(BuildDirForHQYSubstantiationDbExtract)') and $(BuildHQYSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationDbExtractApp)" Condition="!Exists('$(BuildDirForHQYSubstantiationDbExtractApp)') and $(BuildHQYSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationDbExtractDbDeployInput)" Condition="!Exists('$(BuildDirForHQYSubstantiationDbExtractDbDeployInput)') and $(BuildHQYSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationDbExtractDbDeployOutput)" Condition="!Exists('$(BuildDirForHQYSubstantiationDbExtractDbDeployOutput)') and $(BuildHQYSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationDbExtractWorkflowFiles)" Condition="!Exists('$(BuildDirForHQYSubstantiationDbExtractWorkflowFiles)') and $(BuildHQYSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationDbExtractSchemaSqlScript)" Condition="!Exists('$(BuildDirForHQYSubstantiationDbExtractSchemaSqlScript)') and $(BuildHQYSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationDbExtractMetaSqlScript)" Condition="!Exists('$(BuildDirForHQYSubstantiationDbExtractMetaSqlScript)') and $(BuildHQYSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYSubstantiationDbExtractDataSqlScript)" Condition="!Exists('$(BuildDirForHQYSubstantiationDbExtractDataSqlScript)') and $(BuildHQYSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYSubstantiationDbExtract)" Condition="!Exists('$(DeploymentDirForHQYSubstantiationDbExtract)') and $(BuildHQYSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYSubstantiationDbExtractApp)" Condition="!Exists('$(DeploymentDirForHQYSubstantiationDbExtractApp)') and $(BuildHQYSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYSubstantiationDbExtractDbDeploy)" Condition="!Exists('$(DeploymentDirForHQYSubstantiationDbExtractDbDeploy)') and $(BuildHQYSubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYSubstantiationDbExtractDbDeployOutput)" Condition="!Exists('$(DeploymentDirForHQYSubstantiationDbExtractDbDeployOutput)') and $(BuildHQYSubstantiationDbExtract) == 'true' "/>
+
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationDbExtract)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationDbExtract)') and $(BuildHQYV5SubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationDbExtractApp)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationDbExtractApp)') and $(BuildHQYV5SubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationDbExtractDbDeployInput)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationDbExtractDbDeployInput)') and $(BuildHQYV5SubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationDbExtractDbDeployOutput)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationDbExtractDbDeployOutput)') and $(BuildHQYV5SubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationDbExtractWorkflowFiles)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationDbExtractWorkflowFiles)') and $(BuildHQYV5SubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationDbExtractSchemaSqlScript)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationDbExtractSchemaSqlScript)') and $(BuildHQYV5SubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationDbExtractMetaSqlScript)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationDbExtractMetaSqlScript)') and $(BuildHQYV5SubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForHQYV5SubstantiationDbExtractDataSqlScript)" Condition="!Exists('$(BuildDirForHQYV5SubstantiationDbExtractDataSqlScript)') and $(BuildHQYV5SubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYV5SubstantiationDbExtract)" Condition="!Exists('$(DeploymentDirForHQYV5SubstantiationDbExtract)') and $(BuildHQYV5SubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYV5SubstantiationDbExtractApp)" Condition="!Exists('$(DeploymentDirForHQYV5SubstantiationDbExtractApp)') and $(BuildHQYV5SubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYV5SubstantiationDbExtractDbDeploy)" Condition="!Exists('$(DeploymentDirForHQYV5SubstantiationDbExtractDbDeploy)') and $(BuildHQYV5SubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForHQYV5SubstantiationDbExtractDbDeployOutput)" Condition="!Exists('$(DeploymentDirForHQYV5SubstantiationDbExtractDbDeployOutput)') and $(BuildHQYV5SubstantiationDbExtract) == 'true' "/>
+
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationDbExtract)" Condition="!Exists('$(BuildDirForClaritySubstantiationDbExtract)') and $(BuildClaritySubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationDbExtractApp)" Condition="!Exists('$(BuildDirForClaritySubstantiationDbExtractApp)') and $(BuildClaritySubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationDbExtractDbDeployInput)" Condition="!Exists('$(BuildDirForClaritySubstantiationDbExtractDbDeployInput)') and $(BuildClaritySubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationDbExtractDbDeployOutput)" Condition="!Exists('$(BuildDirForClaritySubstantiationDbExtractDbDeployOutput)') and $(BuildClaritySubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationDbExtractWorkflowFiles)" Condition="!Exists('$(BuildDirForClaritySubstantiationDbExtractWorkflowFiles)') and $(BuildClaritySubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationDbExtractSchemaSqlScript)" Condition="!Exists('$(BuildDirForClaritySubstantiationDbExtractSchemaSqlScript)') and $(BuildClaritySubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationDbExtractMetaSqlScript)" Condition="!Exists('$(BuildDirForClaritySubstantiationDbExtractMetaSqlScript)') and $(BuildClaritySubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForClaritySubstantiationDbExtractDataSqlScript)" Condition="!Exists('$(BuildDirForClaritySubstantiationDbExtractDataSqlScript)') and $(BuildClaritySubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForClaritySubstantiationDbExtract)" Condition="!Exists('$(DeploymentDirForClaritySubstantiationDbExtract)') and $(BuildClaritySubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForClaritySubstantiationDbExtractApp)" Condition="!Exists('$(DeploymentDirForClaritySubstantiationDbExtractApp)') and $(BuildClaritySubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForClaritySubstantiationDbExtractDbDeploy)" Condition="!Exists('$(DeploymentDirForClaritySubstantiationDbExtractDbDeploy)') and $(BuildClaritySubstantiationDbExtract) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForClaritySubstantiationDbExtractDbDeployOutput)" Condition="!Exists('$(DeploymentDirForClaritySubstantiationDbExtractDbDeployOutput)') and $(BuildClaritySubstantiationDbExtract) == 'true' "/>
+
+    <MakeDir Directories="$(BuildDirForGDISubstantiationDbExtract)" Condition="!Exists('$(BuildDirForGDISubstantiationDbExtract)') and $(BuildGDIST) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationDbExtractApp)" Condition="!Exists('$(BuildDirForGDISubstantiationDbExtractApp)') and $(BuildGDIST) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationDbExtractDbDeployInput)" Condition="!Exists('$(BuildDirForGDISubstantiationDbExtractDbDeployInput)') and $(BuildGDIST) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationDbExtractDbDeployOutput)" Condition="!Exists('$(BuildDirForGDISubstantiationDbExtractDbDeployOutput)') and $(BuildGDIST) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationDbExtractWorkflowFiles)" Condition="!Exists('$(BuildDirForGDISubstantiationDbExtractWorkflowFiles)') and $(BuildGDIST) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationDbExtractSchemaSqlScript)" Condition="!Exists('$(BuildDirForGDISubstantiationDbExtractSchemaSqlScript)') and $(BuildGDIST) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationDbExtractMetaSqlScript)" Condition="!Exists('$(BuildDirForGDISubstantiationDbExtractMetaSqlScript)') and $(BuildGDIST) == 'true' "/>
+    <MakeDir Directories="$(BuildDirForGDISubstantiationDbExtractDataSqlScript)" Condition="!Exists('$(BuildDirForGDISubstantiationDbExtractDataSqlScript)') and $(BuildGDIST) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForGDISubstantiationDbExtract)" Condition="!Exists('$(DeploymentDirForGDISubstantiationDbExtract)') and $(BuildGDIST) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForGDISubstantiationDbExtractApp)" Condition="!Exists('$(DeploymentDirForGDISubstantiationDbExtractApp)') and $(BuildGDIST) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForGDISubstantiationDbExtractDbDeploy)" Condition="!Exists('$(DeploymentDirForGDISubstantiationDbExtractDbDeploy)') and $(BuildGDIST) == 'true' "/>
+    <MakeDir Directories="$(DeploymentDirForGDISubstantiationDbExtractDbDeployOutput)" Condition="!Exists('$(DeploymentDirForGDISubstantiationDbExtractDbDeployOutput)') and $(BuildGDIST) == 'true' "/>
+
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationDbExtract)" Condition="!Exists('$(BuildDirForTASCSubstantiationDbExtract)') and $(BuildTASCST) == 'true' "/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationDbExtractApp)" Condition="!Exists('$(BuildDirForTASCSubstantiationDbExtractApp)') and $(BuildTASCST) == 'true' "/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationDbExtractDbDeployInput)" Condition="!Exists('$(BuildDirForTASCSubstantiationDbExtractDbDeployInput)') and $(BuildTASCST) == 'true' "/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationDbExtractDbDeployOutput)" Condition="!Exists('$(BuildDirForTASCSubstantiationDbExtractDbDeployOutput)') and $(BuildTASCST) == 'true' "/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationDbExtractWorkflowFiles)" Condition="!Exists('$(BuildDirForTASCSubstantiationDbExtractWorkflowFiles)') and $(BuildTASCST) == 'true' "/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationDbExtractSchemaSqlScript)" Condition="!Exists('$(BuildDirForTASCSubstantiationDbExtractSchemaSqlScript)') and $(BuildTASCST) == 'true' "/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationDbExtractMetaSqlScript)" Condition="!Exists('$(BuildDirForTASCSubstantiationDbExtractMetaSqlScript)') and $(BuildTASCST) == 'true' "/>
+	<MakeDir Directories="$(BuildDirForTASCSubstantiationDbExtractDataSqlScript)" Condition="!Exists('$(BuildDirForTASCSubstantiationDbExtractDataSqlScript)') and $(BuildTASCST) == 'true' "/>
+	<MakeDir Directories="$(DeploymentDirForTASCSubstantiationDbExtract)" Condition="!Exists('$(DeploymentDirForTASCSubstantiationDbExtract)') and $(BuildTASCST) == 'true' "/>
+	<MakeDir Directories="$(DeploymentDirForTASCSubstantiationDbExtractApp)" Condition="!Exists('$(DeploymentDirForTASCSubstantiationDbExtractApp)') and $(BuildTASCST) == 'true' "/>
+	<MakeDir Directories="$(DeploymentDirForTASCSubstantiationDbExtractDbDeploy)" Condition="!Exists('$(DeploymentDirForTASCSubstantiationDbExtractDbDeploy)') and $(BuildTASCST) == 'true' "/>
+	<MakeDir Directories="$(DeploymentDirForTASCSubstantiationDbExtractDbDeployOutput)" Condition="!Exists('$(DeploymentDirForTASCSubstantiationDbExtractDbDeployOutput)') and $(BuildTASCST) == 'true' "/>
+
+    <MakeDir Directories="$(DestinationDir)" Condition="!Exists('$(DestinationDir)')"/>
+    <MakeDir Directories="$(DestinationDirForSubstantiationDbExtract)" Condition="!Exists('$(DestinationDirForSubstantiationDbExtract)')"/>
+
+    <MakeDir Directories="$(BackupDirForDestination)" Condition="!Exists('$(BackupDirForDestination)')"/>
+    <MakeDir Directories="$(BackupDirForDeployment)" Condition="!Exists('$(BackupDirForDeployment)')"/>
+    <MakeDir Directories="$(BackupDirForDatabase)" Condition="!Exists('$(BackupDirForDatabase)')"/>
+
+
+    <MakeDir Directories="$(BuildDirForCXCCoreSchemaChangesSql)" Condition="!Exists('$(BuildDirForCXCCoreSchemaChangesSql)')"/>
+    <MakeDir Directories="$(BuildDirForCXCCoreMetaChangesSql)" Condition="!Exists('$(BuildDirForCXCCoreMetaChangesSql)')"/>
+
+
+    <!-- Need to reomve this command once we have seperate script folder for each TPA -->
+    <!--<MakeDir Directories="$(BuildDirForWorkflowFiles)\Common" Condition="!Exists('$(BuildDirForWorkflowFiles)\Common')" />-->
+
+
+
+    <MakeDir Directories="$(BuildDirForDbDeployOutput)" Condition="!Exists('$(BuildDirForDbDeployOutput)')"/>
+
+    <MakeDir Directories="$(TempDir)" Condition="!Exists('$(TempDir))')"/>
+
+  </Target>
+
+  
+  <!--DO NOT CHANGE THIS TARGET NAME, IT'S BEING USED BY CUSTOM LOGGER-->
+  <Target Name="Target_DownloadPreBuildSourceFromGit" Condition="$(DownloadSourceCodeFromGit) == 'true' ">
+
+	<PropertyGroup>
+	  <OutputFileName>$(LibDir)\DecryptUtility\Output.txt</OutputFileName>
+	</PropertyGroup>
+
+    <Exec Command='$(LibDir)\DecryptUtility\DecryptUtility.exe $(GitToken)' />
+
+	<ReadLinesFromFile File="$(OutputFileName)">
+	  <Output TaskParameter="Lines" PropertyName="DecryptGitToken" />
+	</ReadLinesFromFile>
+
+	<ComputeGitHubAuthHeader Pat="$(DecryptGitToken)">
+      <Output TaskParameter="AuthorizationHeader" PropertyName="GitAuthHeader" />
+    </ComputeGitHubAuthHeader>
+	  
+    <PropertyGroup>
+      <GitDir>$(SourceDir)\.git</GitDir>
+    </PropertyGroup>
+	
+	<Message Text="GitLumeLight: Using branch '$(GitBranchName)'" Importance="high"/>
+	  
+	<PropertyGroup>
+		<RequiresInitialClone>false</RequiresInitialClone>
+		<RequiresInitialClone Condition="!Exists('$(GitDir)')">true</RequiresInitialClone>
+	</PropertyGroup>
+
+	<!-- If repo does NOT exist: clone & checkout the required branch -->
+	<Message Condition="'$(RequiresInitialClone)' == 'true'"  Text="GitLumelight: Before Git clone" />
+	
+	<!-- This step connects to GitHub and downloads the .git database folder. This command does not download files from git repo-->
+	<Exec Condition="'$(RequiresInitialClone)' == 'true'" Command="&quot;$(GitExeFileNameWithPath)&quot; -c http.extraHeader=&quot;$(GitAuthHeader)&quot; clone --verbose -b &quot;$(GitBranchName)&quot; --single-branch --no-checkout --sparse &quot;$(GitRepositoryURL)&quot; &quot;$(SourceDir)&quot;" />
+    
+	<!-- This step tells the .git database that download only files from the src folder-->
+    <Exec Condition="'$(RequiresInitialClone)' == 'true'" Command="&quot;$(GitExeFileNameWithPath)&quot; sparse-checkout set src/" WorkingDirectory="$(SourceDir)" />
+    
+	<!-- This step downloads source code-->
+    <Exec Condition="'$(RequiresInitialClone)' == 'true'" Command="&quot;$(GitExeFileNameWithPath)&quot; checkout &quot;$(GitBranchName)&quot;" WorkingDirectory="$(SourceDir)"/>
+
+	<!--Else repo does exists: pull from the branch-->  
+	<Message Condition="'$(RequiresInitialClone)' == 'false'" Text="GitLumelight: Before pull command" />
+    <Exec Condition="'$(RequiresInitialClone)' == 'false'" Command="&quot;$(GitExeFileNameWithPath)&quot; -c http.extraHeader=&quot;$(GitAuthHeader)&quot; pull --verbose origin &quot;$(GitBranchName)&quot;" WorkingDirectory="$(SourceDir)"/>	
+	  
+	  
+	  
+	<!--Git command to get the latest revision number from local .git folder-->   
+	<Message Text="GitLumelight: Before rev-parse command" />
+	<Exec Command="&quot;$(GitExeFileNameWithPath)&quot; -C &quot;$(SourceDir)&quot; rev-parse &quot;$(GitBranchName)&quot;">
+		<Output TaskParameter="ConsoleOutput" PropertyName="Revision"/>
+	</Exec>
+	<Message Text="GitLumelight: [branch=$(GitBranchName)]: Source code downloaded from Git at commit: $(Revision)"/>
+
+
+  </Target>
+	
+
+  <Target Name="Target_BackupPreBuild">
+
+    <CallTarget Targets="Target_BackupPreBuildDatabase" />
+    <CallTarget Targets="Target_BackupPreBuildDbDeployDatabase" />
+    <CallTarget Targets="Target_BackupPreBuildSource" />
+    <CallTarget Targets="Target_BackupPreBuildDestination" />
+
+  </Target>
+
+  <Target Name="Target_BuildSolutions">
+
+    <CallTarget Targets="Target_BuildSolution" Condition=" $(MSBuildLastTaskResult) == 'True'  " />
+
+    <CallTarget Targets="Target_TPACopyFilesToBuildDir" Condition=" $(MSBuildLastTaskResult) == 'True'  " />
+
+    <CallTarget Targets="Target_TPACopyWorkFlowScriptToBuildDir" Condition=" $(MSBuildLastTaskResult) == 'True'  " />
+
+    <CallTarget Targets="Target_TPATransformConfig" Condition=" $(MSBuildLastTaskResult) == 'True'  " />
+
+    <CallTarget Targets="Target_TransformCommandFiles" Condition=" $(MSBuildLastTaskResult) == 'True'  " />
+
+    <CallTarget Targets="Target_GenerateSqlScriptFromDbDeploy" Condition=" $(MSBuildLastTaskResult) == 'True'  " />
+
+    <CallTarget Targets="Target_CreateGitTag" Condition="$(MSBuildLastTaskResult) == 'True'"/>
+
+  </Target>
+
+
+
+  <Target Name="Target_GetNewAssemblyVersionNumber" Condition=" $(InsertBuildNumberInDbDeploy)=='true' or $(UpdateBuildNumberInAssemblyInfo) == 'true' ">
+
+    <CallTarget Targets="Target_GetNewAssemblyVersionNumberFromDatabase" Condition="$(AssemblyBuildNumber)== '' "></CallTarget>
+    <CallTarget Targets="Target_GetNewAssemblyVersionNumberFromPropsFile" Condition="$(AssemblyBuildNumber) != '' " ></CallTarget>
+
+  </Target>
+
+  <Target Name="Target_GetNewAssemblyVersionNumberFromDatabase">
+
+    <MSBuild.ExtensionPack.SqlServer.SqlExecute
+      TaskAction="ExecuteScalar"
+      UseTransaction="true"
+      Sql="select top 1  ScriptOutput from $(DatabaseChangeLogTableName) where ScriptOutput!=''  order by CompleteDate desc"
+      ConnectionString="$(DatabaseConnectionString)">
+      <Output PropertyName="PreviousAssemblyVersionNumber" TaskParameter="ScalarResult"/>
+    </MSBuild.ExtensionPack.SqlServer.SqlExecute>
+
+    <Message Text="Previous assembly version number was: $(PreviousAssemblyVersionNumber)"></Message>
+
+    <GenerateNewAssemblyVersionNumber OldAssemblyVersion="$(PreviousAssemblyVersionNumber)" Condition="'$(PreviousAssemblyVersionNumber)' != '' ">
+      <Output PropertyName="NewAssemblyVersion" TaskParameter="NewAssemblyVersion"/>
+    </GenerateNewAssemblyVersionNumber>
+
+    <Message Text="Saving new version number $(NewAssemblyVersion) in temp file"></Message>
+
+    <WriteLinesToFile File="$(FileNameWithPathForAssemblyVersionHolderInTempDir)" Lines="$(NewAssemblyVersion)" Overwrite="true"/>
+
+  </Target>
+
+  <Target Name="Target_GetNewAssemblyVersionNumberFromPropsFile">
+
+    <!--NOTE: This target will get assembly version number from  environment specific props file and write it on FileNameWithPathForAssemblyVersionHolderInTempDir for next step use. -->
+
+    <WriteLinesToFile File="$(FileNameWithPathForAssemblyVersionHolderInTempDir)" Lines="$(AssemblyBuildNumber)" Overwrite="true"/>
+
+    <Message Text="Saving new version number $(AssemblyBuildNumber) in temp file"></Message>
+
+  </Target>
+
+
+
+  <Target Name="Target_BuildSolution" DependsOnTargets="Target_BuildCXCEngine">
+
+    <CallTarget Targets="Target_CopyConfigAndSqlFilesBeforeBuildingTPASolution"></CallTarget>
+
+    <CallTarget Targets="Target_BuildTPASolutions"></CallTarget>
+
+  </Target>
+
+  <Target Name="Target_BuildCXCEngine" Condition="$(BuildCXCEngine) == 'true'">
+
+    <ItemGroup>
+      <CXCEngineSolution Include="$(RootDirForSourceCode)\CXC\CXCEngine.sln"></CXCEngineSolution>
+    </ItemGroup>
+
+    <Exec Command="dotnet restore $(RootDirForSourceCode)\CXC\CXCEngine.sln"/>
+
+    <MSBuild Projects="@(CXCEngineSolution)"
+             Properties="@(UpdateAssemblyVersionTarget)" />
+
+    <CallTarget Targets="Target_CopyConfigLayoutAndDeltaFilesToBuildDir"></CallTarget>
+
+  </Target>
+
+  <Target Name="Target_CopyConfigLayoutAndDeltaFilesToBuildDir">
+    <!--NOTE: why do we copy config file explicitly? because during copying files from bin/release folder, we copy non-recursive, that means we do not copy sub-folders-->
+
+    <CreateProperty Value="$(BuildDirForClaimsXOApp)" Condition=" $(BuildClaimsXOTPASolution) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForSubstantiationXOApp)" Condition=" $(BuildPayFlex) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYSubstantiationXOApp)" Condition=" $(BuildHQY) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForClaritySubstantiationXOApp)" Condition=" $(BuildClarity) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForGDISubstantiationXOApp)" Condition=" $(BuildGDIST) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYV5SubstantiationXOApp)" Condition=" $(BuildHQYV5) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+    </CreateProperty>
+
+	<CreateProperty Value="$(BuildDirForTASCSubstantiationXOApp)" Condition=" $(BuildTASCST) == 'true' ">
+		<Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+	</CreateProperty>
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Config $(BuildDirForApp)\Config *.xml -c -u'  />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCEngine\Config $(BuildDirForApp)\Config *.xml -c -u' />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCArchiver\Config $(BuildDirForApp)\Config *.xml -c -u'  />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCNotifier\Config $(BuildDirForApp)\Config *.xml -c -u'  />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCDataAccess\Config $(BuildDirForApp)\Config *.xml -c -u'  />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\ClassLibrary1\Config $(BuildDirForApp)\Config *.xml -c -u'  />
+	<Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\lib $(BuildDirForApp) *.exe -c -u'  />
+
+    <CallTarget Targets="Target_CopyCXCCoreSqlFilesToBuildDir"></CallTarget>
+
+  </Target>
+
+  <Target Name="Target_CopyConfigAndSqlFilesBeforeBuildingTPASolution" Inputs="%(SolutionName.Identity)" Outputs="%(SolutionName.Identity)\Ignore_this" >
+
+    <PropertyGroup>
+      <SourceDirTPAMetaChangesFolderNameWithPath>%(SolutionName.SourceDirTPAMetaChangesFolderNameWithPath)</SourceDirTPAMetaChangesFolderNameWithPath>
+      <SourceDirTPADataChangesFolderNameWithPath>%(SolutionName.SourceDirTPADataChangesFolderNameWithPath)</SourceDirTPADataChangesFolderNameWithPath>
+      <SourceDirTPAConfigFolderNameWithPath>%(SolutionName.SourceDirTPAConfigFolderNameWithPath)</SourceDirTPAConfigFolderNameWithPath>
+      <SourceDirTPALayoutFolderNameWithPath>%(SolutionName.SourceDirTPALayoutFolderNameWithPath)</SourceDirTPALayoutFolderNameWithPath>
+
+      <BuildDirTPAMetaChangesFolderNameWithPath>%(SolutionName.BuildDirTPAMetaChangesFolderNameWithPath)</BuildDirTPAMetaChangesFolderNameWithPath>
+      <BuildDirTPADataChangesFolderNameWithPath>%(SolutionName.BuildDirTPADataChangesFolderNameWithPath)</BuildDirTPADataChangesFolderNameWithPath>
+      <BuildDirTPAConfigFolderNameWithPath>%(SolutionName.BuildDirTPAConfigFolderNameWithPath)</BuildDirTPAConfigFolderNameWithPath>
+      <BuildDirTPALayoutFolderNameWithPath>%(SolutionName.BuildDirTPALayoutFolderNameWithPath)</BuildDirTPALayoutFolderNameWithPath>
+    </PropertyGroup>
+
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(SourceDirTPAMetaChangesFolderNameWithPath) $(BuildDirTPAMetaChangesFolderNameWithPath) -c -u' Condition="Exists('$(SourceDirTPAMetaChangesFolderNameWithPath)')" />
+    <Exec Command='$(LibDir)\ContentSync.exe $(SourceDirTPADataChangesFolderNameWithPath) $(BuildDirTPADataChangesFolderNameWithPath) -c -u' Condition="Exists('$(SourceDirTPADataChangesFolderNameWithPath)')" />
+
+
+    <!--added -n switch to skip sub folder during copying task -->
+    <Exec Command='$(LibDir)\ContentSync.exe $(SourceDirTPAConfigFolderNameWithPath) $(BuildDirTPAConfigFolderNameWithPath) -n -c -u' />
+    <Exec Command='$(LibDir)\ContentSync.exe $(SourceDirTPALayoutFolderNameWithPath) $(BuildDirTPALayoutFolderNameWithPath) -n -c -u' />
+
+  </Target>
+
+
+    <Target Name="Target_BuildTPASolutions">
+
+    <!--<Exec Command="dotnet restore %(SolutionName.Identity)"/>-->
+
+    <!--<MSBuild Projects="%(SolutionName.Identity)"
+             Properties="@(UpdateAssemblyVersionTarget)"/>-->
+
+      
+    <!-- ClaimsXO TPA Solutions -->
+    <Exec Command="dotnet restore $(RootDirForSourceCode)\TPA\GDI\CXCGDI.sln"  Condition="$(BuildGDI)=='true' or $(BuildGDIAsADependency) == 'true' "/>
+    <MSBuild Projects="$(RootDirForSourceCode)\TPA\GDI\CXCGDI.sln"
+             Properties="@(UpdateAssemblyVersionTarget)" Condition="$(BuildGDI)=='true' or $(BuildGDIAsADependency) == 'true' " />
+
+    <Exec Command="dotnet restore $(RootDirForSourceCode)\TPA\PrimePay\CXCPrimePay.sln"  Condition="$(BuildPrimePay)=='true'" />
+    <MSBuild Projects="$(RootDirForSourceCode)\TPA\PrimePay\CXCPrimePay.sln"
+             Properties="@(UpdateAssemblyVersionTarget)" Condition="$(BuildPrimePay)=='true'" />
+
+    <Exec Command="dotnet restore $(RootDirForSourceCode)\TPA\HSABank\CXCHSABank.sln"  Condition="$(BuildHSABank)=='true'" />
+    <MSBuild Projects="$(RootDirForSourceCode)\TPA\HSABank\CXCHSABank.sln"
+                 Properties="@(UpdateAssemblyVersionTarget)" Condition="$(BuildHSABank)=='true'" />
+
+      <Exec Command="dotnet restore $(RootDirForSourceCode)\TPA\Elevate\CXCElevate.sln"  Condition="$(BuildElevate)=='true'" />
+      <MSBuild Projects="$(RootDirForSourceCode)\TPA\Elevate\CXCElevate.sln"
+                   Properties="@(UpdateAssemblyVersionTarget)" Condition="$(BuildElevate)=='true'" />
+
+
+
+    <!-- SubstantiationXO TPA Solutions -->  
+    <Exec Command="dotnet restore $(RootDirForSourceCode)\TPA\PayFlex\CXCPayFlex.sln" Condition="$(BuildPayFlex)=='true' or $(BuildPayFlexAsADependency) == 'true'" />
+    <MSBuild Projects="$(RootDirForSourceCode)\TPA\PayFlex\CXCPayFlex.sln"
+                 Properties="@(UpdateAssemblyVersionTarget)" Condition="$(BuildPayFlex)=='true' or $(BuildPayFlexAsADependency) == 'true'" />
+
+    <Exec Command="dotnet restore $(RootDirForSourceCode)\TPA\HQY\CXCHQY.sln" Condition="$(BuildHQY)=='true'  or $(BuildHQYAsADependency) == 'true' "/>
+    <MSBuild Projects="$(RootDirForSourceCode)\TPA\HQY\CXCHQY.sln"
+                 Properties="@(UpdateAssemblyVersionTarget)" Condition="$(BuildHQY)=='true'  or $(BuildHQYAsADependency) == 'true' " />
+
+    <Exec Command="dotnet restore $(RootDirForSourceCode)\TPA\Clarity\CXCClarity.sln" Condition="$(BuildClarity)=='true' "/>
+    <MSBuild Projects="$(RootDirForSourceCode)\TPA\Clarity\CXCClarity.sln"
+                 Properties="@(UpdateAssemblyVersionTarget)" Condition="$(BuildClarity)=='true' " />
+
+    <Exec Command="dotnet restore $(RootDirForSourceCode)\TPA\GDIST\CXCGDIST.sln"  Condition="$(BuildGDIST)=='true'" />
+    <MSBuild Projects="$(RootDirForSourceCode)\TPA\GDIST\CXCGDIST.sln"
+                 Properties="@(UpdateAssemblyVersionTarget)" Condition="$(BuildGDIST)=='true'" />
+
+    <Exec Command="dotnet restore $(RootDirForSourceCode)\TPA\HQYV5\CXCHQYV5.sln" Condition="$(BuildHQYV5)=='true'"/>
+    <MSBuild Projects="$(RootDirForSourceCode)\TPA\HQYV5\CXCHQYV5.sln"
+                  Properties="@(UpdateAssemblyVersionTarget)" Condition="$(BuildHQYV5)=='true'" />
+
+	<Exec Command="dotnet restore $(RootDirForSourceCode)\TPA\TASCST\CXCTASCST.sln"  Condition="$(BuildTASCST)=='true'" />
+	<MSBuild Projects="$(RootDirForSourceCode)\TPA\TASCST\CXCTASCST.sln"
+					Properties="@(UpdateAssemblyVersionTarget)" Condition="$(BuildTASCST)=='true'" />
+		
+  </Target>
+
+
+  <Target Name="Target_TPACopyFilesToBuildDir">
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCEngine\bin\$(Configuration) $(BuildDirForApp) -n  -c -u' />
+
+    <CallTarget Targets="Target_DeletePdbFiles" />
+
+  </Target>
+
+
+  <Target Name="Target_DeletePdbFiles" Condition=" $(CopyPdbFiles) == 'false' ">
+
+    <ItemGroup>
+      <PdbFilesToDelete Include="$(BuildDirForApp)\*.pdb" />
+    </ItemGroup>
+
+    <Delete Files="@(PdbFilesToDelete)"/>
+
+  </Target>
+
+
+  <Target Name="Target_CopyCXCCoreSqlFilesToBuildDir" >
+
+    <CallTarget Targets="Target_CopyCXCCoreSchemaChangesFilesToBuildDir"></CallTarget>
+
+    <CallTarget Targets="Target_CopyCXCCoreMetaChangesFilesToBuildDir"></CallTarget>
+
+  </Target>
+
+  <Target Name="Target_CopyCXCCoreSchemaChangesFilesToBuildDir" Condition="Exists('$(RootDirForSourceCode)\CXC\CXCCore\Build\SchemaChanges')" >
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\SchemaChanges $(BuildDirForSubstantiationXOCXCCoreSchemaChangesSql) -c -u' Condition=" $(BuildPayFlex) == 'true'  " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\SchemaChanges $(BuildDirForClaimsXOCXCCoreSchemaChangesSql) -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true'  " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\SchemaChanges $(BuildDirForHQYSubstantiationXOCXCCoreSchemaChangesSql) -c -u' Condition=" $(BuildHQY) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\SchemaChanges $(BuildDirForClaritySubstantiationXOCXCCoreSchemaChangesSql) -c -u' Condition=" $(BuildClarity) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\SchemaChanges $(BuildDirForGDISubstantiationXOCXCCoreSchemaChangesSql) -c -u' Condition=" $(BuildGDIST) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\SchemaChanges $(BuildDirForHQYV5SubstantiationXOCXCCoreSchemaChangesSql) -c -u' Condition=" $(BuildHQYV5) == 'true' " />
+	<Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\SchemaChanges $(BuildDirForTASCSubstantiationXOCXCCoreSchemaChangesSql) -c -u' Condition=" $(BuildTASCST) == 'true' " />
+
+  </Target>
+
+  <Target Name="Target_CopyCXCCoreMetaChangesFilesToBuildDir" Condition="Exists('$(RootDirForSourceCode)\CXC\CXCCore\Build\MetaChanges')" >
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\MetaChanges $(BuildDirForSubstantiationXOCXCCoreMetaChangesSql) -c -u' Condition=" $(BuildPayFlex) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\MetaChanges $(BuildDirForClaimsXOCXCCoreMetaChangesSql) -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\MetaChanges $(BuildDirForHQYSubstantiationXOCXCCoreMetaChangesSql) -c -u' Condition=" $(BuildHQY) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\MetaChanges $(BuildDirForClaritySubstantiationXOCXCCoreMetaChangesSql) -c -u' Condition=" $(BuildClarity) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\MetaChanges $(BuildDirForGDISubstantiationXOCXCCoreMetaChangesSql) -c -u' Condition=" $(BuildGDIST) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\MetaChanges $(BuildDirForHQYV5SubstantiationXOCXCCoreMetaChangesSql) -c -u' Condition=" $(BuildHQYV5) == 'true' " />
+	<Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCCore\Build\MetaChanges $(BuildDirForTASCSubstantiationXOCXCCoreMetaChangesSql) -c -u' Condition=" $(BuildTASCST) == 'true' " />
+
+  </Target>
+
+
+  <Target Name="Target_TPACopyWorkFlowScriptToBuildDir"  Inputs="%(SolutionName.Identity)" Outputs="%(SolutionName.Identity)\Ignore_this" DependsOnTargets="Target_CopyCommandWorkflowScriptToBuildDir">
+
+    <PropertyGroup>
+      <SourceDirForWorkflowFile>%(SolutionName.SourceDirTPAWorkflowScriptFolderNameWithPath)</SourceDirForWorkflowFile>
+      <BuildDirTPAWorkflowScriptFolderNameWithPath>%(SolutionName.BuildDirTPAWorkflowScriptFolderNameWithPath)</BuildDirTPAWorkflowScriptFolderNameWithPath>
+    </PropertyGroup>
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(SourceDirForWorkflowFile) $(BuildDirTPAWorkflowScriptFolderNameWithPath) -n -c -u' />
+
+  </Target>
+
+
+  <Target Name="Target_CopyCommandWorkflowScriptToBuildDir">
+
+    <!--added -n switch to skip sub folder during copying task -->
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\Scripts $(BuildDirForClaimsXOCommonWorkflowScript) -n -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true' "/>
+
+  </Target>
+
+  <Target Name="Target_TPATransformConfig">
+
+    <CallTarget Targets="Target_TransformConfigForCXCCore"></CallTarget>
+
+    <CallTarget Targets="Target_TransformConfigForTPA"></CallTarget>
+
+    <CallTarget Targets="Target_TransformDbDeployConfig"></CallTarget>
+
+  </Target>
+
+  <Target Name="Target_TransformConfigForCXCCore" >
+
+    <CreateProperty Value="$(BuildDirForClaimsXOApp)" Condition=" $(BuildClaimsXOTPASolution) == 'true'  ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForSubstantiationXOApp)" Condition=" $(BuildPayFlex) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYSubstantiationXOApp)" Condition=" $(BuildHQY) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForClaritySubstantiationXOApp)" Condition=" $(BuildClarity) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForGDISubstantiationXOApp)" Condition=" $(BuildGDIST) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYV5SubstantiationXOApp)" Condition=" $(BuildHQYV5) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+    </CreateProperty>
+
+	<CreateProperty Value="$(BuildDirForTASCSubstantiationXOApp)" Condition=" $(BuildTASCST) == 'true' ">
+		<Output TaskParameter="Value" PropertyName="BuildDirForApp"/>
+	</CreateProperty>
+
+    <ItemGroup>
+      <PackageFiles Include="$(BuildDirForApp)\config\**\*.*;"/>
+    </ItemGroup>
+
+    <CommandFileTransformation SpreadsheetFiles="$(ConfigValuesSpreadsheetFileLocation)"
+                               TabName="Settings"
+                               Environment ="$(XmlPreProcessorEnvName)"
+                               InputFiles="$(BuildDirForApp)\appsettings.json"
+                               OutputFiles="$(BuildDirForApp)\appsettings.json"
+                               LayoutFiles="$(FileReaderLayoutFile)"
+                               VariableColumnName="$(PropertiesColumnInSettingSpreadsheet)" >
+
+      <Output TaskParameter="ErrorMessage" PropertyName="ErrorMessage" />
+    </CommandFileTransformation>
+
+    <XmlPreprocess
+      ToolPath="$(LibDir)"
+      InputFiles="%(PackageFiles.FullPath)"
+      OutputFiles="%(PackageFiles.FullPath)"
+      SpreadsheetFiles="$(ConfigValuesSpreadsheetFileLocation)"
+      Environment="$(XmlPreProcessorEnvName)"
+  	  Clean="$(XmlPreprocessorCleanFile)"
+	    Validate="$(XmlPreprocessorValidateFile)" />
+
+  </Target>
+
+  <Target Name="Target_TransformConfigForTPA" Inputs="%(SolutionName.Identity)" Outputs="%(SolutionName.Identity)\Ignore_this">
+
+    <!--<PropertyGroup>
+      <BuildDirTPAStateParamsXmlFileNameWithPath>%(SolutionName.BuildDirTPAStateParamsXmlFileNameWithPath)</BuildDirTPAStateParamsXmlFileNameWithPath>
+    </PropertyGroup>-->
+
+    <!--<Message Text="Config transformation for TPA: %(SolutionName.TPAName)"></Message>-->
+    <ItemGroup>
+      <PackageFiles Include="%(SolutionName.BuildDirTPAConfigFolderNameWithPath)\**\*.*;"  />
+    </ItemGroup>
+    <XmlPreprocess
+      ToolPath="$(LibDir)"
+      InputFiles="%(PackageFiles.FullPath)"
+      OutputFiles="%(PackageFiles.FullPath)"
+      SpreadsheetFiles="$(ConfigValuesSpreadsheetFileLocation)"
+      Environment="$(XmlPreProcessorEnvName)"
+  	  Clean="$(XmlPreprocessorCleanFile)"
+	    Validate="$(XmlPreprocessorValidateFile)" />
+
+  </Target>
+
+  <Target Name="Target_TransformDbDeployConfig">
+
+    <!--Convert mssql_apply.vm.tt file to mssql_apply.vm file-->
+    <Copy SourceFiles="$(LibDir)\Resources\mssql_apply.vm.tt" DestinationFiles="$(LibDir)\Resources\mssql_apply.vm"></Copy>
+    <!--Convert mssql_undo.vm.tt file to mssql_undo.vm file-->
+    <Copy SourceFiles="$(LibDir)\Resources\mssql_undo.vm.tt" DestinationFiles="$(LibDir)\Resources\mssql_undo.vm"></Copy>
+
+    <FindAndReplace
+                  Filename="$(LibDir)\Resources\mssql_apply.vm"
+                  FindWord="USE #CLAIMXODATABASE#"
+                  ReplaceWithWord="USE [$(DecryptSqlApplicationDatabaseName)]" />
+
+
+    <FindAndReplace
+                  Filename="$(LibDir)\Resources\mssql_apply.vm"
+                  FindWord="USE #DBDEPLOYDATABASE#"
+                  ReplaceWithWord="USE [$(DecryptDbDeployDatabaseName)]" />
+
+
+    <FindAndReplace
+                  Filename="$(LibDir)\Resources\mssql_undo.vm"
+                  FindWord="USE #DBDEPLOYDATABASE#"
+                  ReplaceWithWord="USE [$(DecryptDbDeployDatabaseName)]" />
+
+  </Target>
+
+
+  <Target Name="Target_TransformCommandFiles">
+
+    <CallTarget Targets="Target_TransformCommonCommandFile" />
+
+    <CallTarget Targets="Target_TransformTPASpecificCommandFile" />
+
+  </Target>
+
+  <Target Name="Target_TransformCommonCommandFile">
+
+    <CreateProperty Value="$(BuildDirForClaimsXOCommonWorkflowScript)" Condition=" $(BuildClaimsXOTPASolution) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForCommonWorkflowScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForSubstantiationXOCommonWorkflowScript)" Condition=" $(BuildPayFlex) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForCommonWorkflowScript"/>
+    </CreateProperty>
+
+
+
+    <CommandFileTransformation SpreadsheetFiles="$(ConfigValuesSpreadsheetFileLocation)"
+                               TabName="CommandSettings"
+                               Environment ="$(XmlPreProcessorEnvName)"
+                               InputFiles="$(BuildDirForCommonWorkflowScript)\SetEnv.cmd"
+                               OutputFiles="$(BuildDirForCommonWorkflowScript)\SetEnv.cmd"
+                               LayoutFiles="$(FileReaderLayoutFile)"
+                               VariableColumnName="$(PropertiesColumnInSettingSpreadsheet)" Condition=" $(BuildClaimsXOTPASolution) == 'true'  " >
+      <Output TaskParameter="ErrorMessage" PropertyName="ErrorMessage" />
+    </CommandFileTransformation>
+	  
+  </Target>
+
+  <Target Name="Target_TransformTPASpecificCommandFile" Inputs="%(CommandFileName.Identity)" Outputs="%(CommandFileName.Identity)\Ignore_this">
+
+    <PropertyGroup>
+      <CommandFileName>@(CommandFileName)</CommandFileName>
+    </PropertyGroup>
+
+    <CommandFileTransformation SpreadsheetFiles="$(ConfigValuesSpreadsheetFileLocation)"
+                               TabName="CommandSettings"
+                               Environment ="$(XmlPreProcessorEnvName)"
+                               InputFiles="$(CommandFileName)"
+                               OutputFiles="$(CommandFileName)"
+                               LayoutFiles="$(FileReaderLayoutFile)"
+                               VariableColumnName="$(PropertiesColumnInSettingSpreadsheet)" >
+      <Output TaskParameter="ErrorMessage" PropertyName="ErrorMessage" />
+    </CommandFileTransformation>
+
+    <Message Text="$(ErrorMessage)"></Message>
+
+  </Target>
+
+  <!--DO NOT CHANGE THIS TARGET NAME, IT'S BEING USED BY CUSTOM LOGGER-->
+  <Target Name="Target_CreateGitTag" Condition="$(CreateGitTag) == 'True' and $(BuildTASCST) == 'True' ">
+
+	<PropertyGroup>
+		<OutputFileName>$(LibDir)\DecryptUtility\Output.txt</OutputFileName>
+	</PropertyGroup>
+
+	<Exec Command='$(LibDir)\DecryptUtility\DecryptUtility.exe $(GitToken)' />
+
+	<ReadLinesFromFile File="$(OutputFileName)">
+		<Output TaskParameter="Lines" PropertyName="DecryptGitToken" />
+	</ReadLinesFromFile>
+
+    <ComputeGitHubAuthHeader Pat="$(DecryptGitToken)">
+      <Output TaskParameter="AuthorizationHeader" PropertyName="GitAuthHeader" />
+    </ComputeGitHubAuthHeader>
+
+    <ReadLinesFromFile File="@(GeneratedAssemblyFileName)">
+      <Output TaskParameter="Lines" PropertyName="VersionNumber" />
+    </ReadLinesFromFile>
+
+    <PropertyGroup>
+      <GitTagName Condition="'$(VersionNumber)' != ''">$(Environment)_$(CurrentDate)_$(VersionNumber)</GitTagName>
+      <GitTagName Condition="'$(VersionNumber)' == ''">$(Environment)_$(CurrentDate)</GitTagName>
+      <GitTagMessage>$(Environment)_$(CurrentDate)_$(VersionNumber)</GitTagMessage>
+    </PropertyGroup>
+    
+	
+	<Message Text="GitLumelight: Before Git create tag command" />
+    <Exec Command="&quot;$(GitExeFileNameWithPath)&quot; -c user.name=&quot;$(GitUser)&quot; -c user.email=&quot;$(GitUserEmail)&quot; tag -a &quot;$(GitTagName)&quot; -m &quot;$(GitTagMessage)&quot;" WorkingDirectory="$(SourceDir)" />
+	  
+    <Message Text="GitLumelight: Before Git push command" />
+    <Exec Command="&quot;$(GitExeFileNameWithPath)&quot; -c http.extraHeader=&quot;$(GitAuthHeader)&quot; push --verbose origin tag &quot;$(GitTagName)&quot;" WorkingDirectory="$(SourceDir)" />	
+	<Message Text="Git tag created successfully."/>
+
+  </Target>
+
+
+
+
+  <Target Name="Target_PostBuild">
+
+    <CallTarget Targets="Target_CopyBuildFilesToDeploymentDir"  Condition="$(MSBuildLastTaskResult) == 'True' "/>
+
+    <CallTarget Targets="Target_CopyDbDeployOutputFilesToDeploymentDir" Condition="$(MSBuildLastTaskResult) == 'True' "/>
+
+    <CallTarget Targets="Target_BackupPostBuildDeployment"  Condition="$(MSBuildLastTaskResult) == 'True' "/>
+
+  </Target>
+
+  <Target Name="Target_CopyBuildFilesToDeploymentDir">
+
+    <Message Text = "Start copying files from $(BuildDirForApp) to $(DeploymentDirForApp)"></Message>
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForClaimsXOApp) $(DeploymentDirForClaimsXOApp) -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForSubstantiationXOApp) $(DeploymentDirForSubstantiationXOApp) -c -u' Condition=" $(BuildPayFlex) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForHQYSubstantiationXOApp) $(DeploymentDirForHQYSubstantiationXOApp) -c -u' Condition=" $(BuildHQY) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForHQYV5SubstantiationXOApp) $(DeploymentDirForHQYV5SubstantiationXOApp) -c -u' Condition=" $(BuildHQYV5) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForClaritySubstantiationXOApp) $(DeploymentDirForClaritySubstantiationXOApp) -c -u' Condition=" $(BuildClarity) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForGDISubstantiationXOApp) $(DeploymentDirForGDISubstantiationXOApp) -c -u' Condition=" $(BuildGDIST) == 'true' " />
+	<Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForTASCSubstantiationXOApp) $(DeploymentDirForTASCSubstantiationXOApp) -c -u' Condition=" $(BuildTASCST) == 'true' " />
+
+    <Copy SourceFiles="$(DeploymentDirForSubstantiationXOApp)\PayFlex\Config\StateParams.xml" DestinationFiles="$(DeploymentDirForSubstantiationXOApp)\PayFlex\Config\StateParamsTemplate.xml"  Condition=" $(BuildPayFlex) == 'true' "/>
+    <Copy SourceFiles="$(DeploymentDirForHQYSubstantiationXOApp)\HQY\Config\StateParams.xml" DestinationFiles="$(DeploymentDirForHQYSubstantiationXOApp)\HQY\Config\StateParamsTemplate.xml"  Condition=" $(BuildHQY) == 'true' "/>
+    <Copy SourceFiles="$(DeploymentDirForClaritySubstantiationXOApp)\Clarity\Config\StateParams.xml" DestinationFiles="$(DeploymentDirForClaritySubstantiationXOApp)\Clarity\Config\StateParamsTemplate.xml"  Condition=" $(BuildClarity) == 'true' "/>
+    <Copy SourceFiles="$(DeploymentDirForGDISubstantiationXOApp)\GDIST\Config\StateParams.xml" DestinationFiles="$(DeploymentDirForGDISubstantiationXOApp)\GDIST\Config\StateParamsTemplate.xml"  Condition=" $(BuildGDIST) == 'true' "/>
+    <Copy SourceFiles="$(DeploymentDirForHQYV5SubstantiationXOApp)\HQYV5\Config\StateParams.xml" DestinationFiles="$(DeploymentDirForHQYV5SubstantiationXOApp)\HQYV5\Config\StateParamsTemplate.xml"  Condition=" $(BuildHQYV5) == 'true' "/>
+	<Copy SourceFiles="$(DeploymentDirForTASCSubstantiationXOApp)\TASCST\Config\StateParams.xml" DestinationFiles="$(DeploymentDirForTASCSubstantiationXOApp)\TASCST\Config\StateParamsTemplate.xml"  Condition=" $(BuildTASCST) == 'true' "/>
+
+    <CallTarget Targets="Target_CopyWorkflowScriptsToDeploymentDir" Condition="$(MSBuildLastTaskResult) == 'True' "/>
+
+  </Target>
+
+
+
+  <Target Name="Target_CopyDbDeployOutputFilesToDeploymentDir">
+
+    <ItemGroup>
+      <DbDeployFiles Include="$(BuildDirForDbDeployOutput)\*.*" />
+    </ItemGroup>
+
+    <Message Text = "Start copying files from $(BuildDirForDbDeployOutput) to $(DeploymentDirForDbDeploy)"></Message>
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForClaimsXODbDeployOutput) $(DeploymentDirForClaimsXODbDeploy) -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true'  " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForSubstantiationXODbDeployOutput) $(DeploymentDirForSubstantiationXODbDeploy) -c -u' Condition=" $(BuildPayFlex) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForHQYSubstantiationXODbDeployOutput) $(DeploymentDirForHQYSubstantiationXODbDeploy) -c -u' Condition=" $(BuildHQY) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForClaritySubstantiationXODbDeployOutput) $(DeploymentDirForClaritySubstantiationXODbDeploy) -c -u' Condition=" $(BuildClarity) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForGDISubstantiationXODbDeployOutput) $(DeploymentDirForGDISubstantiationXODbDeploy) -c -u' Condition=" $(BuildGDIST) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForHQYV5SubstantiationXODbDeployOutput) $(DeploymentDirForHQYV5SubstantiationXODbDeploy) -c -u' Condition=" $(BuildHQYV5) == 'true' " />
+	<Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForTASCSubstantiationXODbDeployOutput) $(DeploymentDirForTASCSubstantiationXODbDeploy) -c -u' Condition=" $(BuildTASCST) == 'true' " />
+
+  </Target>
+
+
+  <Target Name="Target_CopyWorkflowScriptsToDeploymentDir" Inputs="%(SolutionName.Identity)" Outputs="%(SolutionName.Identity)\Ignore_this" DependsOnTargets="Target_CopyCommonWorkflowScriptsToDeploymentDir">
+
+    <PropertyGroup>
+      <BuildDirTPAWorkflowScriptFolderNameWithPath>%(SolutionName.BuildDirTPAWorkflowScriptFolderNameWithPath)</BuildDirTPAWorkflowScriptFolderNameWithPath>
+    </PropertyGroup>
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirTPAWorkflowScriptFolderNameWithPath) $(DeploymentDirForClaimsXOApp) -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirTPAWorkflowScriptFolderNameWithPath) $(DeploymentDirForSubstantiationXOApp) -c -u' Condition=" $(BuildPayFlex) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirTPAWorkflowScriptFolderNameWithPath) $(DeploymentDirForHQYSubstantiationXOApp) -c -u' Condition=" $(BuildHQY) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirTPAWorkflowScriptFolderNameWithPath) $(DeploymentDirForClaritySubstantiationXOApp) -c -u' Condition=" $(BuildClarity) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirTPAWorkflowScriptFolderNameWithPath) $(DeploymentDirForGDISubstantiationXOApp) -c -u' Condition=" $(BuildGDIST) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirTPAWorkflowScriptFolderNameWithPath) $(DeploymentDirForHQYV5SubstantiationXOApp) -c -u' Condition=" $(BuildHQYV5) == 'true' " />
+	<Exec Command='$(LibDir)\ContentSync.exe $(BuildDirTPAWorkflowScriptFolderNameWithPath) $(DeploymentDirForTASCSubstantiationXOApp) -c -u' Condition=" $(BuildTASCST) == 'true' " />
+
+  </Target>
+
+
+  <Target Name="Target_CopyCommonWorkflowScriptsToDeploymentDir">
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForClaimsXOCommonWorkflowScript) $(DeploymentDirForClaimsXOApp) -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true' " />
+    <!--<Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForSubstantiationXOCommonWorkflowScript) $(DeploymentDirForSubstantiationXOApp) -c -u' Condition=" $(BuildPayFlex) == 'true' " />-->
+
+  </Target>
+
+  <Target Name="Target_DeployBuildToDestination" >
+
+    <CallTarget Targets="Target_CopyAdditionalFilesOnSecondaryServer" />
+
+    <CallTarget Targets="Target_CopyBuildFilesToDestinationDir"  />
+
+    <CallTarget Targets="Target_UpdateDestinationDatabase" Condition="$(MSBuildLastTaskResult) == 'True' " />
+
+  </Target>
+
+  <Target Name="Target_CopyAdditionalFilesOnSecondaryServer" Condition=" $(PushFilesToSecondaryTargetServer) == 'true' ">
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaimsXOApp) $(DestinationDirOnSecondaryTargetServer) *FTP*.* -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true' " />
+	<Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaimsXOApp) $(DestinationDirOnSecondaryTargetServer) SetEnv.cmd.* -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true'" />
+	<Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaimsXOApp) $(DestinationDirOnSecondaryTargetServer) AWSSDK.Core.xml.* -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true'" />
+	<Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaimsXOApp) $(DestinationDirOnSecondaryTargetServer) AWSSDK.SimpleEmail.xml.* -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true'" />
+	<Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaimsXOApp) $(DestinationDirOnSecondaryTargetServer) CXC.Utils.SendEmail.exe.* -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true'" />
+	<Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaimsXOApp) $(DestinationDirOnSecondaryTargetServer) DecryptStdOut.exe.* -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true'" />
+	<Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaimsXOApp) $(DestinationDirOnSecondaryTargetServer) CXC_Insert_OperationState.sql.* -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true'" />
+	<Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaimsXOApp) $(DestinationDirOnSecondaryTargetServer) config\Notifier.xml.* -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true'" />
+	<Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaimsXOApp) $(DestinationDirOnSecondaryTargetServer) config\Security.xml.* -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true'" />
+	  
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForSubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) PayFlexFTP*.* -c -u' Condition=" $(BuildPayFlex) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForSubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) PayFlexPortal*.* -c -u' Condition=" $(BuildPayFlex) == 'true'" />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForSubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) PayFlex_Insert_OperationState.sql.* -c -u' Condition=" $(BuildPayFlex) == 'true'" />
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForHQYSubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) HQYFTP*.* -c -u' Condition=" $(BuildHQY) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForHQYSubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) HQYPortal*.* -c -u' Condition=" $(BuildHQY) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForHQYSubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) HQY_Insert_OperationState.sql.* -c -u' Condition=" $(BuildHQY) == 'true' " />
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaritySubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) ClarityFTP*.* -c -u' Condition=" $(BuildClarity) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaritySubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) ClarityPortal*.* -c -u' Condition=" $(BuildClarity) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaritySubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) Clarity_Insert_OperationState.sql.* -c -u' Condition=" $(BuildClarity) == 'true' " />
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForGDISubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) GDISTFTP*.* -c -u'  Condition=" $(BuildGDIST) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForGDISubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) GDISTPortal*.* -c -u'  Condition=" $(BuildGDIST) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForGDISubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) GDIST_Insert_OperationState.sql.* -c -u'  Condition=" $(BuildGDIST) == 'true' " />
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForHQYV5SubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) HQYV5FTP*.* -c -u' Condition=" $(BuildHQYV5) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForHQYV5SubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) HQYV5Portal*.* -c -u' Condition=" $(BuildHQYV5) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForHQYV5SubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) HQYV5_Insert_OperationState.sql.* -c -u' Condition=" $(BuildHQYV5) == 'true' " />
+
+	<Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForTASCSubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) TASCSTFTP*.* -c -u'  Condition=" $(BuildTASCST) == 'true' " />
+	<Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForTASCSubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) TASCSTPortal*.* -c -u'  Condition=" $(BuildTASCST) == 'true' " />
+	<Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForTASCSubstantiationXOApp) $(DestinationDirOnSecondaryTargetServer) TASCST_Insert_OperationState.sql.* -c -u'  Condition=" $(BuildTASCST) == 'true' " />
+
+
+  </Target>
+
+  <Target Name="Target_CopyBuildFilesToDestinationDir">
+
+    <CallTarget Targets="Target_DeleteExistingReadMeFileFromDestinationDir"></CallTarget>
+
+    <Message Text = "Start copying files from $(DeploymentDirForApp) to $(DestinationDir)"></Message>
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaimsXOApp) $(DestinationDir) -c -u' Condition=" $(BuildClaimsXOTPASolution) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForSubstantiationXOApp) $(DestinationDir) -c -u' Condition=" $(BuildPayFlex) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForHQYSubstantiationXOApp) $(DestinationDir) -c -u' Condition=" $(BuildHQY) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForClaritySubstantiationXOApp) $(DestinationDir) -c -u' Condition=" $(BuildClarity) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForGDISubstantiationXOApp) $(DestinationDir) -c -u' Condition=" $(BuildGDIST) == 'true' " />
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForHQYV5SubstantiationXOApp) $(DestinationDir) -c -u' Condition=" $(BuildHQYV5) == 'true' " />
+	<Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirForTASCSubstantiationXOApp) $(DestinationDir) -c -u' Condition=" $(BuildTASCST) == 'true' " />
+
+    <Message Text = "Completed copying files from $(DeploymentDirForApp) to $(DestinationDir)"></Message>
+
+  </Target>
+
+  <Target Name="Target_DeleteExistingReadMeFileFromDestinationDir">
+
+    <ItemGroup>
+      <FilesToDelete Include="$(DestinationDir)\*_ReadMe_*_MSBuild_*.txt"/>
+	  
+	  <!-- Deleting ReadMe file from Secondary target server -->
+	  <FilesToDelete Include="$(DestinationDirOnSecondaryTargetServer)\$(ApplicationName)_ReadMe_*_MSBuild_*.txt" />
+	  
+	</ItemGroup>
+
+    <Message Text="ListOfReadMeFilesToDelete: @(FilesToDelete)"></Message>
+
+    <Delete Files="@(FilesToDelete)"  Condition=" $(OnlyBuildOrOnlyPush) == 'onlypush' or $(OnlyBuildOrOnlyPush) == '' " />
+
+
+    <ItemGroup>
+      <FilesToDeleteFromDbExtract Include="$(DestinationDirForSubstantiationDbExtract)\*_ReadMe_*_MSBuild_*.txt"/>
+    </ItemGroup>
+
+    <Message Text="ListOfReadMeFilesToDeleteForDataExtract: @(FilesToDeleteFromDbExtract)"></Message>
+
+    <Delete Files="@(FilesToDeleteFromDbExtract)"  Condition=" $(OnlyBuildOrOnlyPushForDbExtract) == 'onlypush' or $(OnlyBuildOrOnlyPushForDbExtract) == '' " />
+
+  </Target>
+
+  <Target Name="Target_SaveAssemblyVersionInDestinationDatabase" Condition="Exists(@(GeneratedAssemblyFileName)) and $(InsertBuildNumberInDbDeploy) == 'true'  ">
+
+    <PropertyGroup>
+      <DatabaseConnectionString Condition="$(IsSqlWindowsAuthentication)=='true'">Server=$(DecryptSqlServerName);Initial Catalog=$(DecryptDbDeployDatabaseName);Integrated Security=SSPI</DatabaseConnectionString>
+      <DatabaseConnectionString Condition="$(IsSqlWindowsAuthentication)=='false'">Server=$(DecryptSqlServerName);Initial Catalog=$(DecryptDbDeployDatabaseName);User Id=$(DecryptSqlServerUserName);Password=$(DecryptSqlServerPassword)</DatabaseConnectionString>
+    </PropertyGroup>
+
+    <MSBuild.ExtensionPack.SqlServer.SqlExecute
+      TaskAction="ExecuteScalar"
+      UseTransaction="false"
+      Sql="select max(ScriptNumber) from $(DatabaseChangeLogTableName) where Folder='Dummy' "
+      ConnectionString="$(DatabaseConnectionString)">
+      <Output PropertyName="MaxScriptNumberFromDbDeployDatabase" TaskParameter="ScalarResult"/>
+    </MSBuild.ExtensionPack.SqlServer.SqlExecute>
+
+
+    <MSBuild.ExtensionPack.Science.Maths TaskAction="Add" Numbers="$(MaxScriptNumberFromDbDeployDatabase);1">
+      <Output PropertyName="NextScriptNumberForDbDeployDatabase" TaskParameter="Result"/>
+    </MSBuild.ExtensionPack.Science.Maths>
+
+
+
+
+    <ReadLinesFromFile File="@(GeneratedAssemblyFileName)">
+      <Output TaskParameter="Lines" PropertyName="AssemblyVersionNumber" />
+    </ReadLinesFromFile>
+
+    <PropertyGroup>
+      <CommandLineSqlForInsertNewAssemblyVersionNumber>Use $(DecryptDbDeployDatabaseName) INSERT INTO $(DatabaseChangeLogTableName) VALUES('Dummy', $(NextScriptNumberForDbDeployDatabase), 'DummyScript', GETDATE(), GETDATE(),'dbo','1',  '$(AssemblyVersionNumber)' )</CommandLineSqlForInsertNewAssemblyVersionNumber>
+    </PropertyGroup>
+
+    <MSBuild.ExtensionPack.SqlServer.SqlCmd
+      TaskAction="Execute"
+      Server="$(DecryptSqlServerName)"
+      Database="$(DecryptDbDeployDatabaseName)"
+      CommandLineQuery="$(CommandLineSqlForInsertNewAssemblyVersionNumber)"
+      Condition="$(IsSqlWindowsAuthentication)=='true'"/>
+
+
+
+    <MSBuild.ExtensionPack.SqlServer.SqlCmd
+      TaskAction="Execute"
+      Server="$(DecryptSqlServerName)"
+      Database="$(DecryptDbDeployDatabaseName)"
+      LogOn="$(DecryptSqlServerUserName)"
+      Password="$(DecryptSqlServerPassword)"
+      CommandLineQuery="$(CommandLineSqlForInsertNewAssemblyVersionNumber)"
+      Condition="$(IsSqlWindowsAuthentication)=='false'"/>
+
+  </Target>
+
+  <!--DO NOT CHANGE THIS TARGET NAME, IT'S BEING USED BY CUSTOM LOGGER-->
+
+  <Target Name="Target_CopyReadMeFileToDestinationServer">
+
+    <ReadLinesFromFile File="@(IG_FileNameWithPathForReadMeFileNameHolderInTempDir)">
+      <Output TaskParameter="Lines" PropertyName="ReadMeFileName" />
+    </ReadLinesFromFile>
+
+    <Copy SourceFiles="$(LogFilePath)\$(ReadMeFileName)" DestinationFolder="$(DestinationDir)" Condition=" $(OnlyBuildOrOnlyPush) == 'onlypush' or $(OnlyBuildOrOnlyPush) == '' "/>
+	
+	<!-- Copying ReadMe file to Secondary target server -->
+	<Copy SourceFiles="$(LogFilePath)\$(ReadMeFileName)" DestinationFolder="$(DestinationDirOnSecondaryTargetServer)" Condition=" ($(OnlyBuildOrOnlyPush) == 'onlypush' or $(OnlyBuildOrOnlyPush) == '') and $(DestinationDirOnSecondaryTargetServer) != '' "/>
+
+    <Copy SourceFiles="$(LogFilePath)\$(ReadMeFileName)" DestinationFolder="$(DestinationDirForSubstantiationDbExtract)" Condition=" ($(OnlyBuildOrOnlyPushForDbExtract) == 'onlypush' or $(OnlyBuildOrOnlyPushForDbExtract) == '') and $(ApplicationName)!='ClaimsXO' " />
+
+  </Target>
+
+  <!--DO NOT CHANGE THIS TARGET NAME, IT'S BEING USED BY CUSTOM LOGGER-->
+
+  <Target Name="Target_CleanTempFiles">
+
+    <RemoveDir Directories="$(TempDir)" />
+  </Target>
+
+  <Target Name="Target_MakeFilesReadOnly">
+
+    <CreateItem Include="$(MSBuildProjectDirectory)\**">
+      <Output ItemName="BuildFiles" TaskParameter="Include" />
+    </CreateItem>
+    <Attrib ReadOnly="true" Files="@(BuildFiles)" />
+
+  </Target>
+
+
+  <Target Name="Target_CheckDbDeployStatus">
+
+    <CallTarget Targets="Target_CheckAppDbDeployStatus"></CallTarget>
+    <CallTarget Targets="Target_CheckDbExtractDbDeployStatus" Condition="$(BuildSubstantiationDbExtractSolution)  == 'true' "></CallTarget>
+
+  </Target>
+
+
+  <Target Name="Target_CheckAppDbDeployStatus">
+
+    <MSBuild.ExtensionPack.SqlServer.SqlExecute TaskAction="ExecuteReader" Sql="Select ScriptName from $(DatabaseChangeLogTableName) where CompleteDate is null" ConnectionString="$(DatabaseConnectionString)">
+      <Output ItemName="Result" TaskParameter="ReaderResult"/>
+    </MSBuild.ExtensionPack.SqlServer.SqlExecute>
+
+    <Error Text="Error while executing sql file on target server. failed file(s) @(Result)" File="@(Result)" Condition="'@(Result->Count())' >= 1"/>
+
+  </Target>
+
+
+  <Target Name="Target_CheckDbExtractDbDeployStatus">
+
+    <MSBuild.ExtensionPack.SqlServer.SqlExecute TaskAction="ExecuteReader" Sql="Select ScriptName from $(DatabaseChangeLogTableNameForDataExtract) where CompleteDate is null" ConnectionString="$(DatabaseConnectionString)">
+      <Output ItemName="Result" TaskParameter="ReaderResult"/>
+    </MSBuild.ExtensionPack.SqlServer.SqlExecute>
+
+    <Error Text="Error while executing sql file on target server. failed file(s) @(Result)" File="@(Result)" Condition="'@(Result->Count())' >= 1"/>
+
+  </Target>
+
+
+  <Target Name="Target_Build">
+
+    <CallTarget Targets="Target_Init"></CallTarget>
+
+    <CallTarget Targets="Target_CreateFolderStructure" Condition=" $(OnlyBuildOrOnlyPush) != 'onlypush' or $(OnlyBuildOrOnlyPushForDbExtract) != 'onlypush' " />
+
+    <CallTarget Targets="Target_BackupPreBuild" Condition="$(MSBuildLastTaskResult) == 'True' and ( $(OnlyBuildOrOnlyPush) != 'onlypush' or $(OnlyBuildOrOnlyPushForDbExtract) != 'onlypush' ) "></CallTarget>
+
+    <CallTarget Targets="Target_DownloadPreBuildSourceFromGit" Condition="$(MSBuildLastTaskResult) == 'True' and ( $(OnlyBuildOrOnlyPush) != 'onlypush' or $(OnlyBuildOrOnlyPushForDbExtract) != 'onlypush' ) "/>
+
+    <CallTarget Targets="Target_GetNewAssemblyVersionNumber" Condition=" $(MSBuildLastTaskResult) == 'True'  " />
+
+    <CallTarget Targets="Target_BuildSolutions"  Condition=" $(OnlyBuildOrOnlyPush) != 'onlypush' "></CallTarget>
+
+    <CallTarget Targets="Target_BuildSolutionForDbExtract"  Condition=" $(OnlyBuildOrOnlyPushForDbExtract) != 'onlypush' "></CallTarget>
+
+    <CallTarget Targets="Target_PostBuild"  Condition=" $(OnlyBuildOrOnlyPush) != 'onlypush' "></CallTarget>
+
+    <CallTarget Targets="Target_PostBuildForDbExtract"  Condition=" $(OnlyBuildOrOnlyPushForDbExtract) != 'onlypush' "></CallTarget>
+
+    <CallTarget Targets="Target_DeployBuildToDestination" Condition=" $(OnlyBuildOrOnlyPush) == 'onlypush' or $(OnlyBuildOrOnlyPush) == '' " ></CallTarget>
+
+    <CallTarget Targets="Target_DeployBuildToDestinationForDbExtract"  Condition=" $(OnlyBuildOrOnlyPushForDbExtract) == 'onlypush' or $(OnlyBuildOrOnlyPushForDbExtract) == '' "></CallTarget>
+
+    <CallTarget Targets="Target_CheckDbDeployStatus" Condition=" ( $(OnlyBuildOrOnlyPush) == 'onlypush' or $(OnlyBuildOrOnlyPush) == '' ) or ( $(OnlyBuildOrOnlyPushForDbExtract) == 'onlypush' or $(OnlyBuildOrOnlyPushForDbExtract) == '' ) " />
+
+    <CallTarget Targets="Target_SaveAssemblyVersionInDestinationDatabase" Condition=" ( $(OnlyBuildOrOnlyPush) == 'onlypush' or $(OnlyBuildOrOnlyPush) == '' ) or ( $(OnlyBuildOrOnlyPushForDbExtract) == 'onlypush' or $(OnlyBuildOrOnlyPushForDbExtract) == '' ) " />
+    <!--DO NOT CHANGE THIS TARGET NAME, Custom Logger is using this target name-->
+
+    <CallTarget Targets="Target_CopyReadMeFileToDestinationServer"></CallTarget>
+
+    <CallTarget Targets="Target_CleanTempFiles" Condition=" ( ( $(OnlyBuildOrOnlyPush) == 'onlypush' and $(OnlyBuildOrOnlyPushForDbExtract) == 'onlypush' ) or ( $(OnlyBuildOrOnlyPush) == '' and $(OnlyBuildOrOnlyPushForDbExtract) == '' ) )  "  ></CallTarget>    
+
+
+  </Target>
+
+
+
+
+
+  <Target Name="Target_Run">
+
+
+    <!--Added command for MakeDir LogFilePath because CustomLogger will throw error if LogFilePath is not exist-->
+    <MakeDir Directories="$(LogFilePath)" Condition="!Exists('$(LogFilePath)')"/>
+
+    <!-- The MSBuild script generates the content of 'ReadMeFileName' using a custom logger. 'ReadMeFileName' is passed to the custom logger during the build process.
+    At the end of the MSBuild script, 'ReadMeFileName' needs to be copied to a destination server.
+    The temporary file storing the readme file name then read to retrieve the file name, which is subsequently used  in the 'Target_CopyReadMeFileToDestinationServer' target to copy the readme file to the destination server.  -->
+    <MakeDir Directories="$(TempDir)" Condition="!Exists('$(TempDir)')"/>
+  
+    <WriteLinesToFile File="$(FileNameWithPathForReadMeFileNameHolderInTempDir)" Lines="$(ReadMeFileName)" Overwrite="true" Condition=" ( $(OnlyBuildOrOnlyPush) == 'onlybuild' or $(OnlyBuildOrOnlyPush) == ''  ) and ( $(OnlyBuildOrOnlyPushForDbExtract) == 'onlybuild'  or $(OnlyBuildOrOnlyPushForDbExtract) == ''  )" />
+
+    <!--Reading the msbuild file name to be set-->
+    <ReadLinesFromFile File="@(IG_FileNameWithPathForReadMeFileNameHolderInTempDir)">
+      <Output TaskParameter="Lines" PropertyName="ReadMeFileName" />
+    </ReadLinesFromFile>
+
+    <!--Following execute command which skip creating readme file when OnlyBuildOrOnlyPush and OnlyBuildOrOnlyPushForDbExtract is OnlyBuild or blank -->
+    <Exec Command="&quot;$(MSBuildExeFilePathWithFileName)&quot; $(MSBuildThisFile) /t:Target_Build  /logger:$(LibDir)\CXC.CustomLogger.dll;ToEmailAddress=$(EmailNotificationToAddress);ProjectName=$(ApplicationName);LogFileNameWithPath=$(LogFileNameWithPath);EmailUtilityPath=$(EmailUtilityFileNameWithPath);EnvironmentName=$(Environment);SendErrorEmail=$(SendEmailNotification);ReadMeFileName=$(ReadMeFileName);ReleaseNotesFileNameWithPathInSourceDir=$(ReleaseNotesFileNameWithPathInSourceDir) " Condition=" ( $(OnlyBuildOrOnlyPush) == 'onlybuild' or $(OnlyBuildOrOnlyPush) == ''  ) and ( $(OnlyBuildOrOnlyPushForDbExtract) == 'onlybuild'  or $(OnlyBuildOrOnlyPushForDbExtract) == ''  ) "/>
+
+    <!--Following execute command which skip creating readme file when OnlyBuildOrOnlyPush and OnlyBuildOrOnlyPushForDbExtract is OnlyPush-->
+    <Exec Command="&quot;$(MSBuildExeFilePathWithFileName)&quot; $(MSBuildThisFile) /t:Target_Build  /logger:$(LibDir)\CXC.CustomLogger.dll;ToEmailAddress=$(EmailNotificationToAddress);ProjectName=$(ApplicationName);LogFileNameWithPath=$(LogFileNameWithPath);EmailUtilityPath=$(EmailUtilityFileNameWithPath);EnvironmentName=$(Environment);SendErrorEmail=$(SendEmailNotification);ReadMeFileName=;ReleaseNotesFileNameWithPathInSourceDir=$(ReleaseNotesFileNameWithPathInSourceDir)" Condition=" ( ( $(OnlyBuildOrOnlyPush) == 'onlypush' ) or ( $(OnlyBuildOrOnlyPushForDbExtract) == 'onlypush'  ) )  " />
+
+    
+  </Target>
+
+</Project>

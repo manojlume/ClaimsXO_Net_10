@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Executors>
+ 
+  <TPA Id="HQY">
+
+      <Carrier Id="Default">
+        <State>
+
+          <INSERT_ELIGIBILITY_FILTER>CXC.HQY.StateExecutor.Implementation.InsertEligibilityFilterState, CXCHQY.dll</INSERT_ELIGIBILITY_FILTER>
+          <INSERT_CHANNEL_SPECIFIC_FILTER>CXC.PayFlex.StateExecutor.Implementation.InsertChannelSpecificFilterState, CXCPayFlex.dll</INSERT_CHANNEL_SPECIFIC_FILTER>
+          <INSERT_TRANSACTION>CXC.PayFlex.StateExecutor.Implementation.InsertDebitCardTransactionState, CXCPayFlex.dll</INSERT_TRANSACTION>
+          <INSERT_CLAIM>CXC.HQY.StateExecutor.Implementation.InsertTPACarrierClaimState, CXCHQY.dll</INSERT_CLAIM>
+          
+          <CONSOLIDATE_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ConsolidateClaimState, CXCPayFlex.dll</CONSOLIDATE_CLAIM>
+          <MATCH_CLAIM>CXC.PayFlex.StateExecutor.Implementation.MatchClaimsWithTransactions, CXCPayFlex.dll</MATCH_CLAIM>
+          <VALIDATE_TRANSACTION>CXC.PayFlex.StateExecutor.Implementation.ValidateDebitCardTransactionState, CXCPayFlex.dll</VALIDATE_TRANSACTION>
+          <METRIC_UPDATE>CXC.PayFlex.StateExecutor.Implementation.UpdateSubstantiationMetricState, CXCPayFlex.dll</METRIC_UPDATE>
+          <VALIDATE_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ValidateClaimState, CXCPayFlex.dll</VALIDATE_CLAIM>
+          <VALIDATE_CONSOLIDATED_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ValidateConsolidatedClaimState, CXCPayFlex.dll</VALIDATE_CONSOLIDATED_CLAIM>
+          <GEN_SUBSTANT_TRANSACTION>CXC.HQY.StateExecutor.Implementation.GenerateSubstantiatedTransactionsState, CXCHQY.dll</GEN_SUBSTANT_TRANSACTION>
+          <CXCTRANSACTIONAUDIT>CXC.PayFlex.StateExecutor.Implementation.AuditTransactionsState, CXCPayFlex.dll</CXCTRANSACTIONAUDIT>
+          <CXCCLAIMAUDIT>CXC.PayFlex.StateExecutor.Implementation.AuditClaimState, CXCPayFlex.dll</CXCCLAIMAUDIT>
+          <GEN_MANUALEMPLOYEE>CXC.PayFlex.StateExecutor.Implementation.GenerateManualEmployeeState, CXCPayFlex.dll</GEN_MANUALEMPLOYEE>
+          <CHECK_DUPLICATE_CLAIM>CXC.PayFlex.StateExecutor.Implementation.CheckDuplicateClaimState, CXCPayFlex.dll</CHECK_DUPLICATE_CLAIM>
+          <CHECK_DUPLICATE_TRANSACTION>CXC.PayFlex.StateExecutor.Implementation.CheckDuplicateTransactionState, CXCPayFlex.dll</CHECK_DUPLICATE_TRANSACTION>
+          <XOUT_VALID_CONSOLIDATED_CLAIMS>CXC.PayFlex.StateExecutor.Implementation.XOutValidConsolidatedClaimsState, CXCPayFlex.dll</XOUT_VALID_CONSOLIDATED_CLAIMS>
+          <XOUT_VALID_TRANSACTIONS>CXC.PayFlex.StateExecutor.Implementation.XOutValidTransactionsState, CXCPayFlex.dll</XOUT_VALID_TRANSACTIONS>   
+          <GEN_EMPLOYEECLAIM_BALANCEAMT>CXC.HQY.StateExecutor.Implementation.GenerateEmployeeClaimBalanceAmtState, CXCHQY.dll</GEN_EMPLOYEECLAIM_BALANCEAMT>
+          <RESET_XXOUT_CONSOLIDATED_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ResetXXOutConsolidatedClaimState, CXCPayFlex.dll</RESET_XXOUT_CONSOLIDATED_CLAIM>
+          <RESET_XXOUT_TRANSACTION>CXC.PayFlex.StateExecutor.Implementation.ResetXXOutDebitCardTransactionState, CXCPayFlex.dll</RESET_XXOUT_TRANSACTION>
+
+
+          <INSERT_FINALIZED_CLAIM>CXC.PayFlex.StateExecutor.Implementation.InsertTPAFinalizedClaimState, CXCPayFlex.dll</INSERT_FINALIZED_CLAIM>
+          <INSERT_FINALIZED_TRANSACTION>CXC.PayFlex.StateExecutor.Implementation.InsertTPAFinalizedTransactionState, CXCPayFlex.dll</INSERT_FINALIZED_TRANSACTION>
+          <VALIDATE_TPA_FINALIZED_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ValidateTPAFinalizedClaimState, CXCPayFlex.dll</VALIDATE_TPA_FINALIZED_CLAIM>
+          <VALIDATE_TPA_FINALIZED_TXN>CXC.PayFlex.StateExecutor.Implementation.ValidateTPAFinalizedTransactionState, CXCPayFlex.dll</VALIDATE_TPA_FINALIZED_TXN>
+          <PROCESS_TPA_FINALIZED_CLAIM>CXC.PayFlex.StateExecutor.Implementation.ProcessTPAFinalizedClaimState, CXCPayFlex.dll</PROCESS_TPA_FINALIZED_CLAIM>
+          <PROCESS_TPA_FINALIZED_TXN>CXC.PayFlex.StateExecutor.Implementation.ProcessTPAFinalizedTransactionState, CXCPayFlex.dll</PROCESS_TPA_FINALIZED_TXN>
+
+
+
+        </State>  
+
+        
+    </Carrier>
+
+      
+ 
+  </TPA>
+ 
+</Executors>

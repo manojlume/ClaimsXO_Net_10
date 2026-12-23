@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<CoreParams>
+  <ThreadSleepTime>
+    <SchedulerPoll>300</SchedulerPoll>
+    <LifeCycleStateInterval>60</LifeCycleStateInterval>
+    <CoreSync>60</CoreSync>
+  </ThreadSleepTime>
+
+  <Path>
+    <Sqls>sqls</Sqls>
+    <Layout>layout</Layout>
+  </Path>
+
+  <Setting>
+  	<!-- #ifdef _xml_preprocess -->
+    <!-- <SolutionName>${SolutionName}</SolutionName>  -->
+    <!-- #else -->
+    <SolutionName>ClaimsXO</SolutionName>
+    <!-- #endif -->
+    <!-- #ifdef _xml_preprocess -->
+    <!-- <EnvName>${EnvName}</EnvName>  -->
+    <!-- #else -->
+    <EnvName>Dev</EnvName>
+    <!-- #endif -->
+  </Setting>
+
+  <Ftp>
+    <PathInDBIsRelative>true</PathInDBIsRelative>
+    <!-- #ifdef _xml_preprocess -->
+    <!-- <RootFolderForPathInDB>${LocationFTPRootPath}</RootFolderForPathInDB>  -->
+    <!-- #else -->
+    <RootFolderForPathInDB>h:\</RootFolderForPathInDB>
+    <!-- #endif -->
+    <SubFolderToPushAutomatedFilesToOnNumbersMismatch>Hold</SubFolderToPushAutomatedFilesToOnNumbersMismatch>
+  </Ftp>
+
+  <Staging>
+    <PathInDBIsRelative>true</PathInDBIsRelative>
+    <!-- #ifdef _xml_preprocess -->
+    <!-- <RootFolderForPathInDB>${LocationStagingRootPath}</RootFolderForPathInDB>  -->
+    <!-- #else -->
+    <RootFolderForPathInDB>h:\ftp\cxc</RootFolderForPathInDB>
+    <!-- #endif -->
+  </Staging>
+
+  <Archive>
+    <PathInDBIsRelative>true</PathInDBIsRelative>
+    <!-- #ifdef _xml_preprocess -->
+    <!-- <RootFolderForPathInDB>${LocationArchiveRootPath}</RootFolderForPathInDB>  -->
+    <!-- #else -->
+    <RootFolderForPathInDB></RootFolderForPathInDB>
+    <!-- #endif -->
+  </Archive>
+
+</CoreParams>

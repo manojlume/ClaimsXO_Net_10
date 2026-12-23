@@ -1,0 +1,81 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false" >
+
+  <Field Name="CLAIM_NUMBER" DataType="String" Length="12"/>
+  <Field Name="CLAIM_SUFFIX" DataType="String" Length="2"/>
+  <Field Name="PAY_DATE" DataType="String" Length="8"/>
+  <Field Name="SUB_SUBSCRIBER_ID" DataType="String" Length="20"/>
+  <Field Name="SUB_FIRST_NAME" DataType="String" Length="30"/>
+  <Field Name="SUB_MIDDLE_NAME" DataType="String" Length="4"/>
+  <Field Name="SUB_LAST_NAME" DataType="String" Length="30"/>
+  <Field Name="SUB_ADDR_LINE_1" DataType="String" Length="55"/>
+  <Field Name="SUB_ADDR_LINE_2" DataType="String" Length="55"/>
+  <Field Name="SUB_ADDR_CITY" DataType="String" Length="40"/>
+  <Field Name="SUB_ADDR_STATE" DataType="String" Length="2"/>
+  <Field Name="SUB_ADDR_ZIP_CODE" DataType="String" Length="15"/>
+  <Field Name="MEM_MEMBER_ID" DataType="String" Length="20"/>
+  <Field Name="MEM_FIRST_NAME" DataType="String" Length="30"/>
+  <Field Name="MEM_MIDDLE_NAME" DataType="String" Length="4"/>
+  <Field Name="MEM_LAST_NAME" DataType="String" Length="30" />
+  <Field Name="MEM_DATE_OF_BIRTH" DataType="String" Length="8"/>
+  <Field Name="MEM_GENDER" DataType="String" Length="2"/>
+  <Field Name="MEM_ADDR_LINE_1" DataType="String" Length="55"/>
+  <Field Name="MEM_ADDR_LINE_2" DataType="String" Length="55"/>
+  <Field Name="MEM_ADDR_CITY" DataType="String" Length="40"/>
+  <Field Name="MEM_ADDR_STATE" DataType="String" Length="2"/>
+  <Field Name="MEM_ADDR_ZIP_CODE" DataType="String" Length="15"/>
+  <Field Name="CLAIM_TYPE" DataType="String" Length="2"/>
+  <Field Name="BEGIN_SERVICE_DATE" DataType="String" Length="8"/>
+  <Field Name="END_SERVICE_DATE" DataType="String" Length="8"/>
+  <Field Name="HOME_GROUP_ID" DataType="String" Length="20"/>
+  <Field Name="GROUP_ID" DataType="String" Length="20"/>
+  <Field Name="NAME" DataType="String" Length="50"/>
+  <Field Name="PLAN_RIDER_CODE" DataType="String" Length="4"/>
+  <Field Name="BEN_YEAR_TYPE" DataType="String" Length="4"/>
+  <Field Name="PLAN_START" DataType="String" Length="8"/>
+  <Field Name="PLAN_END" DataType="String" Length="8"/>
+  <Field Name="PATIENT_ACCOUNT" DataType="String" Length="20"/>
+  <Field Name="PROVIDER_ID" DataType="String" Length="10"/>
+  <Field Name="PROV_FIRST_NAME" DataType="String" Length="30"/>
+  <Field Name="PROV_MIDDLE_INITIAL" DataType="String" Length="1"/>
+  <Field Name="PROV_LAST_NAME" DataType="String" Length="30"/>
+  <Field Name="PROV_ADDR1_LINE_1" DataType="String" Length="30"/>
+  <Field Name="PROV_ADDR1_LINE_2" DataType="String" Length="30"/>
+  <Field Name="PROV_ADDR1_CITY" DataType="String" Length="16"/>
+  <Field Name="PROV_ADDR1_STATE" DataType="String" Length="2"/>
+  <Field Name="PROV_ADDR1_ZIP_CODE" DataType="String" Length="9"/>
+  <Field Name="PAYEE_ID" DataType="String" Length="10"/>
+  <Field Name="PAYEE_TAX_ID" DataType="String" Length="20"/>
+  <Field Name="PAYEE_FIRST_NAME" DataType="String" Length="30"/>
+  <Field Name="PAYEE_MIDDLE_INITIAL" DataType="String" Length="1"/>
+  <Field Name="PAYEE_LAST_NAME" DataType="String" Length="30"/>
+  <Field Name="PAYEE_ADDR1_LINE_1" DataType="String" Length="30"/>
+  <Field Name="PAYEE_ADDR1_LINE_2" DataType="String" Length="30"/>
+  <Field Name="PAYEE_ADDR1_CITY" DataType="String" Length="16"/>
+  <Field Name="PAYEE_ADDR1_STATE" DataType="String" Length="2"/>
+  <Field Name="PAYEE_ADDR1_ZIP_CODE" DataType="String" Length="9"/>
+  <Field Name="PAYEE_PHONE1_AREA_CODE" DataType="String" Length="3"/>
+  <Field Name="PAYEE_PHONE1_NUMBER" DataType="String" Length="7"/>
+  <Field Name="CLAIM_DETAIL_NUMBER" DataType="String" Length="12"/>
+  <Field Name="CLAIM_LINE" DataType="String" Length="3"/>
+  <Field Name="SERVICE_DATE" DataType="String" Length="8"/>
+  <Field Name="PROCEDURE_CODE" DataType="String" Length="20"/>
+  <Field Name="PLACE_OF_SERVICE_CODE" DataType="String" Length="5"/>
+  <Field Name="COINSURANCE_AMOUNT" DataType="String" Length="20"/>
+  <Field Name="COPAY_AMOUNT" DataType="String" Length="20"/>
+  <Field Name="COPAY_2_AMOUNT" DataType="String" Length="20"/>
+  <Field Name="DEDUCTIBLE_AMOUNT" DataType="String" Length="20"/>
+  <Field Name="PAID_AMOUNT" DataType="String" Length="20"/>
+  <Field Name="MEMBER SSN" DataType="String" Length="10"/>
+  <Field Name="HOSP_OR_PROV_ID" DataType="String" Length="10"/>
+  <Field Name="HOSP_OR_PROV_NAME" DataType="String" Length="30"/>
+  <Field Name="ADM_OR_REF_ID" DataType="String" Length="10"/>
+  <Field Name="ADM_OR_REF_NAME" DataType="String" Length="30"/>
+  <Field Name="PROVIDER_NAME" DataType="String" Length="30"/>
+  <Field Name="PAYEE_NAME" DataType="String" Length="30"/>
+  <Field Name="SUBSCRIBER_SSN" DataType="String" Length="10"/>
+  <Field Name="PROVIDER_CATEGORY_CODE" DataType="String" Length="2"/>
+  <Field Name="PROCEDURE_DESCRIPTION" DataType="String" Length="50"/>
+
+</Table>
+
+

@@ -1,0 +1,32 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="true" >
+  <Field Name="Employee_Agreement_Number" DataType="String" Length="9"/>
+  <Field Name="Group_Number" DataType="String" Length="20"/>
+  <Field Name="Client_Number" DataType="String" Length="8"/>
+  <Field Name="Filler1" DataType="String" Length="12"/>
+  <Field Name="Contract_Holder_Last_Name" DataType="String" Length="30"/>
+  <Field Name="Contract_Holder_First_Name" DataType="String" Length="20"/>
+  <Field Name="Claim_Number" DataType="String" Length="15"/>
+  <Field Name="Finalization_Date" DataType="String" Length="8"/>
+  <Field Name="Filler2" DataType="String" Length="15"/>
+  <Field Name="Process_Status_Code" DataType="String" Length="1"/>
+  <Field Name="Adjustment_Date" DataType="String" Length="9"/>
+  <Field Name="Patient_Last_Name" DataType="String" Length="30"/>
+  <Field Name="Patient_First_Name" DataType="String" Length="20"/>
+  <Field Name="Claim_Type" DataType="String" Length="3"/>
+  <Field Name="From_Date" DataType="String" Length="8"/>
+  <Field Name="Through_Date" DataType="String" Length="8"/>
+  <Field Name="Name_of_Performing_Provider" DataType="String" Length="40"/>
+  <Field Name="Total_Submitted_Charges" DataType="String" Length="8"/>
+  <Field Name="Allowed_Amount" DataType="String" Length="8"/>
+  <Field Name="COB_Amount" DataType="String" Length="8"/>
+  <Field Name="Deductible_Amount" DataType="String" Length="8"/>
+  <Field Name="CoInsurance" DataType="String" Length="8"/>
+  <Field Name="Payment" DataType="String" Length="8"/>
+  <Field Name="Filler3" DataType="String" Length="16"/>
+  <Field Name="Line_Number" DataType="String" Length="4"/>
+  <Field Name="Filler4" DataType="String" Length="18"/>
+  <Field Name="Provider_Tax_Id" DataType="String" Length="20"/>
+  <Field Name="Provider_Zip" DataType="String" Length="5"/>
+  <Field Name="In_Network_Indicator" DataType="String" Length="1"/>
+  <Field Name="Filler5" DataType="String" Length="31"/>
+</Table>

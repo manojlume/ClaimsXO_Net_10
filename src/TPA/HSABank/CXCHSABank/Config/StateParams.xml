@@ -1,0 +1,641 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<StateParams>
+
+
+  <TPA Id="HSAB">
+
+    <Carrier Id="Default">
+      
+      <TRUNCATE>
+
+        <ELIGIBILITY_FILTER>
+          <TABLE_NAME>Eligibility</TABLE_NAME>
+          <COLUMN_NAME>FilterType</COLUMN_NAME>
+          <COLUMN_VALUE>Eligibility</COLUMN_VALUE>
+        </ELIGIBILITY_FILTER>
+
+      </TRUNCATE>
+
+
+      <INSERT_ELIGIBILITY_FILTER>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>CSV</CLAIM_FILE_EXTENSION>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <DATA_TYPE>Eligibility</DATA_TYPE>
+        </DEFAULT_VALUES>
+      </INSERT_ELIGIBILITY_FILTER>
+
+      <INSERT_CLAIM>
+        <FLAGS>
+          <CONTINUE_TO_NEXT_FEED_ON_CUSTOM_ERROR>True</CONTINUE_TO_NEXT_FEED_ON_CUSTOM_ERROR>
+        </FLAGS>
+      </INSERT_CLAIM>
+
+      <INSERT_PHARMA_CLAIM>
+        <FLAGS>
+          <CONTINUE_TO_NEXT_FEED_ON_CUSTOM_ERROR>True</CONTINUE_TO_NEXT_FEED_ON_CUSTOM_ERROR>
+        </FLAGS>
+      </INSERT_PHARMA_CLAIM>
+
+      <INSERT_DENTAL_CLAIM>
+        <FLAGS>
+          <CONTINUE_TO_NEXT_FEED_ON_CUSTOM_ERROR>True</CONTINUE_TO_NEXT_FEED_ON_CUSTOM_ERROR>
+        </FLAGS>
+      </INSERT_DENTAL_CLAIM>
+
+      <VALIDATE_CLAIM>
+        <CARRIERS_EXCLUDED_FOR_PHARMA_CLAIMS_FILTER>CollHlth</CARRIERS_EXCLUDED_FOR_PHARMA_CLAIMS_FILTER>
+      </VALIDATE_CLAIM>
+
+
+
+
+      <GEN_LH1_CLAIM>
+
+        <TARGET_INFO>
+          <FILE_NAME>PROGRAM_TPAID_CLAIMS_CURRENTDATETIME.xml</FILE_NAME>
+          <SORT_ORDER>ServiceFrom, ClaimNumber</SORT_ORDER>
+        </TARGET_INFO>
+
+
+        <LH1_OPTIONS>
+          <ACTION_CODE>I</ACTION_CODE>
+          <STATUS>P</STATUS>
+          <EXPENSE_CATEGORY_MEDICAL>Medical</EXPENSE_CATEGORY_MEDICAL>
+          <EXPENSE_TYPE_MEDICAL_TPL>Other Medical</EXPENSE_TYPE_MEDICAL_TPL>
+          <EXPENSE_CATEGORY_PHARMA>Drugs &amp; Medicine</EXPENSE_CATEGORY_PHARMA>
+          <EXPENSE_TYPE_PHARMA_TPL>Other Drugs &amp; Medicine</EXPENSE_TYPE_PHARMA_TPL>
+          <EXPENSE_CATEGORY_DENTAL>Dental</EXPENSE_CATEGORY_DENTAL>
+          <EXPENSE_TYPE_DENTAL_TPL>Other Dental</EXPENSE_TYPE_DENTAL_TPL>
+          <EXPENSE_CATEGORY_VISION>Vision</EXPENSE_CATEGORY_VISION>
+          <EXPENSE_TYPE_VISION_TPL>Other Vision</EXPENSE_TYPE_VISION_TPL>
+        </LH1_OPTIONS>
+
+      </GEN_LH1_CLAIM>
+
+
+
+      <GEN_LH1_CLAIM_REPROCESS>
+
+        <TARGET_INFO>
+          <FILE_NAME>PROGRAM_TPAID_CLAIMS_CURRENTDATETIME.xml</FILE_NAME>
+          <SORT_ORDER>ServiceFrom, ClaimNumber</SORT_ORDER>
+        </TARGET_INFO>
+
+
+        <LH1_OPTIONS>
+          <ACTION_CODE>I</ACTION_CODE>
+          <STATUS>P</STATUS>
+          <EXPENSE_CATEGORY_MEDICAL>Medical</EXPENSE_CATEGORY_MEDICAL>
+          <EXPENSE_TYPE_MEDICAL_TPL>Other Medical</EXPENSE_TYPE_MEDICAL_TPL>
+          <EXPENSE_CATEGORY_PHARMA>Drugs &amp; Medicine</EXPENSE_CATEGORY_PHARMA>
+          <EXPENSE_TYPE_PHARMA_TPL>Other Drugs &amp; Medicine</EXPENSE_TYPE_PHARMA_TPL>
+          <EXPENSE_CATEGORY_DENTAL>Dental</EXPENSE_CATEGORY_DENTAL>
+          <EXPENSE_TYPE_DENTAL_TPL>Other Dental</EXPENSE_TYPE_DENTAL_TPL>
+          <EXPENSE_CATEGORY_VISION>Vision</EXPENSE_CATEGORY_VISION>
+          <EXPENSE_TYPE_VISION_TPL>Other Vision</EXPENSE_TYPE_VISION_TPL>
+        </LH1_OPTIONS>
+
+      </GEN_LH1_CLAIM_REPROCESS>
+
+      <GEN_TRIGGER_FILE>
+		<TARGET_INFO>
+			<FILE_NAME>HCSC-BCBSIL-FSA-Eligibility-File_CURRENTDATETIME.txt</FILE_NAME>
+			<DATETIME_FORMAT_IN_FILENAME>yyyyMMdd</DATETIME_FORMAT_IN_FILENAME>
+		</TARGET_INFO>
+		<INLCUDE_GROUP_IDS_FOR_TRIGGER_FILE>15001</INLCUDE_GROUP_IDS_FOR_TRIGGER_FILE>
+	  </GEN_TRIGGER_FILE>
+
+      <CXCAUDIT>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${HSABToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+		  <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+        <LIFECYCLE_FOR_PUSHING_AUTOMATED_FILES>HSABank_WexImport_ClaimGen:Push_Claim</LIFECYCLE_FOR_PUSHING_AUTOMATED_FILES>
+        <PUT_OUTPUTS_ON_HOLD_ON_MISMATCH>true</PUT_OUTPUTS_ON_HOLD_ON_MISMATCH>
+      </CXCAUDIT>
+
+
+
+      <CXCAUDIT_REPROCESS>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${HSABToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+		  <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+        <LIFECYCLE_FOR_PUSHING_AUTOMATED_FILES>HSABank_RClaimGen:Push_Claim</LIFECYCLE_FOR_PUSHING_AUTOMATED_FILES>
+        <PUT_OUTPUTS_ON_HOLD_ON_MISMATCH>true</PUT_OUTPUTS_ON_HOLD_ON_MISMATCH>
+      </CXCAUDIT_REPROCESS>
+
+      <ALERT_TPA>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${HSABAlertsToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+		  <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+      </ALERT_TPA>
+
+    </Carrier>
+
+    
+    <Carrier Id="Aetna">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>MM/dd/yyyy</DATE_FORMAT>-->
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="Ameritas">
+
+      <INSERT_DENTAL_CLAIM>
+	    <SOURCE_INFO>
+		  <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+		  <HAS_IMPLIED_DECIMAL>true</HAS_IMPLIED_DECIMAL>
+	    </SOURCE_INFO>
+
+	    <DEFAULT_VALUES>
+		  <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+	    </DEFAULT_VALUES>
+
+	  </INSERT_DENTAL_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="AnthemDecare">
+
+      <INSERT_DENTAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>yyyyMMdd</DATE_FORMAT>-->
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_DENTAL_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="Anthem">
+
+		<INSERT_CLAIM>
+	      <SOURCE_INFO>
+	    	  <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+	      </SOURCE_INFO>
+
+	      <DEFAULT_VALUES>
+	    	  <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+	      </DEFAULT_VALUES>
+
+	  </INSERT_CLAIM>
+
+    </Carrier>
+
+
+	  
+    <Carrier Id="BCBSKC">
+
+	  <INSERT_CLAIM>
+	      <SOURCE_INFO>
+	    	  <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+	    	  <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+	      </SOURCE_INFO>
+
+	      <DEFAULT_VALUES>
+	    	  <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+	      </DEFAULT_VALUES>
+
+	  </INSERT_CLAIM>
+
+    </Carrier>
+	  
+	  
+    <Carrier Id="BCBSMN">
+
+	    <INSERT_CLAIM>
+		  <SOURCE_INFO>
+    		  <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+	    	  <HAS_IMPLIED_DECIMAL>true</HAS_IMPLIED_DECIMAL>
+	      </SOURCE_INFO>
+
+	      <DEFAULT_VALUES>
+			  <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+    	  </DEFAULT_VALUES>
+
+	     </INSERT_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="BCBSSC">
+
+	    <INSERT_CLAIM>
+		  <SOURCE_INFO>
+    		  <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+	      </SOURCE_INFO>
+
+	      <DEFAULT_VALUES>
+			  <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+    	  </DEFAULT_VALUES>
+
+	     </INSERT_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="BCBSRI">
+
+	    <INSERT_CLAIM>
+		  <SOURCE_INFO>
+    		  <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+			  <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+			  <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+	      </SOURCE_INFO>
+
+	      <DEFAULT_VALUES>
+			  <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+    	  </DEFAULT_VALUES>
+
+	     </INSERT_CLAIM>
+
+    </Carrier>
+    
+
+    <Carrier Id="CollHlth">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>yyyyMMdd</DATE_FORMAT>-->
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+      <INSERT_PHARMA_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>yyyyMMdd</DATE_FORMAT>-->
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_PHARMA_CLAIM>
+
+    </Carrier>
+    
+
+    <Carrier Id="CareFirst">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>yyyyMMdd</DATE_FORMAT>-->
+          <HAS_IMPLIED_DECIMAL>true</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="Cigna">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>yyyyMMdd</DATE_FORMAT>-->
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+    </Carrier>
+
+	  <Carrier Id="DeltaDental">
+
+		  <INSERT_DENTAL_CLAIM>
+			  <SOURCE_INFO>
+				  <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+				  <HAS_IMPLIED_DECIMAL>true</HAS_IMPLIED_DECIMAL>
+			  </SOURCE_INFO>
+
+			  <DEFAULT_VALUES>
+				  <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+			  </DEFAULT_VALUES>
+		  </INSERT_DENTAL_CLAIM>
+
+	  </Carrier>
+
+	  <Carrier Id="DeltaDentalKS">
+
+		  <INSERT_CLAIM>
+			  <SOURCE_INFO>
+				  <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+				  <HAS_IMPLIED_DECIMAL>true</HAS_IMPLIED_DECIMAL>
+			  </SOURCE_INFO>
+
+			  <DEFAULT_VALUES>
+				  <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+			  </DEFAULT_VALUES>
+		  </INSERT_CLAIM>
+
+	  </Carrier>
+	  
+	  <Carrier Id="DeltaDentalMA">
+
+		  <INSERT_DENTAL_CLAIM>
+			  <SOURCE_INFO>
+				  <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+				  <HAS_IMPLIED_DECIMAL>true</HAS_IMPLIED_DECIMAL>
+			  </SOURCE_INFO>
+
+			  <DEFAULT_VALUES>
+				  <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+			  </DEFAULT_VALUES>
+		  </INSERT_DENTAL_CLAIM>
+
+	  </Carrier>
+
+	  
+	  <Carrier Id="DeltaDentalMI">
+
+      <INSERT_DENTAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>yyyyMMdd</DATE_FORMAT>-->
+          <HAS_IMPLIED_DECIMAL>true</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_DENTAL_CLAIM>
+
+    </Carrier>
+
+
+
+    <Carrier Id="DeltaDentalVA">
+
+      <INSERT_DENTAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>yyyyMMdd</DATE_FORMAT>-->
+          <HAS_IMPLIED_DECIMAL>true</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_DENTAL_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="DeltaDentalCA">
+
+      <INSERT_DENTAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>yyyyMMdd</DATE_FORMAT>-->
+          <HAS_IMPLIED_DECIMAL>true</HAS_IMPLIED_DECIMAL>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_DENTAL_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="DeltaDentalMN">
+
+      <INSERT_DENTAL_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>yyyyMMdd</DATE_FORMAT>-->
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+        
+        <FLAGS>
+          <SET_UNIQUE_SERVICE_LINE_NUMBER>true</SET_UNIQUE_SERVICE_LINE_NUMBER>
+        </FLAGS>
+
+      </INSERT_DENTAL_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="DeltaDentalIL">
+
+        <INSERT_DENTAL_CLAIM>
+          <SOURCE_INFO>
+            <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+            <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>            
+          </SOURCE_INFO>
+
+          <DEFAULT_VALUES>
+            <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>              
+          </DEFAULT_VALUES>
+                      
+        </INSERT_DENTAL_CLAIM>
+
+    </Carrier>
+    
+
+    <Carrier Id="EYEMED">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+    </Carrier>
+
+
+	  <Carrier Id="HBCBCBSNJ">
+
+		  <INSERT_CLAIM>
+			  <SOURCE_INFO>
+				  <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+			      <HAS_IMPLIED_DECIMAL>true</HAS_IMPLIED_DECIMAL>
+			  </SOURCE_INFO>
+
+			  <DEFAULT_VALUES>
+				  <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+			  </DEFAULT_VALUES>
+
+		  </INSERT_CLAIM>
+
+	  </Carrier>
+
+
+
+
+	  <Carrier Id="KP">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>-->
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="Medica">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>MMddyyyy</DATE_FORMAT>-->
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="ModaHealth">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>MM/dd/yyyy</DATE_FORMAT>-->
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+    </Carrier>
+
+
+    <Carrier Id="Luminare">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>MM/dd/yyyy</DATE_FORMAT>-->
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+    </Carrier>
+
+    <Carrier Id="Regence">
+
+	    <INSERT_CLAIM>
+		    <SOURCE_INFO>
+			    <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+		    </SOURCE_INFO>
+
+		    <DEFAULT_VALUES>
+			    <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+		    </DEFAULT_VALUES>
+	    </INSERT_CLAIM>
+
+	</Carrier>
+    
+
+    <Carrier Id="UHC">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>yyyyMMdd</DATE_FORMAT>-->
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+        
+      </INSERT_CLAIM>
+
+    </Carrier>
+    
+
+    <Carrier Id="VSP">
+
+      <INSERT_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <!--<DATE_FORMAT>MMddyyyy</DATE_FORMAT>-->
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <REIMBURSEMENT_TYPE>N</REIMBURSEMENT_TYPE>
+        </DEFAULT_VALUES>
+
+      </INSERT_CLAIM>
+
+    </Carrier>
+    
+    
+  </TPA>
+
+</StateParams>

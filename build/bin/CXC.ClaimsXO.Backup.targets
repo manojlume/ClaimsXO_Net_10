@@ -1,0 +1,222 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+
+  <Target Name="Target_BackupPreBuildDatabase" Condition="$(BackupDatabase) == 'true' ">
+
+    <CallTarget Targets="Target_BackupPreBuildDatabaseForSqlServer2008Version" Condition="$(SqlServerVersionOnBuildBox) == '2008' "/>
+    <CallTarget Targets="Target_BackupPreBuildDatabaseForSqlServer2012Version" Condition="$(SqlServerVersionOnBuildBox) == '2012' "/>
+    <CallTarget Targets="Target_BackupPreBuildDatabaseForSqlServer2014Version" Condition="$(SqlServerVersionOnBuildBox) == '2014' "/>
+
+  </Target>
+
+
+  <Target Name="Target_BackupPreBuildDatabaseForSqlServer2008Version">
+
+    <MSBuild.ExtensionPack.Sql2008.Database
+      TaskAction="Backup"
+      DatabaseItem="$(DecryptSqlApplicationDatabaseName)"
+      MachineName="$(DecryptSqlServerName)"
+      UserName="$(DecryptSqlServerUserName)"
+      UserPassword="$(DecryptSqlServerPassword)"
+      DataFilePath="$(BackupPreBuildDatabaseFile)" />
+
+
+    <MSBuild.ExtensionPack.Sql2008.Database
+      TaskAction="Backup"
+      DatabaseItem="$(DecryptSqlApplicationDbExtractDatabaseName)"
+      MachineName="$(DecryptSqlServerName)"
+      UserName="$(DecryptSqlServerUserName)"
+      UserPassword="$(DecryptSqlServerPassword)"
+      DataFilePath="$(BackupPreBuildDatabaseFileForSubstantiationDbExract)" Condition="$(BuildSubstantiationDbExtractSolution) == 'true'" />
+
+
+    <Message Text="Database backup has sucessfully completed at this location: $(BackupDirForDatabase)"></Message>
+
+  </Target>
+
+
+  <Target Name="Target_BackupPreBuildDatabaseForSqlServer2012Version">
+
+    <MSBuild.ExtensionPack.Sql2012.Database
+      TaskAction="Backup"
+      DatabaseItem="$(DecryptSqlApplicationDatabaseName)"
+      MachineName="$(DecryptSqlServerName)"
+      UserName="$(DecryptSqlServerUserName)"
+      UserPassword="$(DecryptSqlServerPassword)"
+      DataFilePath="$(BackupPreBuildDatabaseFile)" />
+    
+    <MSBuild.ExtensionPack.Sql2012.Database
+      TaskAction="Backup"
+      DatabaseItem="$(DecryptSqlApplicationDbExtractDatabaseName)"
+      MachineName="$(DecryptSqlServerName)"
+      UserName="$(DecryptSqlServerUserName)"
+      UserPassword="$(DecryptSqlServerPassword)"
+      DataFilePath="$(BackupPreBuildDatabaseFileForSubstantiationDbExract)" Condition="$(BuildSubstantiationDbExtractSolution) == 'true' " />
+
+
+    <Message Text="Database backup has sucessfully completed at this location: $(BackupDirForDatabase)"></Message>
+
+
+  </Target>
+
+
+  <Target Name="Target_BackupPreBuildDatabaseForSqlServer2014Version">
+
+    <MSBuild.ExtensionPack.Sql2014.Database
+      TaskAction="Backup"
+      DatabaseItem="$(DecryptSqlApplicationDatabaseName)"
+      MachineName="$(DecryptSqlServerName)"
+      UserName="$(DecryptSqlServerUserName)"
+      UserPassword="$(DecryptSqlServerPassword)"
+      DataFilePath="$(BackupPreBuildDatabaseFile)" />
+
+    
+    <MSBuild.ExtensionPack.Sql2014.Database
+      TaskAction="Backup"
+      DatabaseItem="$(DecryptSqlApplicationDbExtractDatabaseName)"
+      MachineName="$(DecryptSqlServerName)"
+      UserName="$(DecryptSqlServerUserName)"
+      UserPassword="$(DecryptSqlServerPassword)"
+      DataFilePath="$(BackupPreBuildDatabaseFileForSubstantiationDbExract)" Condition="$(BuildSubstantiationDbExtractSolution) == 'true'" />
+
+    <Message Text="Database backup has sucessfully completed at this location: $(BackupDirForDatabase)"></Message>
+
+  </Target>
+
+
+  <Target Name="Target_BackupPreBuildDbDeployDatabase" Condition="$(BackupDbDeployDatabase) == 'true' ">
+
+    <CallTarget Targets="Target_BackupPreBuildDbDeployDatabaseForSqlServer2008Version" Condition="$(SqlServerVersionOnBuildBox) == '2008' "/>
+    <CallTarget Targets="Target_BackupPreBuildDbDeployDatabaseForSqlServer2012Version" Condition="$(SqlServerVersionOnBuildBox) == '2012' "/>
+    <CallTarget Targets="Target_BackupPreBuildDbDeployDatabaseForSqlServer2014Version" Condition="$(SqlServerVersionOnBuildBox) == '2014' "/>
+
+  </Target>
+
+  <Target Name="Target_BackupPreBuildDbDeployDatabaseForSqlServer2008Version">
+
+    <MSBuild.ExtensionPack.Sql2008.Database
+      TaskAction="Backup"
+      DatabaseItem="$(DecryptDbDeployDatabaseName)"
+      MachineName="$(DecryptSqlServerName)"
+      UserName="$(DecryptSqlServerUserName)"
+      UserPassword="$(DecryptSqlServerPassword)"
+      DataFilePath="$(BackupDbDeployDatabaseFilePreBuild)" />
+    <Message Text="DbDeploy Database backup has sucessfully completed at this location: $(BackupDirForDatabase)"></Message>
+
+  </Target>
+
+  <Target Name="Target_BackupPreBuildDbDeployDatabaseForSqlServer2012Version">
+
+    <MSBuild.ExtensionPack.Sql2012.Database
+      TaskAction="Backup"
+      DatabaseItem="$(DecryptDbDeployDatabaseName)"
+      MachineName="$(DecryptSqlServerName)"
+      UserName="$(DecryptSqlServerUserName)"
+      UserPassword="$(DecryptSqlServerPassword)"
+      DataFilePath="$(BackupDbDeployDatabaseFilePreBuild)" />
+    <Message Text="DbDeploy Database backup has sucessfully completed at this location: $(BackupDirForDatabase)"></Message>
+
+  </Target>
+
+  <Target Name="Target_BackupPreBuildDbDeployDatabaseForSqlServer2014Version">
+
+    <MSBuild.ExtensionPack.Sql2014.Database
+      TaskAction="Backup"
+      DatabaseItem="$(DecryptDbDeployDatabaseName)"
+      MachineName="$(DecryptSqlServerName)"
+      UserName="$(DecryptSqlServerUserName)"
+      UserPassword="$(DecryptSqlServerPassword)"
+      DataFilePath="$(BackupDbDeployDatabaseFilePreBuild)" />
+    <Message Text="DbDeploy Database backup has sucessfully completed at this location: $(BackupDirForDatabase)"></Message>
+
+  </Target>
+
+
+  <Target Name="Target_BackupPreBuildSource" Condition="$(BackupSourceCode) == 'true'">
+
+    <!-- Create a zip file based on the FilesToZip collection -->
+    <MSBuild.ExtensionPack.Compression.Zip
+      TaskAction="Create"
+      CompressPath="$(RootDirForSourceCode)"
+      ZipFileName="$(BackupPreBuildSourceFile)"/>
+    <Message Text="Source code backup has sucessfully completed at this location: $(BackupPreBuildSourceFile)"></Message>
+
+  </Target>
+
+
+  <Target Name="Target_BackupPostBuildDeployment">
+
+    <!-- Create a zip file based on the FilesToZip collection -->
+    <MSBuild.ExtensionPack.Compression.Zip
+      TaskAction="Create"
+      CompressPath="$(DeploymentDir)"
+      ZipFileName="$(BackupPostBuildDeploymentFile)"/>
+
+    <Message Text="Build backup has sucessfully completed at this location: $(BackupPostBuildDeploymentFile)"></Message>
+
+  </Target>
+
+  
+  <Target Name="Target_BackupPostBuildDeploymentForDbExtract" Condition="$(BuildSubstantiationDbExtractSolution) == 'true'">
+
+    <CreateProperty Value="$(DeploymentDirForSubstantiationDbExtract)" Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForHQYSubstantiationDbExtract)" Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForClaritySubstantiationDbExtract)" Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForGDISubstantiationDbExtract)" Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForHQYV5SubstantiationDbExtract)" Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtract"/>
+    </CreateProperty>
+    
+    <MSBuild.ExtensionPack.Compression.Zip
+      TaskAction="Create"
+      CompressPath="$(DeploymentDirForDbExtract)"
+      ZipFileName="$(BackupPostBuildDeploymentFileForSubstantiationDbExtract)" />
+
+    <Message Text="Build backup has successfully completed at this location: $(BackupPostBuildDeploymentFileForDbExtract)"></Message>
+
+    <Message Text="Backup of post build deployment data extract has sucessfully completed at this location: $(BackupPostBuildDeploymentFileForDbExtract)"></Message>
+    
+  </Target>
+
+
+  <Target Name="Target_BackupPreBuildDestination"  Condition="$(BackupPreBuildDestination) == 'true' ">
+
+    <MSBuild.ExtensionPack.Compression.Zip
+      TaskAction="Create"
+      CompressPath="$(DestinationDir)"
+      ZipFileName="$(BackupPreBuildDestinationFile)"/>
+
+
+    <Message Text="Backup of pre-build destination has successfully completed at this location: $(BackupPreBuildDestinationFile)"></Message>
+
+    <CallTarget Targets="Target_BackupPreBuildDestinationForDbExtract"></CallTarget>
+    
+    
+  </Target>
+
+
+
+  <Target Name="Target_BackupPreBuildDestinationForDbExtract" Condition="$(BuildDbExtract) == 'true' ">
+
+    <MSBuild.ExtensionPack.Compression.Zip
+      TaskAction="Create"
+      CompressPath="$(DestinationDirForSubstantiationDbExtract)"
+      ZipFileName="$(BackupPreBuildDestinationFileForSubstantiationDbExtract)"  />
+
+    <Message Text="Backup of pre-build destination for data extract has successfully completed at this location: $(BackupPreBuildDestinationFile)"></Message>
+
+  </Target>
+  
+
+</Project>

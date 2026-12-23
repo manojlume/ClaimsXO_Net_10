@@ -1,0 +1,209 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Executors>
+
+
+
+	<TPA Id="GDI">
+
+		<Carrier Id="Default">
+			<State>
+				<VALIDATE_CLIENT>CXC.GDI.StateExecutor.Implementation.ValidateClientState, CXCGDI.dll</VALIDATE_CLIENT>
+				<Update_PreValidateClaim>CXC.GDI.StateExecutor.Implementation.UpdatePreValidateState, CXCGDI.dll</Update_PreValidateClaim>
+				<Validate_Claim>CXC.GDI.StateExecutor.Implementation.ValidateClaimState, CXCGDI.dll</Validate_Claim>
+
+				<CHECK_EXPENSECOVERAGE>CXC.GDI.StateExecutor.Implementation.PerformExpenseBasedCoverageCheck, CXCGDI.dll</CHECK_EXPENSECOVERAGE>
+
+
+				<UPDATECLAIM_POSTAGG>CXC.GDI.StateExecutor.Implementation.UpdateClaimPostAggregateState, CXCGDI.dll</UPDATECLAIM_POSTAGG>
+				<UPDATE_CLAIM_FOR_PROVIDER_DISCOUNT>CXC.GDI.StateExecutor.Implementation.UpdateClaimForProviderDiscountState, CXCGDI.dll</UPDATE_CLAIM_FOR_PROVIDER_DISCOUNT>
+				<GEN_LH1_CLAIM>CXC.GDI.StateExecutor.Implementation.GenerateLH1ClaimState, CXCGDI.dll</GEN_LH1_CLAIM>
+				<GEN_LH1_CLAIM_REPROCESS>CXC.GDI.StateExecutor.Implementation.GenerateLH1ClaimState, CXCGDI.dll</GEN_LH1_CLAIM_REPROCESS>
+				<GEN_ALG_CLAIM>CXC.GDI.StateExecutor.Implementation.GenerateALGClaimState, CXCGDI.dll</GEN_ALG_CLAIM>
+				<GEN_ALG_CLAIM_REPROCESS>CXC.GDI.StateExecutor.Implementation.GenerateALGClaimState, CXCGDI.dll</GEN_ALG_CLAIM_REPROCESS>
+
+				<GEN_MANUALCLAIM>CXC.GDI.StateExecutor.Implementation.GenerateManualClaimState, CXCGDI.dll</GEN_MANUALCLAIM>
+				<GEN_MANUALCLAIM_REPROCESS>CXC.GDI.StateExecutor.Implementation.GenerateManualClaimState, CXCGDI.dll</GEN_MANUALCLAIM_REPROCESS>
+				<GEN_MANUALPATIENT>CXC.GDI.StateExecutor.Implementation.GenerateManualPatientState, CXCGDI.dll</GEN_MANUALPATIENT>
+				<GEN_MANUALPATIENT_REPROCESS>CXC.GDI.StateExecutor.Implementation.GenerateManualPatientState, CXCGDI.dll</GEN_MANUALPATIENT_REPROCESS>
+				<UPDATE_MISSING_SSN_FOR_INVPART>CXC.GDI.StateExecutor.Implementation.UpdateMissingSSNForInvPartClaimsState, CXCGDI.dll</UPDATE_MISSING_SSN_FOR_INVPART>
+				<GEN_MANUALEMPLOYEE_WITH_NAME_MATCH>CXC.GDI.StateExecutor.Implementation.GenerateManualEmployeeWithNameMatchState, CXCGDI.dll</GEN_MANUALEMPLOYEE_WITH_NAME_MATCH>
+				<INSERT_REGENERATION_FILTER>CXC.GDI.StateExecutor.Implementation.InsertRegenerationFilterState, CXCGDI.dll</INSERT_REGENERATION_FILTER>
+				<INSERT_ELIGIBILITY_FILTER>CXC.GDI.StateExecutor.Implementation.InsertEligibilityFilterState, CXCGDI.dll</INSERT_ELIGIBILITY_FILTER>
+				<INSERT_NONPARTICIPANT_FILTER>CXC.GDI.StateExecutor.Implementation.InsertNonParticipantFilterState, CXCGDI.dll</INSERT_NONPARTICIPANT_FILTER>
+				<INSERT_RESET_FILTER>CXC.GDI.StateExecutor.Implementation.InsertResetFilterState, CXCGDI.dll</INSERT_RESET_FILTER>
+				<PREPARE_FOR_CLAIMREPROC>CXC.GDI.StateExecutor.Implementation.PrepareForClaimReProcState, CXCGDI.dll</PREPARE_FOR_CLAIMREPROC>
+				<GEN_PREPARE_CLAIM_FOR_REGEN>CXC.GDI.StateExecutor.Implementation.PrepareToRegenerateLH1ClaimState, CXCGDI.dll</GEN_PREPARE_CLAIM_FOR_REGEN>
+				<GEN_LH1_CLAIM_REGEN>CXC.GDI.StateExecutor.Implementation.GenerateLH1ClaimState, CXCGDI.dll</GEN_LH1_CLAIM_REGEN>
+				<METRIC_UPDATE>CXCCore.StateExecutor.Implementation.UpdateMetricState, CXCCore.dll</METRIC_UPDATE>
+				<CXCAUDIT_REGEN>CXCCore.StateExecutor.Implementation.AuditState, CXCCore.dll</CXCAUDIT_REGEN>
+
+
+			</State>
+		</Carrier>
+
+
+		<Carrier Id="Aetna">
+			<State>
+				<INSERT_STD_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAetnaWeeklyStdMedicalClaimState, CXCGDI.dll</INSERT_STD_MEDICAL_CLAIM>
+				<INSERT_STD_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAetnaWeeklyStdPharmaClaimState, CXCGDI.dll</INSERT_STD_PHARMA_CLAIM>
+				<UPDATE_POSTVALIDATE>CXC.GDI.StateExecutor.Implementation.UpdatePostValidateAetnaWeeklyClaim, CXCGDI.dll</UPDATE_POSTVALIDATE>
+			</State>
+		</Carrier>
+
+
+		<Carrier Id="Allways">
+			<State>
+				<INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAllwaysMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+				<INSERT_BEHAVIORAL_HEALTH_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertClaimState, CXCGDI.dll</INSERT_BEHAVIORAL_HEALTH_CLAIM>
+				<INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAllwaysPharmaClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+			</State>
+		</Carrier>
+
+
+		<Carrier Id="Anthem">
+			<State>
+				<INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAnthemNHClaimState, CXCGDI.dll</INSERT_CLAIM>
+			</State>
+		</Carrier>
+
+
+		<Carrier Id="AnthemMEABT">
+			<State>
+				<INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAnthemWithSGClaimState, CXCGDI.dll</INSERT_CLAIM>
+			</State>
+		</Carrier>
+
+
+		<Carrier Id="AnthemWithSG">
+			<State>
+				<INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertAnthemWithSGClaimState, CXCGDI.dll</INSERT_CLAIM>
+			</State>
+		</Carrier>
+
+		<Carrier Id="BSNENY">
+			<State>
+				<INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertBSNENYMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+				<INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+			</State>
+		</Carrier>
+
+		<Carrier Id="CHO">
+			<State>
+				<INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertCommunityHealthOptionsClaimState, CXCGDI.dll</INSERT_CLAIM>
+			</State>
+		</Carrier>
+
+
+		<Carrier Id="Cigna">
+			<State>
+				<INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertCignaClaimState, CXCGDI.dll</INSERT_CLAIM>
+				<INSERT_DENTAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertCignaDentalClaimState, CXCGDI.dll</INSERT_DENTAL_CLAIM>
+				<INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertCignaMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+			</State>
+		</Carrier>
+
+
+		<Carrier Id="CtCare">
+			<State>
+				<INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertConnectiCareClaimState, CXCGDI.dll</INSERT_CLAIM>
+				<INSERT_FACETS_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertFacetsCtCareClaimState, CXCGDI.dll</INSERT_FACETS_CLAIM>
+			</State>
+		</Carrier>
+
+		<Carrier Id="Fallon">
+			<State>
+				<INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertFallonHealthClaimState, CXCGDI.dll</INSERT_CLAIM>
+			</State>
+		</Carrier>
+
+		<Carrier Id="HealthPlans">
+			<State>
+				<INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertHealthPlansClaimState, CXCGDI.dll</INSERT_CLAIM>
+			</State>
+		</Carrier>
+
+		<Carrier Id="HNE">
+			<State>
+				<INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertHNEClaimState, CXCGDI.dll</INSERT_CLAIM>
+			</State>
+		</Carrier>
+
+
+		<Carrier Id="HPHC">
+			<State>
+				<INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertHPMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+				<INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+
+				<Update_HPPharmaClaim>CXC.GDI.StateExecutor.Implementation.UpdateHPPharmaClaimState, CXCGDI.dll</Update_HPPharmaClaim>
+
+				<GEN_AGGREPORT>CXC.GDI.StateExecutor.Implementation.GenerateAggReportState, CXCGDI.dll</GEN_AGGREPORT>
+				<GEN_AGGREPORT_REPROCESS>CXC.GDI.StateExecutor.Implementation.GenerateAggReportState, CXCGDI.dll</GEN_AGGREPORT_REPROCESS>
+
+			</State>
+
+		</Carrier>
+
+
+		<Carrier Id="MMS">
+			<State>
+				<INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertClaimState, CXCGDI.dll</INSERT_CLAIM>
+			</State>
+		</Carrier>
+
+		<Carrier Id="MVP">
+			<State>
+				<INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertMVPMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+				<INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertMVPPharmaClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+			</State>
+		</Carrier>
+
+
+		<Carrier Id="PatAdv">
+			<State>
+				<INSERT_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertPatientAdvocateClaimState, CXCGDI.dll</INSERT_CLAIM>
+				<INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertPatientAdvocatePharmaClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+			</State>
+		</Carrier>
+
+
+		<Carrier Id="Tufts">
+			<State>
+				<INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertTuftsMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+				<INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertTuftsPharmaClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+				<INSERT_TEMP_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertLRGHMedicalClaimState, CXCGDI.dll</INSERT_TEMP_MEDICAL_CLAIM>
+				<SEND_PAYMENT_NOTIFICATION>CXC.GDI.StateExecutor.Implementation.SendPaymentNotificationState, CXCGDI.dll</SEND_PAYMENT_NOTIFICATION>
+				<CancelAdjClaim_PostAgg>CXC.GDI.StateExecutor.Implementation.CancelAdjClaimPostAggregateState, CXCGDI.dll</CancelAdjClaim_PostAgg>
+			</State>
+		</Carrier>
+
+		<Carrier Id="UB">
+			<State>
+				<INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertUltraBenefitsMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+			</State>
+		</Carrier>
+
+		<Carrier Id="UHC">
+			<State>
+				<INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertUHCMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+				<!--<INSERT_MEDICAL_CDD_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertUHCCDDMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CDD_CLAIM>-->
+				<INSERT_PHARMA_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertUHCPharmaClaimState, CXCGDI.dll</INSERT_PHARMA_CLAIM>
+				<!--<INSERT_PHARMA_CDD_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertUHCCDDPharmaClaimState, CXCGDI.dll</INSERT_PHARMA_CDD_CLAIM>-->
+				<UPDATE_POSTVALIDATE>CXC.GDI.StateExecutor.Implementation.UpdatePostValidateUHCClaimState, CXCGDI.dll</UPDATE_POSTVALIDATE>
+			</State>
+		</Carrier>
+
+		<Carrier Id="Valence">
+			<State>
+				<INSERT_MEDICAL_CLAIM>CXC.GDI.StateExecutor.Implementation.InsertValenceMedicalClaimState, CXCGDI.dll</INSERT_MEDICAL_CLAIM>
+			</State>
+		</Carrier>
+
+
+
+
+
+	</TPA>
+
+
+
+</Executors>

@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Executors>
+ 
+	<TPA Id="HSAB">
+
+		<Carrier Id="Default">
+			<State>
+				<INSERT_ELIGIBILITY_FILTER>CXC.HSABank.StateExecutor.Implementation.InsertEligibilityFilterState, CXCHSABank.dll</INSERT_ELIGIBILITY_FILTER>
+				<VALIDATE_CLAIM>CXC.HSABank.StateExecutor.Implementation.ValidateClaimState, CXCHSABank.dll</VALIDATE_CLAIM>
+				<UPDATE_POSTVALIDATE_CLAIM>CXC.HSABank.StateExecutor.Implementation.PostValidateClaimState, CXCHSABank.dll</UPDATE_POSTVALIDATE_CLAIM>
+				<GEN_LH1_CLAIM>CXC.HSABank.StateExecutor.Implementation.GenerateWexClaimsImportState, CXCHSABank.dll</GEN_LH1_CLAIM>
+				<CXCAUDIT>CXCCore.StateExecutor.Implementation.AuditState, CXCCore.dll</CXCAUDIT>
+				<METRIC_UPDATE>CXC.HSABank.StateExecutor.Implementation.UpdateMetricState, CXCHSABank.dll</METRIC_UPDATE>
+				
+				<PREPARE_TO_REPROCESS_CLAIM>CXCCore.StateExecutor.Implementation.PrepareToReprocessClaimState, CXCCore.dll</PREPARE_TO_REPROCESS_CLAIM>
+				<GEN_LH1_CLAIM_REPROCESS>CXC.HSABank.StateExecutor.Implementation.GenerateWexClaimsImportState, CXCHSABank.dll</GEN_LH1_CLAIM_REPROCESS>
+				<GEN_TRIGGER_FILE>CXC.HSABank.StateExecutor.Implementation.GenerateTriggerFileState, CXCHSABank.dll</GEN_TRIGGER_FILE>
+				<CXCAUDIT_REPROCESS>CXCCore.StateExecutor.Implementation.AuditState, CXCCore.dll</CXCAUDIT_REPROCESS>
+			</State>
+		</Carrier>
+
+    <Carrier Id="Aetna">
+      <State>
+        <INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertAetnaClaimState, CXCHSABank.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+	<Carrier Id="Ameritas">
+		<State>
+			<INSERT_DENTAL_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertClaimState, CXCHSABank.dll</INSERT_DENTAL_CLAIM>
+		</State>
+	</Carrier>
+
+    <Carrier Id="AnthemDecare">
+      <State>
+        <INSERT_DENTAL_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertClaimState, CXCHSABank.dll</INSERT_DENTAL_CLAIM>
+      </State>
+    </Carrier>
+
+	<Carrier Id="Anthem">
+		<State>
+			<INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertAnthemVisionClaimState, CXCHSABank.dll</INSERT_CLAIM>
+		</State>
+	</Carrier>		
+
+	<Carrier Id="BCBSKC">
+		<State>
+			<INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertBCBSKCMedicalClaimState, CXCHSABank.dll</INSERT_CLAIM>
+		</State>
+	</Carrier>
+
+	<Carrier Id="BCBSMN">
+	  <State>
+		<INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertBCBSMNMedicalClaimState, CXCHSABank.dll</INSERT_CLAIM>
+	  </State>
+	</Carrier>
+
+	<Carrier Id="BCBSSC">
+	  <State>
+		<INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertBCBSSCMedicalClaimState, CXCHSABank.dll</INSERT_CLAIM>
+	  </State>
+	</Carrier>
+
+	<Carrier Id="BCBSRI">
+	  <State>
+		<INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertBCBSRIMedicalClaimState, CXCHSABank.dll</INSERT_CLAIM>
+	  </State>
+	</Carrier>
+
+		<Carrier Id="CollHlth">
+			<State>
+				<INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertCollectiveHealthClaimState, CXCHSABank.dll</INSERT_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertCollectiveHealthPharmaClaimState, CXCHSABank.dll</INSERT_PHARMA_CLAIM>
+			</State>
+		</Carrier>
+
+    <Carrier Id="CareFirst">
+      <State>
+        <INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertCareFirstMedicalClaimState, CXCHSABank.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+    <Carrier Id="Cigna">
+      <State>
+        <INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertCignaClaimState, CXCHSABank.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+	<Carrier Id="DeltaDental">
+		<State>
+			<INSERT_DENTAL_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertDeltaDentalClaimState, CXCHSABank.dll</INSERT_DENTAL_CLAIM>
+		</State>
+	</Carrier>
+
+	<Carrier Id="DeltaDentalKS">
+		<State>
+			<INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertDeltaDentalKSClaimState, CXCHSABank.dll</INSERT_CLAIM>
+		</State>
+	</Carrier>
+		
+	<Carrier Id="DeltaDentalMA">
+		<State>
+			<INSERT_DENTAL_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertDeltaDentalMAClaimState, CXCHSABank.dll</INSERT_DENTAL_CLAIM>
+		</State>
+	</Carrier>
+
+    <Carrier Id="DeltaDentalMI">
+      <State>
+        <INSERT_DENTAL_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertDeltaDentalMIClaimState, CXCHSABank.dll</INSERT_DENTAL_CLAIM>
+      </State>
+    </Carrier>
+    
+    <Carrier Id="DeltaDentalVA">
+      <State>
+        <INSERT_DENTAL_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertDeltaDentalVAClaimState, CXCHSABank.dll</INSERT_DENTAL_CLAIM>
+      </State>
+    </Carrier>
+
+    <Carrier Id="DeltaDentalCA">
+      <State>
+        <INSERT_DENTAL_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertDeltaDentalCAClaimState, CXCHSABank.dll</INSERT_DENTAL_CLAIM>
+      </State>
+    </Carrier>
+
+    <Carrier Id="DeltaDentalMN">
+      <State>
+        <INSERT_DENTAL_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertDeltaDentalMNClaimState, CXCHSABank.dll</INSERT_DENTAL_CLAIM>
+      </State>
+    </Carrier>
+
+    <Carrier Id="DeltaDentalIL">
+      <State>
+        <INSERT_DENTAL_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertClaimState, CXCHSABank.dll</INSERT_DENTAL_CLAIM>            
+      </State>
+    </Carrier>
+
+    <Carrier Id="EYEMED">
+      <State>
+        <INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertClaimState, CXCHSABank.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+	<Carrier Id="HBCBCBSNJ">
+		<State>
+			<INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertHorizonBCBSNJMedicalClaimState, CXCHSABank.dll</INSERT_CLAIM>
+		</State>
+	</Carrier>
+
+
+
+		<Carrier Id="KP">
+      <State>
+        <INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertKaiserClaimState, CXCHSABank.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+    <Carrier Id="Medica">
+      <State>
+        <INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertMedicaClaimState, CXCHSABank.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+    <Carrier Id="ModaHealth">
+      <State>
+        <INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertModaHealthClaimState, CXCHSABank.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+    <Carrier Id="Luminare">
+      <State>
+        <INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertLuminareClaimState, CXCHSABank.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+		
+    <Carrier Id="Regence">
+      <State>
+        <INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertClaimState, CXCHSABank.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+    
+    <Carrier Id="UHC">
+      <State>
+        <INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertUHCMedicalClaimState, CXCHSABank.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+    <Carrier Id="VSP">
+      <State>
+        <INSERT_CLAIM>CXC.HSABank.StateExecutor.Implementation.InsertClaimState, CXCHSABank.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+
+  </TPA>
+ 
+</Executors>

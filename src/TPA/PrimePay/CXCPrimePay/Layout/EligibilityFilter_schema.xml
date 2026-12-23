@@ -1,0 +1,40 @@
+<Table Name="Eligibility " FileFormat="Delimited" Delimiter="|" HasHeaderRow="true" noOfTopDataRowsToSkip ="1">
+
+  <Field Name="tpa_id" DataType="String" Quoted="false"  />
+  <Field Name="empr_name" DataType="String" Quoted="false"  />
+  <Field Name="plan_id" DataType="String" Quoted="false"  />
+  <Field Name="plan_yr_start_dte" DataType="String" Quoted="false"  />
+  <Field Name="plan_yr_end_dte" DataType="String" Quoted="false"  />
+  <Field Name="plan_run_out_dte" DataType="String" Quoted="false"  />
+  <Field Name="acct_type_cde" DataType="String" Quoted="false"  />
+  <Field Name="last_name" DataType="String" Quoted="false"  />
+  <Field Name="first_name" DataType="String" Quoted="false"  />
+  <Field Name="empe_id" DataType="String" Quoted="false"  />
+  <Field Name="empr_id" DataType="String" Quoted="false"  />
+  <Field Name="sc_id" DataType="String" Quoted="false"  />
+  <Field Name="sc_name" DataType="String" Quoted="false"  />
+  <Field Name="sc_cde" DataType="String" Quoted="false"  />
+  <Field Name="sc_cde_desc" DataType="String" Quoted="false"  />
+  <Field Name="empe_ssn" DataType="String" Quoted="false"  />
+  <Field Name="dep_id" DataType="String" Quoted="false"  />
+  <Field Name="dep_ssn" DataType="String" Quoted="false"  />
+  <Field Name="dep_first_name" DataType="String" Quoted="false"  />
+  <Field Name="dep_last_name" DataType="String" Quoted="false"  />
+  <Field Name="provider_pay" DataType="String" Quoted="false"  />
+  <Field Name="coverage_tier_id" DataType="String" Quoted="false"  />
+  <Field Name="coverage_tier_desc" DataType="String" Quoted="false"  />
+  <Field Name="ee_claims_crossover" DataType="String" Quoted="false"  />
+  <Field Name="user_defined_field" DataType="String" Quoted="false"  />
+  
+</Table>
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,210 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>CXC.HSABank</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+	<OutputPath></OutputPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	<EnableDefaultItems>false</EnableDefaultItems>
+	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+	<GenerateDependencyFile>true</GenerateDependencyFile>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CXCCore">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCCore.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCDataAccess">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCFileWriter">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCFileWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCNotifier">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCNotifier.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCSecurity">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCSecurity.dll</HintPath>
+    </Reference>
+    <Reference Include="FileParser">
+      <HintPath>..\..\..\lib\thirdparty\FileParser.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Scripts\**" />
+    <EmbeddedResource Remove="Scripts\**" />
+    <None Remove="Scripts\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+	<Compile Include="HSABank_Constants.cs" />
+	<Compile Include="StateExecutor\Implementation\GenerateTriggerFileState.cs" />
+	<Compile Include="StateExecutor\Implementation\GenerateWexClaimsImportState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertAnthemVisionClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertBCBSMNMedicalClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertBCBSSCMedicalClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertBCBSRIMedicalClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertCareFirstMedicalClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertCollectiveHealthPharmaClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertCignaClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertDeltaDentalClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertDeltaDentalKSClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertDeltaDentalMAClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertDeltaDentalMIClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertDeltaDentalMNClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertDeltaDentalCAClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertHorizonBCBSNJMedicalClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertKaiserClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertBCBSKCMedicalClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertModaHealthClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertMedicaClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertLuminareClaimState.cs" />																			
+	<Compile Include="StateExecutor\Implementation\InsertUHCMedicalClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertCollectiveHealthClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertAetnaClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertDeltaDentalVAClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertEligibilityFilterState.cs" />
+	<Compile Include="StateExecutor\Implementation\PostValidateClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\UpdateMetricState.cs" />
+	<Compile Include="StateExecutor\Implementation\ValidateClaimState.cs" />	
+	<Compile Include="Utility\HSABank_SQLSource.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\Executors.xml" />
+    <Content Include="Config\StateParams.xml" />
+    <Content Include="Config\AlertParams.xml" />
+    <Content Include="Layout\Anthem_Vision_schema.xml" />
+    <Content Include="Layout\BCBSKC_Medical_schema.xml" />
+    <Content Include="Layout\BCBSMN_Medical_schema.xml" />
+    <Content Include="Layout\Ameritas_Dental_schema.xml" />
+    <Content Include="Layout\BCBSSC_Medical_schema.xml" />
+    <Content Include="Layout\BCBSRI_Medical_schema.xml" />
+    <Content Include="Layout\Regence_Medical_Schema.xml" />
+    <Content Include="Layout\DeltaDentalIL_schema.xml" />
+    <Content Include="Layout\DeltaDentalKS_schema.xml" />
+    <Content Include="Layout\DeltaDentalMA_schema.xml" />
+    <Content Include="Layout\DeltaDental_schema.xml" />
+    <Content Include="Layout\HorizonBCBSNJ_Medical_schema.xml" />
+    <Content Include="Layout\Cigna_Dental_schema.xml" />
+    <Content Include="Layout\DeltaDentalMI_schema.xml" />
+    <Content Include="Layout\AnthemDecare_Dental_schema.xml" />
+    <Content Include="Layout\Cigna_Medical_schema.xml" />
+    <Content Include="Layout\CareFirst_Medical_schema.xml" />
+    <Content Include="Layout\CollectiveHealthPharmaClaimLineRecord_schema.xml" />
+    <Content Include="Layout\CollectiveHealthPharmaClaimRecord_schema.xml" />
+    <Content Include="Layout\DeltaDentalMN_schema.xml" />
+    <Content Include="Layout\DeltaDentalCA_schema.xml" />
+    <Content Include="Layout\EyeMed_Vision_schema.xml" />
+    <Content Include="Layout\Kaiser_Medical_schema.xml" />
+    <Content Include="Layout\ModaHealth_schema.xml" />
+    <Content Include="Layout\Medica_schema.xml" />
+	<Content Include="Layout\Luminare_schema.xml" />
+	<Content Include="Layout\TriggerFile_Schema.xml" />												 
+    <Content Include="Layout\VSP_Vision_schema.xml" />
+    <Content Include="Layout\CollectiveHealthClaimLineRecord_schema.xml" />
+    <Content Include="Layout\CollectiveHealthClaimRecord_schema.xml" />
+    <Content Include="Layout\AetnaWeekly_Medical_Dental_schema.xml" />
+    <Content Include="Layout\UHC_Medical_schema.xml" />
+    <Content Include="Layout\DeltaDentalVA_schema.xml" />
+	<Content Include="Layout\EligibilityFilter_schema.xml" />
+    <Content Include="Sqls\Meta.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Build\MetaChanges\1.Ticket_66949.sql" />
+    <None Include="Build\MetaChanges\10.Ticket_70973.sql" />
+    <None Include="Build\MetaChanges\11.Ticket_70558.sql" />
+    <None Include="Build\MetaChanges\12.Ticket_70493.sql" />
+    <None Include="Build\MetaChanges\13.Ticket_71194.sql" />
+    <None Include="Build\MetaChanges\14.Ticket_70492.sql" />
+    <None Include="Build\MetaChanges\15.Ticket_75326.sql" />
+    <None Include="Build\MetaChanges\16.Ticket_75324.sql" />
+    <None Include="Build\MetaChanges\17.Ticket_75325.sql" />
+    <None Include="Build\MetaChanges\18.Ticket_70556.sql" />
+    <None Include="Build\MetaChanges\19.Ticket_76706.sql" />
+    <None Include="Build\MetaChanges\2.Ticket_67335.sql" />
+    <None Include="Build\MetaChanges\20.Ticket_76701.sql" />
+    <None Include="Build\MetaChanges\21.Ticket_76717.sql" />
+    <None Include="Build\MetaChanges\22.Ticket_76622.sql" />
+    <None Include="Build\MetaChanges\23.Ticket_71045.sql" />
+    <None Include="Build\MetaChanges\24.Ticket_77261.sql" />
+    <None Include="Build\MetaChanges\25.Ticket_77374.sql" />
+	<None Include="Build\MetaChanges\26.Ticket_77505.sql" />
+	<None Include="Build\MetaChanges\27.Ticket_77682.sql" />
+	<None Include="Build\MetaChanges\28.Ticket_78214.sql" />
+	<None Include="Build\MetaChanges\29.Ticket_81052.sql" />
+    <None Include="Build\MetaChanges\3.Ticket_66951.sql" />
+    <None Include="Build\MetaChanges\30.Ticket_79308.sql" />
+    <None Include="Build\MetaChanges\31.Ticket_80151.sql" />
+	<None Include="Build\MetaChanges\32.Ticket_81424.sql" />
+	<None Include="Build\MetaChanges\33.Ticket_81505.sql" />
+	<None Include="Build\MetaChanges\34.Ticket_81687.sql" />
+	<None Include="Build\MetaChanges\35.Ticket_80152.sql" />
+	<None Include="Build\MetaChanges\36.Ticket_84530.sql" />
+	<None Include="Build\MetaChanges\37.Ticket_85806.sql" />
+	<None Include="Build\MetaChanges\38.Ticket_87043.sql" />
+	<None Include="Build\MetaChanges\39.Ticket_89743.sql" />
+    <None Include="Build\MetaChanges\4.Ticket_66952.sql" />
+	<None Include="Build\MetaChanges\40.Ticket_89909.sql" />
+    <None Include="Build\MetaChanges\41.Ticket_90123.sql" />
+    <None Include="Build\MetaChanges\42.Ticket_90396.sql" />
+    <None Include="Build\MetaChanges\43.Ticket_90869.sql" />
+    <None Include="Build\MetaChanges\44.Ticket_90970.sql" />
+    <None Include="Build\MetaChanges\45.Ticket_90989.sql" />
+    <None Include="Build\MetaChanges\46.Ticket_91345.sql" />
+	<None Include="Build\MetaChanges\47.Ticket_91170.sql" />
+	<None Include="Build\MetaChanges\48.Ticket_9456.sql" />
+	<None Include="Build\MetaChanges\49.Ticket_9457.sql" />
+    <None Include="Build\MetaChanges\5.Ticket_67428.sql" />
+	<None Include="Build\MetaChanges\50.Ticket_9502.sql" />
+    <None Include="Build\MetaChanges\51.Ticket_9507.sql" />
+	<None Include="Build\MetaChanges\52.Ticket_9492.sql" />
+    <None Include="Build\MetaChanges\53.Ticket_9509.sql" />
+	<None Include="Build\MetaChanges\54.Ticket_9512.sql" />
+	<None Include="Build\MetaChanges\55.Ticket_9514.sql" />
+	<None Include="Build\MetaChanges\56.Ticket_9520.sql" />
+	<None Include="Build\MetaChanges\57.Ticket_9525.sql" />
+	<None Include="Build\MetaChanges\58.Ticket_9540.sql" />
+	<None Include="Build\MetaChanges\59.Ticket_9543.sql" />
+    <None Include="Build\MetaChanges\6.Ticket_67430.sql" />
+    <None Include="Build\MetaChanges\60.Ticket_9559.sql" />
+    <None Include="Build\MetaChanges\61.Ticket_9562.sql" />
+	<None Include="Build\MetaChanges\62.Ticket_9565.sql" />
+    <None Include="Build\MetaChanges\63.Ticket_9566.sql" />
+	<None Include="Build\MetaChanges\64.Ticket_9545.sql" />
+    <None Include="Build\MetaChanges\65.Ticket_9570.sql" />
+	<None Include="Build\MetaChanges\66.Ticket_9558.sql" />
+	<None Include="Build\MetaChanges\67.Ticket_9527.sql" />
+	<None Include="Build\MetaChanges\68.Ticket_9544.sql" />
+	<None Include="Build\MetaChanges\69.Ticket_9629.sql" />
+    <None Include="Build\MetaChanges\7.Ticket_70151.sql" />
+	<None Include="Build\MetaChanges\70.Ticket_9648.sql" />
+    <None Include="Build\MetaChanges\71.Ticket_9634.sql" />
+    <None Include="Build\MetaChanges\72.Ticket_9655.sql" />
+    <None Include="Build\MetaChanges\73.Ticket_9516.sql" /> 
+    <None Include="Build\MetaChanges\74.Ticket_9670.sql" /> 
+    <None Include="Build\MetaChanges\75.Ticket_9669.sql" /> 
+    <None Include="Build\MetaChanges\76.Ticket_9675.sql" /> 
+    <None Include="build\metachanges\77.Ticket_9674.sql" />
+    <None Include="Build\MetaChanges\78.Ticket_9700.sql" />
+    <None Include="Build\MetaChanges\8.Ticket_70455.sql" />
+    <None Include="Build\MetaChanges\9.Ticket_70969.sql" />
+  </ItemGroup>
+  <ItemGroup>
+	<!--<PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.8" />-->
+  </ItemGroup>
+ <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="rmdir /S/Q  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HSAB&#xD;&#xA;&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HSAB&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HSAB\config&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HSAB\sqls&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HSAB\layout&#xD;&#xA;exit 0" />
+  </Target>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="copy $(ProjectDir)$(OutDir)CXCHSABank.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\&#xD;&#xA; copy $(ProjectDir)Config\*.xml $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HSAB\config\&#xD;&#xA; copy $(ProjectDir)sqls\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HSAB\sqls\&#xD;&#xA; copy $(ProjectDir)layout\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\HSAB\layout\" />
+  </Target>
+</Project>

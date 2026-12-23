@@ -1,0 +1,15 @@
+<Table Name="Participant" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+  <Field  Name="Reason" />
+  <Field  Name="EmployeeFirstName" />
+  <Field  Name="EmployeeLastName" />
+  <Field  Name="EmployeeSSN" />
+  <Field  Name="ClaimantFirstName" />
+  <Field  Name="ClaimantLastName" />
+  <Field  Name="ClaimantSSN" />
+  <Field  Name="ExtID" />
+  <Field  Name="CompanyName" />
+  <Field  Name="Carrier" />
+ </Table>
+
+
+

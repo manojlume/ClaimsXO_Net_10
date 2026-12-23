@@ -1,0 +1,3 @@
+﻿
+INSERT LifeCycle (CycleId, CycleName, CycleState, CycleStateSeq, CycleEntryPoint, CycleEndPoint, CycleStartTime, CycleEndTime, ContinueOnError, [Pattern],[ConfigFile],[TPAId], [CarrierId],[MapType], [ServiceType], [EIN], [Program]) 
+VALUES ('GDI_ClaimAgg', 'GDI_ClaimAgg', 'CancelAdjClaim_PostAgg', 3, NULL, NULL, CAST(0x0700000000000000 AS Time), CAST(0x07001A7118020000 AS Time), NULL, null, null, 'GDI', 'Tufts', null, null, '17314000', null);

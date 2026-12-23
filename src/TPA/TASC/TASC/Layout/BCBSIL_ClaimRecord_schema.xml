@@ -1,0 +1,32 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false">
+<Field Name="CL-DCN-NUMBER" DataType="String" Quoted="false" Length="17"/>
+<Field Name="CL-DISP-DATE" DataType="String" Quoted="false" Length="8"/>
+<Field Name="CL-TRAN-TYPE" DataType="String" Quoted="false" Length="1"/>
+<Field Name="CL-SEQ-NUMBER" DataType="String" Quoted="false" Length="3"/>
+<Field Name="CL-CLNUM" DataType="String" Quoted="false" Length="6"/>
+<Field Name="CL-MEMBER-SSN" DataType="String" Quoted="false" Length="9"/>
+<Field Name="CL-GROUP-NUMBER" DataType="String" Quoted="false" Length="9"/>
+<Field Name="CL-TRAN-CODE" DataType="String" Quoted="false" Length="1"/>
+<Field Name="CL-STATUS-CODE" DataType="String" Quoted="false" Length="1"/>
+<Field Name="CL-BEG-SER-DATE" DataType="String" Quoted="false" Length="8"/>
+<Field Name="CL-END-SER-DATE" DataType="String" Quoted="false" Length="8"/>
+<Field Name="CL-PATIENTS-SHARE-AMT" DataType="String" Quoted="false" Length="11"/>
+<Field Name="CL-PATIENTS-SHARE-SIGN" DataType="String" Quoted="false" Length="1"/>
+<Field Name="CL-PATIENT-LAST" DataType="String" Quoted="false" Length="15"/>
+<Field Name="CL-PATIENT-FIRST" DataType="String" Quoted="false" Length="10"/>
+<Field Name="CL-MEMBER-LNAME" DataType="String" Quoted="false" Length="20"/>
+<Field Name="CL-MEMBER-FNAME" DataType="String" Quoted="false" Length="10"/>
+<Field Name="CL-PROVIDER-NAME" DataType="String" Quoted="false" Length="20"/>
+<Field Name="CL-PPO-CODE" DataType="String" Quoted="false" Length="1"/>
+<Field Name="CL-CODER" DataType="String" Quoted="false" Length="4"/>
+<Field Name="CL-PROVIDER-TYPE" DataType="String" Quoted="false" Length="1"/>
+<Field Name="CL-FILLER1" DataType="String" Quoted="false" Length="48"/>
+<Field Name="CL-SYSTEM-CODE" DataType="String" Quoted="false" Length="1"/>
+<Field Name="CL-FILLER2" DataType="String" Quoted="false" Length="1"/>
+<Field Name="CL-DIRECTORY" DataType="String" Quoted="false" Length="2"/>
+<Field Name="CL-FILLER3" DataType="String" Quoted="false" Length="1"/>
+<Field Name="CL-DATE-LAST-CHANGED" DataType="String" Quoted="false" Length="8"/>
+<Field Name="CL-EOR" DataType="String" Quoted="false" Length="1"/>
+</Table>
+
+

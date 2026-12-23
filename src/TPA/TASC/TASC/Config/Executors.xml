@@ -1,0 +1,192 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Executors>
+
+  <TPA Id="TASC">
+
+      <Carrier Id="Default">
+        <State>
+          <XOFToDB>CXC.TASC.StateExecutor.Implementation.InsertXOFilterState, CXCTASC.dll</XOFToDB>
+          
+          <Validate_Claim>CXC.TASC.StateExecutor.Implementation.ValidateClaimState, CXCTASC.dll</Validate_Claim>
+          <Update_DentalClaim>CXC.TASC.StateExecutor.Implementation.UpdateDentalClaimState, CXCTASC.dll</Update_DentalClaim>
+          <Update_DeniedClaim>CXC.TASC.StateExecutor.Implementation.UpdateDeniedClaimState, CXCTASC.dll</Update_DeniedClaim>
+          <Reset_NoHistClaim>CXC.TASC.StateExecutor.Implementation.ResetNoHistClaimState, CXCTASC.dll</Reset_NoHistClaim>
+
+          <Gen_Claim>CXC.TASC.StateExecutor.Implementation.GenerateClaimState, CXCTASC.dll</Gen_Claim>
+          <Gen_AdjDenClaim>CXC.TASC.StateExecutor.Implementation.GenerateAdjAndDeniedClaimsState, CXCTASC.dll</Gen_AdjDenClaim>
+          
+          <Gen_ManualClaim>CXC.TASC.StateExecutor.Implementation.GenerateManualClaimState, CXCTASC.dll</Gen_ManualClaim>
+
+          <Agg_DentalClaim>CXC.TASC.StateExecutor.Implementation.AggregateDentalClaimsState, CXCTASC.dll</Agg_DentalClaim>
+          <Agg_Claim>CXC.TASC.StateExecutor.Implementation.AggregateClaimsState, CXCTASC.dll</Agg_Claim>
+      
+          <Gen_BPSClaim>CXC.TASC.StateExecutor.Implementation.GenerateClaimForBPSState, CXCTASC.dll</Gen_BPSClaim>
+          <Gen_DCSClaim>CXC.TASC.StateExecutor.Implementation.GenerateClaimForDCSState, CXCTASC.dll</Gen_DCSClaim>
+          <Gen_LegacyClaim>CXC.TASC.StateExecutor.Implementation.GenerateClaimForLegacyState, CXCTASC.dll</Gen_LegacyClaim>
+        </State>  
+      </Carrier>
+	
+    
+      <Carrier Id="ABCBS">
+        <State>
+          
+          <Gen_XOF>CXC.TASC.StateExecutor.Implementation.GenerateABCBS_XOFilterState, CXCTASC.dll</Gen_XOF>
+
+
+          <INSERT_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertABCBSClaimState, CXCTASC.dll</INSERT_CLAIM>
+          <INSERT_DENTAL_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertABCBSDentalClaimState, CXCTASC.dll</INSERT_DENTAL_CLAIM>
+            
+         
+          <Agg_ClaimWFullHist>CXC.TASC.StateExecutor.Implementation.AggregateClaimsStateWithFullHistory, CXCTASC.dll</Agg_ClaimWFullHist>
+          <Agg_ClaimWPartHist>CXC.TASC.StateExecutor.Implementation.AggregateClaimStateWithPartialHistory, CXCTASC.dll</Agg_ClaimWPartHist>
+
+          <EMAILLOBBA>CXC.TASC.StateExecutor.Implementation.EmailLOBBAState, CXCTASC.dll</EMAILLOBBA>
+        </State>
+      </Carrier>
+
+
+      <Carrier Id="Ameritas">
+        <State>
+
+          <INSERT_DENTAL_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertAmeritasDentalClaimState, CXCTASC.dll</INSERT_DENTAL_CLAIM>
+        </State>
+      </Carrier>
+
+
+      <Carrier Id="AVERA">
+      <State>
+
+        <INSERT_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertAveraClaimState, CXCTASC.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+    
+      <Carrier Id="BCBSIL">
+      <State>
+        <GEN_XOF>CXC.TASC.StateExecutor.Implementation.GenerateBCBSIL_XOFilterState, CXCTASC.dll</GEN_XOF>
+        <CLAIMDB>CXC.TASC.StateExecutor.Implementation.InsertBCBSILClaimState, CXCTASC.dll</CLAIMDB>
+      </State>
+    </Carrier>
+    
+    
+      <Carrier Id="BCBSMA">
+        <State>
+          <INSERT_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertBCBSMAClaimState, CXCTASC.dll</INSERT_CLAIM>
+          <INSERT_RECOVERY_CLAIM>CXCCore.StateExecutor.Implementation.InsertClaimState, CXCCore.dll</INSERT_RECOVERY_CLAIM>
+        </State>
+      </Carrier>
+
+
+      <Carrier Id="BCBSMI">
+        <State>
+          <GEN_XOF>CXC.TASC.StateExecutor.Implementation.GenerateBCBSMIXOFilterState, CXCTASC.dll</GEN_XOF>
+          <INSERT_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertBCBSMIClaimState, CXCTASC.dll</INSERT_CLAIM>
+        </State>
+      </Carrier>
+
+
+    <Carrier Id="BCBSTN">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertBCBSTNMedicalClaimState, CXCTASC.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertBCBSTNPharmaClaimState, CXCTASC.dll</INSERT_PHARMA_CLAIM>
+      </State>
+    </Carrier>
+    
+    
+      <Carrier Id="CarolinaCare">
+      <State>
+        <INSERT_CLAIM>CXC.TASC.StateExecutor.Implementation.Insert_MMOHClaimState, CXCTASC.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+
+      <Carrier Id="Coventry">
+        <State>
+          <INSERT_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertCoventryClaimState, CXCTASC.dll</INSERT_CLAIM>
+          <Update_CoventryClaim>CXC.TASC.StateExecutor.Implementation.UpdateCoventryClaimState, CXCTASC.dll</Update_CoventryClaim>
+        </State>
+      </Carrier>
+
+
+      <Carrier Id="CoxHealth">
+      <State>
+        <INSERT_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertCoxHealthMedicalClaimState, CXCTASC.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+
+      <Carrier Id="GHlthCoop">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertGHlthCoopClaimState, CXCTASC.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertGHlthCoopClaimState, CXCTASC.dll</INSERT_PHARMA_CLAIM>
+      </State>
+    </Carrier>
+
+    
+      <Carrier Id="HlthPlus">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertHealthPlusMedicalClaimState, CXCTASC.dll</INSERT_MEDICAL_CLAIM>
+      </State>
+    </Carrier>
+    
+    
+      <Carrier Id="HPHC">
+        <State>
+          <INSERT_MEDICAL_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertHPMedicalClaimState, CXCTASC.dll</INSERT_MEDICAL_CLAIM>
+          <INSERT_PHARMA_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertHPPharmaClaimState, CXCTASC.dll</INSERT_PHARMA_CLAIM>
+
+          <Update_HPPharmaClaim>CXC.TASC.StateExecutor.Implementation.UpdateHPPharmaClaimState, CXCTASC.dll</Update_HPPharmaClaim>
+        </State>
+
+      </Carrier>
+
+
+
+    <Carrier Id="Humana">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertHumanaMedicalClaimState, CXCTASC.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertHumanaPharmaClaimState, CXCTASC.dll</INSERT_PHARMA_CLAIM>
+      </State>
+    </Carrier>
+    
+    
+
+      <Carrier Id="IOWAHS">
+      <State>
+        <INSERT_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertIHSClaimState, CXCTASC.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+
+   
+      <Carrier Id="UHCRV">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertUHCRVClaimState, CXCTASC.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertUHCRVPharmaClaimState, CXCTASC.dll</INSERT_PHARMA_CLAIM>
+      </State>
+    </Carrier>
+    
+
+      <Carrier Id="UMR">
+      <State>
+        <INSERT_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertUMRClaimState, CXCTASC.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+    
+      <Carrier Id="UNITY">
+      <State>
+        <INSERT_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertUnityHealthClaimState, CXCTASC.dll</INSERT_CLAIM>
+      </State>
+    </Carrier>
+
+
+      <Carrier Id="WELLMRK">
+        <State>
+          <INSERT_CLAIM>CXC.TASC.StateExecutor.Implementation.InsertWellmarkClaimState, CXCTASC.dll</INSERT_CLAIM>
+        </State>
+      </Carrier>
+    
+  </TPA>
+
+</Executors>

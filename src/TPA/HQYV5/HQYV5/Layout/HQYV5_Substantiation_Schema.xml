@@ -1,0 +1,6 @@
+﻿<Table Name="Substantiation" FileFormat="Delimited" Delimiter="|" HasHeaderRow="false">
+  <Field Name="TransactionType" DataType="String" Quoted="false"  />
+  <Field Name="ClaimId" DataType="String" Quoted="false"  />
+  <Field Name="transactionId" DataType="String" Quoted="false"  />
+  
+</Table>

@@ -1,0 +1,8 @@
+option batch on
+option confirm off
+open ghc
+get *.txt
+rm *.txt
+get *.csv
+rm *.csv
+exit

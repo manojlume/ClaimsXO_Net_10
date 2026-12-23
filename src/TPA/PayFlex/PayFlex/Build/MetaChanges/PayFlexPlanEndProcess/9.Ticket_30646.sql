@@ -1,0 +1,1 @@
+﻿  INSERT [dbo].[CXCMap]  (MapId, TableColumnName, ColumnName) Values('PayFlexEmployeeClaimBalanceAmtGen','GroupId','TPAEmployerId');

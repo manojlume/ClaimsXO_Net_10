@@ -1,0 +1,32 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="|" HasHeaderRow="false" HasTrailerRow="false" DateFormat="yyyyMMdd">
+
+	<Field Name="RecordType" DataType="String"/>
+	<Field Name="ClaimExternalObjectId" DataType="String"/>
+	<Field Name="OrigSourceId" DataType="String"/>
+	<Field Name="DependentExternalObjectId" DataType="String"/>
+	<Field Name="InsuredExternalObjectId" DataType="String"/>
+	<Field Name="InsuredSSN" DataType="String"/>
+	<Field Name="PatientName_FirstName" DataType="String"/>
+	<Field Name="PatientName_MiddleName" DataType="String"/>
+	<Field Name="PatientName_LastName" DataType="String"/>
+	<Field Name="PatientBirthDate" DataType="DateTime"/>
+	<Field Name="PatientGender" DataType="String"/>
+	<Field Name="PatientAccountNumber" DataType="String"/>
+	<Field Name="PayToIdentifier" DataType="String"/>
+	<Field Name="PayToName" DataType="String"/>
+	<Field Name="PayToAddress_Street1" DataType="String"/>
+	<Field Name="PayToAddress_Street2" DataType="String"/>
+	<Field Name="PayToAddress_City" DataType="String"/>
+	<Field Name="PayToAddress_State" DataType="String"/>
+	<Field Name="PayToAddress_Zip" DataType="String"/>
+	<Field Name="PayToPhone" DataType="String"/>
+	<Field Name="ProviderIdentifier" DataType="String"/>
+	<Field Name="ProviderTIN" DataType="String"/>
+	<Field Name="RenderingProviderName" DataType="String"/>
+	<Field Name="ClaimType" DataType="String"/>
+	<Field Name="AdjustmentType" DataType="String"/>
+	<Field Name="DateReceived" DataType="DateTime"/>
+	<Field Name="DateProcessed" DataType="String"/>
+	<Field Name="NetworkStatus" DataType="String"/>
+
+</Table>

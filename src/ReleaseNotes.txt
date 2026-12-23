@@ -1,0 +1,4 @@
+
+Fixes & Enhancements for 2026.12.01 release
+XO-9700: Added support to process BCBSRI Medical feeds for HSAB
+XO-9642: Migrated ClaimsXO and SubstantiationXO from .NetCore 5 to .NetCore 10

@@ -1,0 +1,16 @@
+option batch on
+option confirm off
+open %CXC_ELEVATE_FTP_CONNECTION%
+
+cd "./toCXC/xofilter"
+get -delete Elevate_GroupMapping_*.csv %CXC_ELEVATE_CXCFTP_FOLDER%\toCXC\xofilter\
+get -delete Elevate_Control_*.csv %CXC_ELEVATE_CXCFTP_FOLDER%\toCXC\xofilter\
+get -delete Elevate_Eligibility_*.csv %CXC_ELEVATE_CXCFTP_FOLDER%\toCXC\xofilter\
+
+
+cd "../Claims"
+get -delete "HRA Medical - * - *.csv" %CXC_ELEVATE_CXCFTP_FOLDER%\toCXC\claims\EXCELLUS\
+get -delete "HRA Rx - * - *.csv" %CXC_ELEVATE_CXCFTP_FOLDER%\toCXC\claims\EXCELLUS\
+
+
+exit

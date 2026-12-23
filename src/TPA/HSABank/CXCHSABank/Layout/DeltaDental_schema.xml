@@ -1,0 +1,17 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="true" DateFormat="yyyyMMdd">
+
+	<Field Name="Record_Type" DataType="String" Length="1"/>
+	<Field Name="Participant_ID" DataType="String" Length="30"/>
+	<Field Name="Client_ID" DataType="String" Length="25"/>
+	<Field Name="Carrier_Claim_Number" DataType="String" Length="25"/>
+	<Field Name="Patient_Responsibility_CoPay_Amount" DataType="String" Length="10"/>
+	<Field Name="Transaction_Code" DataType="String" Length="3"/>
+	<Field Name="Process_Date" DataType="DateTime" Length="8"/>
+	<Field Name="Carrier_ID" DataType="String" Length="10"/>
+	<Field Name="Adjustment_Flag" DataType="String" Length="1"/>
+	<Field Name="Patient_Responsibility_Deductible_Amount" DataType="String" Length="10"/>
+	<Field Name="Patient_Responsibility_CoInsurance_Amount" DataType="String" Length="10"/>
+	<Field Name="Date_of_Service" DataType="DateTime" Length="8"/>
+	<Field Name="Filler" DataType="String" Length="109"/>
+
+</Table>

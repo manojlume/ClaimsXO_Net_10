@@ -1,0 +1,9 @@
+﻿<Table Name="SubstantiatedTransaction" FileFormat="Delimited" Delimiter="," HasHeaderRow="True">
+  <Field Name="Transaction Type" DataType="String" Quoted="false"  />
+  <Field Name="Claim ID" DataType="String" Quoted="false"  />
+  <Field Name="Transaction ID" DataType="String" Quoted="false"  />
+  <Field Name="Transaction Amount" DataType="String" Quoted="false"  />
+  <Field Name="Employee SSN" DataType="String" Quoted="false"  />
+  <Field Name="Notes" DataType="String" Quoted="false"  />
+
+</Table>

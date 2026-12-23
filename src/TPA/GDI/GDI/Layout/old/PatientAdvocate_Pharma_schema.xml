@@ -1,0 +1,45 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="|" HasHeaderRow="false" HasTrailerRow="false" >
+
+  <Field Name="ClaimNumber" DataType="String"/>
+  <Field Name="ChargeType" DataType="String"/>
+  <Field Name="ChargeNumber" DataType="String"/>
+  <Field Name="BillingProviderTIN" DataType="String"/>
+  <Field Name="ProviderLastNameOrOrgName" DataType="String"/>
+  <Field Name="ProviderFirstName" DataType="String"/>
+  <Field Name="ProviderMiddleName" DataType="String"/>
+  <Field Name="ProviderAddress1" DataType="String"/>
+  <Field Name="ProviderAddress2" DataType="String"/>
+  <Field Name="ProviderZip" DataType="String"/>
+  <Field Name="ProviderCity" DataType="String"/>
+  <Field Name="ProviderState" DataType="String"/>
+  <Field Name="InsuredID" DataType="String"/>
+  <Field Name="InsuredLastName" DataType="String"/>
+  <Field Name="InsuredFirstName" DataType="String"/>
+  <Field Name="InsuredMiddleName" DataType="String"/>
+  <Field Name="InsuredDateOfBirth" DataType="String"/>
+  <Field Name="InsuredSex" DataType="String"/>
+  <Field Name="InsuredAddress1" DataType="String"/>
+  <Field Name="InsuredAddress2" DataType="String"/>
+  <Field Name="InsuredZip" DataType="String"/>
+  <Field Name="InsuredCity" DataType="String"/>
+  <Field Name="InsuredState" DataType="String"/>
+  <Field Name="DependentNumber" DataType="String"/>
+  <Field Name="ClaimantLastName" DataType="String"/>
+  <Field Name="ClaimantFirstName" DataType="String"/>
+  <Field Name="ClaimantMiddleName" DataType="String"/>
+  <Field Name="ClaimantDateOfBirth" DataType="String"/>
+  <Field Name="ClaimantSex" DataType="String"/>
+  <Field Name="RelationshipCode" DataType="String"/>
+  <Field Name="GroupID" DataType="String"/>
+  <Field Name="DivisionID" DataType="String"/>
+  <Field Name="ClaimType" DataType="String"/>
+  <Field Name="PlanID" DataType="String"/>
+  <Field Name="BenefitLevel" DataType="String"/>
+  <Field Name="DateOfService" DataType="String"/>
+  <Field Name="Deductible" DataType="String"/>
+  <Field Name="Coinsurance" DataType="String"/>
+  <Field Name="InsuredSSN" DataType="String"/>
+  <Field Name="ClaimantSSN" DataType="String"/>
+</Table>
+
+

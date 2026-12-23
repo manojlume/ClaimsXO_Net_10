@@ -1,0 +1,564 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+
+  <Target Name="Target_BuildSolutionForDbExtract">
+
+    <CallTarget Targets="Target_BuildSolutionsForDbExtract"  Condition=" $(OnlyBuildOrOnlyPushForDbExtract) != 'onlypush' "></CallTarget>
+
+    
+  </Target>
+
+
+  <Target Name="Target_BuildSolutionsForDbExtract" DependsOnTargets="Target_BuildCXCEngine">
+    <CallTarget Targets="Target_CopySqlFilesBeforeBuildingDbExtractSolution"></CallTarget>
+    <CallTarget Targets="Target_BuildDbExtract"></CallTarget>
+    <CallTarget Targets="Target_CopyFilesToBuildDirForDbExtract"></CallTarget>
+    <CallTarget Targets="Target_DeletePdbFilesForDbExtract"></CallTarget>
+    <CallTarget Targets="Target_CopyWorkFlowScriptToBuildDirForDbExtract"></CallTarget>
+    <CallTarget Targets="Target_ConfigTransformationForDbExtract"></CallTarget>
+    
+    <CallTarget Targets="Target_TransformCommandFileForDbExtract"></CallTarget>
+    <CallTarget Targets="Target_TransformDbDeployResourceFileForDbExtractDatabase"></CallTarget>
+    <CallTarget Targets="Target_GenerateSqlScriptFromDbDeployForDbExtract"></CallTarget>
+  </Target>
+
+
+  <Target Name="Target_PostBuildForDbExtract">
+
+    <CallTarget Targets="Target_CopyBuildFilesToDeploymentDirForDbExtract" Condition="$(MSBuildLastTaskResult) == 'True' "/>
+    <CallTarget Targets="Target_CopyDbDeployOutputFilesToDeploymentDirForDbExtract" Condition="$(MSBuildLastTaskResult) == 'True' "/>
+    <CallTarget Targets="Target_BackupPostBuildDeploymentForDbExtract"/>
+
+
+  </Target>
+
+
+  <Target Name="Target_DeployBuildToDestinationForDbExtract">
+    
+    <CallTarget Targets="Target_CopyBuildFilesToDestinationDirForDbExtract"></CallTarget>
+    <CallTarget Targets="Target_UpdateDestinationDatabaseForDbExtract"></CallTarget>
+    
+  </Target>
+
+  
+  <Target Name="Target_CopySqlFilesBeforeBuildingDbExtractSolution" Condition="$(BuildSubstantiationDbExtractSolution) == 'true'">
+
+    <CreateProperty Value="$(BuildDirForSubstantiationDbExtractSchemaSqlScript)" Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractSchemaSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYSubstantiationDbExtractSchemaSqlScript)" Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractSchemaSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForClaritySubstantiationDbExtractSchemaSqlScript)" Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractSchemaSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForGDISubstantiationDbExtractSchemaSqlScript)" Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractSchemaSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYV5SubstantiationDbExtractSchemaSqlScript)" Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractSchemaSqlScript"/>
+    </CreateProperty>
+	
+	<CreateProperty Value="$(BuildDirForTASCSubstantiationDbExtractSchemaSqlScript)" Condition=" $(BuildTASCSTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractSchemaSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForSubstantiationDbExtractMetaSqlScript)" Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractMetaSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYSubstantiationDbExtractMetaSqlScript)" Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractMetaSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForClaritySubstantiationDbExtractMetaSqlScript)" Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractMetaSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForGDISubstantiationDbExtractMetaSqlScript)" Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractMetaSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYV5SubstantiationDbExtractMetaSqlScript)" Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractMetaSqlScript"/>
+    </CreateProperty>
+	
+	<CreateProperty Value="$(BuildDirForTASCSubstantiationDbExtractMetaSqlScript)" Condition=" $(BuildTASCSTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractMetaSqlScript"/>
+    </CreateProperty>
+
+    
+    <CreateProperty Value="$(BuildDirForSubstantiationDbExtractDataSqlScript)" Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractDataSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYSubstantiationDbExtractDataSqlScript)" Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractDataSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForClaritySubstantiationDbExtractDataSqlScript)" Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractDataSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForGDISubstantiationDbExtractDataSqlScript)" Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractDataSqlScript"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYV5SubstantiationDbExtractDataSqlScript)" Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractDataSqlScript"/>
+    </CreateProperty>
+	
+	<CreateProperty Value="$(BuildDirForTASCSubstantiationDbExtractDataSqlScript)" Condition=" $(BuildTASCSTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractDataSqlScript"/>
+    </CreateProperty>
+
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(SourceDirForSubstantiationDbExtractSchemaChangeScript) $(BuildDirForDbExtractSchemaSqlScript) -n -c -u' Condition="Exists('$(SourceDirForSubstantiationDbExtractSchemaChangeScript)')" />
+    <Exec Command='$(LibDir)\ContentSync.exe $(SourceDirForSubstantiationDbExtractMetaChangeScript) $(BuildDirForDbExtractMetaSqlScript) -n -c -u'  Condition="Exists('$(SourceDirForSubstantiationDbExtractMetaChangeScript)')"/>
+    <Exec Command='$(LibDir)\ContentSync.exe $(SourceDirForSubstantiationDbExtractDataChangeScript) $(BuildDirForDbExtractDataSqlScript) -n -c -u' Condition="Exists('$(SourceDirForSubstantiationDbExtractDataChangeScript)')" />
+
+  </Target>
+
+
+  <Target Name="Target_BuildDbExtract" Condition="$(BuildSubstantiationDbExtractSolution) == 'true'">
+
+    <ItemGroup>
+      <CXCSubstantiationDataExtractor Include="$(RootDirForSourceCode)\CXC\CXCSubstantiationDataExtractor.sln"></CXCSubstantiationDataExtractor>
+    </ItemGroup>
+
+   
+    <Exec Command="dotnet restore $(RootDirForSourceCode)\CXC\CXCSubstantiationDataExtractor.sln"/>
+    
+    <MSBuild Projects="@(CXCSubstantiationDataExtractor)"
+             Properties="@(UpdateAssemblyVersionTarget)"/>
+
+  </Target>
+
+
+  <Target Name="Target_CopyFilesToBuildDirForDbExtract" Condition="$(BuildSubstantiationDbExtractSolution) == 'true'">
+   
+    <CreateProperty Value="$(BuildDirForSubstantiationDbExtractApp)" Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForAppForDbExtract"/>
+    </CreateProperty>
+
+
+    <CreateProperty Value="$(BuildDirForHQYSubstantiationDbExtractApp)" Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForAppForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForClaritySubstantiationDbExtractApp)" Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForAppForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForGDISubstantiationDbExtractApp)" Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForAppForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYV5SubstantiationDbExtractApp)" Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForAppForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForTASCSubstantiationDbExtractApp)" Condition=" $(BuildTASCSTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForAppForDbExtract"/>
+    </CreateProperty>
+
+	<Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\lib $(BuildDirForAppForDbExtract) *.exe -n -c -u'  />
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCSubstantiationDataExtractor\Config $(BuildDirForAppForDbExtract)\Config *.xml -n -c -u'  />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCDataAccess\Config $(BuildDirForAppForDbExtract)\Config *.xml -n -c -u'  />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCNotifier\Config $(BuildDirForAppForDbExtract)\Config *.xml -n -c -u'  />
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\ClassLibrary1\Config $(BuildDirForAppForDbExtract)\Config *.xml -n -c -u'  />
+
+    <Message Text="BuildDirForDbExtractApp: $(BuildDirForAppForDbExtract)"></Message>
+    
+    <Exec Command='$(LibDir)\ContentSync.exe $(RootDirForSourceCode)\CXC\CXCSubstantiationDataExtractor\bin\$(Configuration) $(BuildDirForAppForDbExtract) -n -c -u'  />
+
+    <Delete Files="$(BuildDirForAppForDbExtract)\app.config"/>
+
+  </Target>
+
+
+  <Target Name="Target_DeletePdbFilesForDbExtract" Condition=" $(CopyPdbFiles) == 'false' and $(BuildSubstantiationDbExtractSolution) == 'true' ">
+
+    <CreateProperty Value="$(BuildDirForSubstantiationDbExtractApp)" Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYSubstantiationDbExtractApp)" Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForClaritySubstantiationDbExtractApp)" Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForGDISubstantiationDbExtractApp)" Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForAppForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYV5SubstantiationDbExtractApp)" Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+	<CreateProperty Value="$(BuildDirForTASCSubstantiationDbExtractApp)" Condition=" $(BuildTASCSTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <ItemGroup>
+      <PdbFilesToDelete Include="$(BuildDirForDbExtractApp)\*.pdb" />
+    </ItemGroup>
+
+    <Delete Files="@(PdbFilesToDelete)"/>
+    
+  </Target>
+
+
+  <Target Name="Target_CopyWorkFlowScriptToBuildDirForDbExtract"  Condition="$(BuildSubstantiationDbExtractSolution) == 'true'">
+
+    <CreateProperty Value="$(SourceDirForSubstantiationDbExtractWorkflowFiles)" >
+      <Output TaskParameter="Value" PropertyName="SourceDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForSubstantiationDbExtractWorkflowFiles)" Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYSubstantiationDbExtractWorkflowFiles)" Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForClaritySubstantiationDbExtractWorkflowFiles)" Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForGDISubstantiationDbExtractWorkflowFiles)" Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYV5SubstantiationDbExtractWorkflowFiles)" Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+	
+    <CreateProperty Value="$(BuildDirForTASCSubstantiationDbExtractWorkflowFiles)" Condition=" $(BuildTASCSTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(SourceDirForDbExtractWorkflowFiles) $(BuildDirForDbExtractWorkflowFiles) -n -c -u' />
+
+  </Target>
+
+
+  <Target Name="Target_ConfigTransformationForDbExtract" Condition="$(BuildSubstantiationDbExtractSolution) == 'true'">
+
+    <CreateProperty Value="$(BuildDirForSubstantiationDbExtractApp)" Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYSubstantiationDbExtractApp)" Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForClaritySubstantiationDbExtractApp)" Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForGDISubstantiationDbExtractApp)" Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYV5SubstantiationDbExtractApp)" Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForTASCSubstantiationDbExtractApp)" Condition=" $(BuildTASCSTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CommandFileTransformation SpreadsheetFiles="$(ConfigValuesSpreadsheetFileLocation)"
+                               TabName="Settings"
+                               Environment ="$(XmlPreProcessorEnvName)"
+                               InputFiles="$(BuildDirForDbExtractApp)\appsettings.json"
+                               OutputFiles="$(BuildDirForDbExtractApp)\appsettings.json"
+                               LayoutFiles="$(FileReaderLayoutFile)"
+                               VariableColumnName="$(PropertiesColumnInSettingSpreadsheet)" >
+
+      <Output TaskParameter="ErrorMessage" PropertyName="ErrorMessage" />
+    </CommandFileTransformation>
+
+    <XmlPreprocess
+    ToolPath="$(LibDir)"
+    InputFiles="$(BuildDirForDbExtractApp)\config\DataAccess.xml"
+    OutputFiles="$(BuildDirForDbExtractApp)\config\DataAccess.xml"
+    SpreadsheetFiles="$(ConfigValuesSpreadsheetFileLocation)"
+    Environment="$(XmlPreProcessorEnvName)"
+    Clean="$(XmlPreprocessorCleanFile)"
+    Validate="$(XmlPreprocessorValidateFile)" />
+
+
+    <XmlPreprocess
+   ToolPath="$(LibDir)"
+   InputFiles="$(BuildDirForDbExtractApp)\config\Notifier.xml"
+   OutputFiles="$(BuildDirForDbExtractApp)\config\Notifier.xml"
+   SpreadsheetFiles="$(ConfigValuesSpreadsheetFileLocation)"
+   Environment="$(XmlPreProcessorEnvName)"
+   Clean="$(XmlPreprocessorCleanFile)"
+   Validate="$(XmlPreprocessorValidateFile)" />
+
+  </Target>
+
+
+
+  <Target Name="Target_TransformCommandFileForDbExtract" Condition="$(BuildSubstantiationDbExtractSolution) == 'true' ">
+
+    <CreateProperty Value="$(BuildDirForSubstantiationDbExtractWorkflowFiles)" Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+
+
+    <CreateProperty Value="$(BuildDirForHQYSubstantiationDbExtractWorkflowFiles)" Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForClaritySubstantiationDbExtractWorkflowFiles)" Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForGDISubstantiationDbExtractWorkflowFiles)" Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYV5SubstantiationDbExtractWorkflowFiles)" Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+	
+	<CreateProperty Value="$(BuildDirForTASCSubstantiationDbExtractWorkflowFiles)" Condition=" $(BuildTASCSTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractWorkflowFiles"/>
+    </CreateProperty>
+
+    <CommandFileTransformation SpreadsheetFiles="$(ConfigValuesSpreadsheetFileLocation)"
+                               TabName="CommandSettings"
+                               Environment ="$(XmlPreProcessorEnvName)"
+                               InputFiles="$(BuildDirForDbExtractWorkflowFiles)\DataExtract_SetEnv.cmd"
+                               OutputFiles="$(BuildDirForDbExtractWorkflowFiles)\DataExtract_SetEnv.cmd"
+                               LayoutFiles="$(FileReaderLayoutFile)"
+                               VariableColumnName="$(PropertiesColumnInSettingSpreadsheet)" >
+      <Output TaskParameter="ErrorMessage" PropertyName="ErrorMessage" />
+    </CommandFileTransformation>
+
+    <Message Text="$(ErrorMessage)"></Message>
+
+  </Target>
+
+
+  <Target Name="Target_TransformDbDeployResourceFileForDbExtractDatabase" Condition="($(BuildSubstantiationDbExtract) == 'true' or $(BuildHQYSubstantiationDbExtract) == 'true'  or $(BuildClaritySubstantiationDbExtract) == 'true' or $(BuildGDISTSubstantiationDbExtract) == 'true' or $(BuildHQYV5SubstantiationDbExtract) == 'true' or $(BuildTASCSTSubstantiationDbExtract) == 'true' ) ">
+    
+    <!--Convert mssql_apply.vm.tt file to mssql_apply.vm file-->
+    <Copy SourceFiles="$(LibDir)\Resources\mssql_apply.vm.tt" DestinationFiles="$(LibDir)\Resources\mssql_apply.vm"></Copy>
+    <!--Convert mssql_undo.vm.tt file to mssql_undo.vm file-->
+    <Copy SourceFiles="$(LibDir)\Resources\mssql_undo.vm.tt" DestinationFiles="$(LibDir)\Resources\mssql_undo.vm"></Copy>
+
+    <FindAndReplace
+                  Filename="$(LibDir)\Resources\mssql_apply.vm"
+                  FindWord="USE #CLAIMXODATABASE#"
+                  ReplaceWithWord="USE [$(DecryptSqlApplicationDbExtractDatabaseName)]" />
+
+
+    <FindAndReplace
+                  Filename="$(LibDir)\Resources\mssql_apply.vm"
+                  FindWord="USE #DBDEPLOYDATABASE#"
+                  ReplaceWithWord="USE [$(DecryptDbDeployDatabaseName)]" />
+
+
+    <FindAndReplace
+                  Filename="$(LibDir)\Resources\mssql_undo.vm"
+                  FindWord="USE #DBDEPLOYDATABASE#"
+                  ReplaceWithWord="USE [$(DecryptDbDeployDatabaseName)]" />
+
+  </Target>
+
+
+  <Target Name="Target_CopyBuildFilesToDeploymentDirForDbExtract" Condition="$(BuildSubstantiationDbExtractSolution) == 'true' ">
+   
+    <CreateProperty Value="$(BuildDirForSubstantiationDbExtractApp)" Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYSubstantiationDbExtractApp)" Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForClaritySubstantiationDbExtractApp)" Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForGDISubstantiationDbExtractApp)" Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYV5SubstantiationDbExtractApp)" Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+	
+	<CreateProperty Value="$(BuildDirForTASCSubstantiationDbExtractApp)" Condition=" $(BuildTASCSTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractApp"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForSubstantiationDbExtractApp)" Condition = "$(BuildSubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtractApp"></Output>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForHQYSubstantiationDbExtractApp)" Condition = "$(BuildHQYSubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtractApp"></Output>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForClaritySubstantiationDbExtractApp)" Condition = "$(BuildClaritySubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtractApp"></Output>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForGDISubstantiationDbExtractApp)" Condition = "$(BuildGDISTSubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtractApp"></Output>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForHQYV5SubstantiationDbExtractApp)" Condition = "$(BuildHQYV5SubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtractApp"></Output>
+    </CreateProperty>
+	
+    <CreateProperty Value="$(DeploymentDirForTASCSubstantiationDbExtractApp)" Condition = "$(BuildTASCSTSubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtractApp"></Output>
+    </CreateProperty>
+
+    <Message Text = "Start copying files from $(BuildDirForDbExtractApp) to $(DeploymentDirForDbExtractApp)"></Message>
+
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForDbExtractApp) $(DeploymentDirForDbExtractApp) -c -u'  />
+
+    <CallTarget Targets="Target_CopyWorkflowScriptsToDeploymentDirForDbExtract"></CallTarget>
+
+  </Target>
+
+
+  <Target Name="Target_CopyWorkflowScriptsToDeploymentDirForDbExtract" Condition="$(BuildSubstantiationDbExtractSolution) == 'true' ">
+    
+    <Message Text = "Start copying files from $(BuildDirForWorkflowScriptForSubstantiationDbExtract) to $(DeploymentDirForDbExtract)"></Message>
+
+    <CreateProperty Value="$(DeploymentDirForSubstantiationDbExtractApp)" Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForHQYSubstantiationDbExtractApp)" Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForClaritySubstantiationDbExtractApp)" Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForGDISubstantiationDbExtractApp)" Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtract"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForHQYV5SubstantiationDbExtractApp)" Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtract"/>
+    </CreateProperty>
+	
+    <CreateProperty Value="$(DeploymentDirForTASCSubstantiationDbExtractApp)" Condition=" $(BuildTASCSTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtract"/>
+    </CreateProperty>
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForWorkflowScriptForSubstantiationDbExtract) $(DeploymentDirForDbExtract) -n -c -u' />
+
+  </Target>
+
+
+  <Target Name="Target_CopyDbDeployOutputFilesToDeploymentDirForDbExtract" Condition="($(BuildSubstantiationDbExtract) == 'true' or $(BuildHQYSubstantiationDbExtract) == 'true'  or $(BuildClaritySubstantiationDbExtract) == 'true') ">
+
+    <CreateProperty Value="$(BuildDirForSubstantiationDbExtractDbDeployOutput)" Condition=" $(BuildSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractDbDeployOutput"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYSubstantiationDbExtractDbDeployOutput)" Condition=" $(BuildHQYSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractDbDeployOutput"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForClaritySubstantiationDbExtractDbDeployOutput)" Condition=" $(BuildClaritySubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractDbDeployOutput"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForGDISubstantiationDbExtractDbDeployOutput)" Condition=" $(BuildGDISTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractDbDeployOutput"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForSubstantiationDbExtractDbDeployOutput)" Condition = "$(BuildSubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtractDbDeploy"></Output>
+    </CreateProperty>
+
+    <CreateProperty Value="$(BuildDirForHQYV5SubstantiationDbExtractDbDeployOutput)" Condition=" $(BuildHQYV5SubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractDbDeployOutput"/>
+    </CreateProperty>
+	
+	<CreateProperty Value="$(BuildDirForTASCSubstantiationDbExtractDbDeployOutput)" Condition=" $(BuildTASCSTSubstantiationDbExtract) == 'true' ">
+      <Output TaskParameter="Value" PropertyName="BuildDirForDbExtractDbDeployOutput"/>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForHQYSubstantiationDbExtractDbDeployOutput)" Condition = "$(BuildHQYSubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtractDbDeploy"></Output>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForClaritySubstantiationDbExtractDbDeployOutput)" Condition = "$(BuildClaritySubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtractDbDeploy"></Output>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForGDISubstantiationDbExtractDbDeployOutput)" Condition = "$(BuildGDISTSubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtractDbDeploy"></Output>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForHQYV5SubstantiationDbExtractDbDeployOutput)" Condition = "$(BuildHQYV5SubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtractDbDeploy"></Output>
+    </CreateProperty>
+	
+	<CreateProperty Value="$(DeploymentDirForTASCSubstantiationDbExtractDbDeployOutput)" Condition = "$(BuildTASCSTSubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirForDbExtractDbDeploy"></Output>
+    </CreateProperty>
+
+    <Message Text = "Start copying files from $(BuildDirForDbExtractDbDeployOutput) to $(DeploymentDirForDbExtractDbDeploy)"></Message>
+
+    <Exec Command='$(LibDir)\ContentSync.exe $(BuildDirForDbExtractDbDeployOutput) $(DeploymentDirForDbExtractDbDeploy) -n -c -u' />
+
+  </Target>
+
+
+  <Target Name="Target_CopyBuildFilesToDestinationDirForDbExtract" Condition="$(BuildSubstantiationDbExtractSolution) == 'true'">
+    
+    <CreateProperty Value="$(DeploymentDirForSubstantiationDbExtractApp)" Condition="$(BuildSubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirDbExtractApp"></Output>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForHQYSubstantiationDbExtractApp)" Condition="$(BuildHQYSubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirDbExtractApp"></Output>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForClaritySubstantiationDbExtractApp)" Condition="$(BuildClaritySubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirDbExtractApp"></Output>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForGDISubstantiationDbExtractApp)" Condition="$(BuildGDISTSubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirDbExtractApp"></Output>
+    </CreateProperty>
+
+    <CreateProperty Value="$(DeploymentDirForHQYV5SubstantiationDbExtractApp)" Condition="$(BuildHQYV5SubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirDbExtractApp"></Output>
+    </CreateProperty>
+	
+	<CreateProperty Value="$(DeploymentDirForTASCSubstantiationDbExtractApp)" Condition="$(BuildTASCSTSubstantiationDbExtract) == 'true'">
+      <Output TaskParameter="Value" PropertyName="DeploymentDirDbExtractApp"></Output>
+    </CreateProperty>
+    
+    <Exec Command='$(LibDir)\ContentSync.exe $(DeploymentDirDbExtractApp) $(DestinationDirForSubstantiationDbExtract)  -c -u'/>
+
+  </Target>
+  
+  
+</Project>

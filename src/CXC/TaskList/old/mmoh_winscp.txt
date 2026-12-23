@@ -1,0 +1,7 @@
+option batch on
+option confirm off
+open mmoh
+cd /pickup
+get TAS*.txt
+rm TAS*.txt
+exit

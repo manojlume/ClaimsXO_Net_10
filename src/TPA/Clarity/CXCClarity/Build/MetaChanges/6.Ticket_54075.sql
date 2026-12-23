@@ -1,0 +1,1 @@
+﻿insert into CXCMap (MapId, TableColumnName, ColumnName) Values('ClarityTransaction','SettlementDate','SettlementDate');

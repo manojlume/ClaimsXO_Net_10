@@ -1,0 +1,2 @@
+﻿update LifeCycle set [Pattern] = 'PF_PayFlex_*_AETNA.psv' where CycleId = 'PayFlexAetnaNonIntegrated_ClaimIns' and CycleStateSeq = '1'
+update LifeCycle set [Pattern] = 'PF_PayFlex_*_AETNA.psv' where CycleId = 'PayFlexAetnaNonIntegrated_ClaimIns' and CycleStateSeq = '3'

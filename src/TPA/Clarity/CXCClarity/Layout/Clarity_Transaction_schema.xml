@@ -1,0 +1,36 @@
+<Table Name="DebitCardTransaction" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+
+  <Field Name="RecordID" DataType="String"   />
+  <Field Name="Settlement_Number" DataType="String"   />
+  <Field Name="TPA_ID" DataType="String"   />
+  <Field Name="Employer_ID" DataType="String"   />
+  <Field Name="Employee_ID" DataType="String"   />
+  <Field Name="Card_Number" DataType="String"   />
+  <Field Name="Division" DataType="String"   />
+  <Field Name="Account_Type" DataType="String"   />
+  <Field Name="Transaction_Status" DataType="String"   />
+  <Field Name="Transaction_Date" DataType="String"   />
+  <Field Name="Effective_Date" DataType="String"   />
+  <Field Name="Reimbursement_Date" DataType="String"   />
+  <Field Name="Merchant_Name" DataType="String"   />
+  <Field Name="Merchant_ID" DataType="String"   />
+  <Field Name="Transaction_Code" DataType="String"   />
+  <Field Name="Transaction_Key" DataType="String"   />
+  <Field Name="External_Claim_Number" DataType="String"   />
+  <Field Name="Original_Transaction_Amt" DataType="String"   />
+  <Field Name="Transaction_Amt" DataType="String"   />
+  <Field Name="Eligible_Amt" DataType="String"   />
+  <Field Name="Denied_Amt" DataType="String"   />
+  <Field Name="Pended_Amt" DataType="String"   />
+  <Field Name="Denied_Reason_Desc" DataType="String"   />
+  <Field Name="Denied_Reason_Code" DataType="String"   />
+  <Field Name="Excluded_Amount" DataType="String"   />
+  <Field Name="Reimbursement_Method" DataType="String"   />
+  <Field Name="Check_No" DataType="String"   />
+  <Field Name="Manual_Claim_Number" DataType="String"   />
+  <Field Name="MCC" DataType="String"   />
+  <Field Name="SCC" DataType="String"   />
+  <Field Name="SettlementDate" DataType="String"   />
+  
+
+</Table>

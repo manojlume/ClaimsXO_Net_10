@@ -1,0 +1,100 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>CXC.Clarity</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+	<OutputPath></OutputPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	<EnableDefaultItems>false</EnableDefaultItems>
+	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+	<GenerateDependencyFile>true</GenerateDependencyFile>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CXCCore">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCCore.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCDataAccess">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCFileWriter">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCFileWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCNotifier">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCNotifier.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCPayFlex">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCPayFlex.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCSecurity">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCSecurity.dll</HintPath>
+    </Reference>
+    <Reference Include="FileParser">
+      <HintPath>..\..\..\lib\thirdparty\FileParser.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Scripts\**" />
+    <EmbeddedResource Remove="Scripts\**" />
+    <None Remove="Scripts\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Clarity_Constants.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateSubstantiatedTransactionsForALGImportState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertDebitCardTransactionState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertEligibilityFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\UpdateSubstantiationMetricState.cs" />
+    <Compile Include="Utility\Clarity_SQLSource.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Build\MetaChanges\10.Ticket_61921.sql" />
+    <Content Include="Build\MetaChanges\11.Ticket_62554.sql" />
+    <Content Include="Build\MetaChanges\3.Ticket_53144.sql" />
+    <Content Include="Build\MetaChanges\1.Ticket_53145.sql" />
+    <Content Include="Build\MetaChanges\2.Ticket_53146.sql" />
+    <Content Include="Build\MetaChanges\4.Ticket_53147.sql" />
+    <Content Include="Build\MetaChanges\5.Ticket_53526.sql" />
+    <Content Include="Build\MetaChanges\6.Ticket_54075.sql" />
+    <Content Include="Build\MetaChanges\7.Ticket_58401.sql" />
+    <Content Include="Build\MetaChanges\8.Ticket_61520.sql" />
+    <Content Include="Build\MetaChanges\9.Ticket_61856.sql" />
+    <Content Include="Config\Executors.xml" />
+    <Content Include="Config\StateParams.xml" />
+    <Content Include="Layout\Clarity_CarrierClaim_schema.xml" />
+    <Content Include="Layout\Clarity_EligibilityFilter_schema.xml" />
+    <Content Include="Layout\Clarity_EmployeeClaimBalanceAmt_schema.xml" />
+    <Content Include="Layout\Clarity_EmployerFilter_schema.xml" />
+    <Content Include="Layout\Clarity_ALGSubstantiatedTxnImport_schema.xml" />
+    <Content Include="Layout\Clarity_GroupMap_schema.xml" />
+    <Content Include="Layout\Clarity_Transaction_schema.xml" />
+    <Content Include="Layout\Clarity_ManualEmployee_schema.xml" />
+    <Content Include="Layout\Clarity_TrustMarkClaim_schema.xml" />
+    <Content Include="Sqls\Meta.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Build\DataChanges\" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--<PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.8" />-->
+	<!--<PackageReference Include="System.Security.Permissions" Version="10.0.8" />-->
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="StateExecutor\Implementation\InsertClientState.cs" />
+    <Compile Remove="StateExecutor\Implementation\InsertTPACarrierClaimState.cs" />
+  </ItemGroup>
+ <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="rmdir /S/Q  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Clarity&#xD;&#xA;&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Clarity&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Clarity\config&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Clarity\sqls&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Clarity\layout&#xD;&#xA;exit 0" />
+  </Target>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="copy $(ProjectDir)$(OutDir)CXCClarity.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\&#xD;&#xA; copy $(ProjectDir)Config\*.xml $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Clarity\config\&#xD;&#xA; copy $(ProjectDir)sqls\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Clarity\sqls\&#xD;&#xA; copy $(ProjectDir)layout\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Clarity\layout\" />
+  </Target>
+</Project>

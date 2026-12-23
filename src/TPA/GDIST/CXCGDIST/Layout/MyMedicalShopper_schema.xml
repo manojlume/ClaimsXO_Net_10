@@ -1,0 +1,33 @@
+﻿<Table Name="Claim" FileFormat="Delimited" HasHeaderRow="true" >
+
+  <Field Name="EmployerID" DataType="String" Prefixed="true" />
+  <Field Name="CarrierID" DataType="String" Prefixed="true" />
+  <Field Name="Channel" DataType="String" />
+  <Field Name="ClaimNumber" DataType="String" />
+  <Field Name="ClaimLineNumber" DataType="String" Prefixed="true" />
+  <Field Name="ReimbursementType" DataType="String" />
+  <Field Name="ServiceFromDate" DataType="String" />
+  <Field Name="ServiceToDate" DataType="String" Prefixed="true" />
+  <Field Name="EmployeeSSN" DataType="String" Prefixed="true" />
+  <Field Name="EmployeeFirstName" DataType="String" />
+  <Field Name="EmployeeLastName" DataType="String" />
+  <Field Name="PatientSSN" DataType="String" Prefixed="true" />
+  <Field Name="PatientFirstName" DataType="String" Prefixed="true" />
+  <Field Name="PatientLastName" DataType="String" Prefixed="true" />
+  <Field Name="PatientRelationshipCode" DataType="String" Prefixed="true" />
+  <Field Name="Copay" DataType="String" />
+  <Field Name="Deductible" DataType="String" />
+  <Field Name="Coins" DataType="String" />
+  <Field Name="ProviderTaxId" DataType="String" />
+  <Field Name="ProviderName" DataType="String" />
+  <Field Name="ProviderAddress1" DataType="String" />
+  <Field Name="ProviderAddress2" DataType="String" />
+  <Field Name="ProviderCity" DataType="String" />
+  <Field Name="ProviderState" DataType="String" />
+  <Field Name="ProviderZip" DataType="String" />
+  <Field Name="ProcedureCode" DataType="String" />
+  <Field Name="RecordID" DataType="String" />
+
+</Table>
+
+

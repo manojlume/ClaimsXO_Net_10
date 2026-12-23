@@ -1,0 +1,1 @@
+﻿ alter table [dbo].[Eligibility] add OrgGracePeriodEndDate date NULL

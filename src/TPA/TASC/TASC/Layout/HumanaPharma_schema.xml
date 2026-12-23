@@ -1,0 +1,27 @@
+<Table Name="Claim" FileFormat="FixedWidth"  HasHeaderRow="false" HasTrailerRow="true">
+
+  <Field Name="CE-CLAIM-ID" DataType="String" Length="16"/>
+  <Field Name="CE-PLATFORM-CD" DataType="String" Length="2"/>
+  <Field Name="CE-SRC-CUST-NBR" DataType="String" Length="6"/>
+  <Field Name="CE-SUB-SSN" DataType="String" Length="9"/>
+  <Field Name="CE-SUB-MBR-ID" DataType="String" Length="9"/>
+  <Field Name="CE-SUB-FIRST-NAME" DataType="String" Length="30"/>
+  <Field Name="CE-SUB-MID-INIT" DataType="String" Length="01"/>
+  <Field Name="CE-SUB-LAST-NAME" DataType="String" Length="30"/>
+  <Field Name="CE-PAT-FIRST-NAME" DataType="String" Length="30"/>
+  <Field Name="CE-PAT-MID-INIT" DataType="String" Length="01"/>
+  <Field Name="CE-PAT-LAST-NAME" DataType="String" Length="30"/>
+  <Field Name="CE-PAT-BIRTH-DATE" DataType="String" Length="08"/>
+  <Field Name="CE-RELATION-CODE" DataType="String" Length="02"/>
+  <Field Name="CE-SERVICE-DATE" DataType="String" Length="08"/>
+  <Field Name="CE-PROCESS-DATE" DataType="String" Length="08"/>
+  <Field Name="CE-COPAY" DataType="String" Length="11"/>
+  <Field Name="CE-DEDUCT" DataType="String" Length="11"/>
+  <Field Name="CE-COINS" DataType="String" Length="11"/>
+  <Field Name="CE-MBR-RESP-AMT" DataType="String" Length="11"/>
+  <Field Name="CE-PHARM-NAME" DataType="String" Length="30"/>
+  <Field Name="CE-FILLER" DataType="String" Length="6"/>
+      
+</Table>
+
+

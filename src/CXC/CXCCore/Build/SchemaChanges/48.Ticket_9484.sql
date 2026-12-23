@@ -1,0 +1,1 @@
+﻿ALTER TABLE dbo.CarrierTrail ALTER COLUMN ParticipantCount int;

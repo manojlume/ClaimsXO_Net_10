@@ -1,0 +1,74 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="true">
+<Field Name="claim_num" DataType="String" Quoted="false" Length="9"/>
+<Field Name="claim_segment_num" DataType="String" Quoted="false" Length="2"/>
+<Field Name="claim_service_num" DataType="String" Quoted="false" Length="2"/>
+<Field Name="claim_attribute" DataType="String" Quoted="false" Length="1"/>
+  
+<Field Name="employer_group" DataType="String" Quoted="false" Length="4"/>
+<Field Name="member_key" DataType="String" Quoted="false" Length="16"/>
+<Field Name="member_last_name" DataType="String" Quoted="false" Length="35"/>
+<Field Name="member_first_name" DataType="String" Quoted="false" Length="15"/>
+  
+<Field Name="patient_key" DataType="String" Quoted="false" Length="16"/>
+<Field Name="patient_last_name" DataType="String" Quoted="false" Length="35"/>
+<Field Name="patient_first_name" DataType="String" Quoted="false" Length="15"/>
+<Field Name="patient_birth_dt" DataType="String" Quoted="false" Length="8"/>
+<Field Name="patient_gender"  DataType="String" Quoted="false" Length="1"/>
+<Field Name="rel_code" DataType="String" Quoted="false" Length="1"/>
+  
+<Field Name="paid_to_provider_id" DataType="String" Quoted="false" Length="12"/>
+<Field Name="provider_name" DataType="String" Quoted="false" Length="50"/>
+<Field Name="provider_name2" DataType="String" Quoted="false" Length="5"/>
+<Field Name="provider_address_line1" DataType="String" Quoted="false" Length="40"/>
+<Field Name="provider_address_line2" DataType="String" Quoted="false" Length="40"/>
+<Field Name="provider_city" DataType="String" Quoted="false" Length="19"/>
+<Field Name="provider_state" DataType="String" Quoted="false" Length="2"/>
+<Field Name="provider_zip15" DataType="String" Quoted="false" Length="5"/>
+<Field Name="primary_specialty" DataType="String" Quoted="false" Length="4"/>
+<Field Name="provider_type" DataType="String" Quoted="false" Length="4"/>
+  
+<Field Name="first_service_dt" DataType="String" Quoted="false" Length="8"/>
+<Field Name="last_service_dt" DataType="String" Quoted="false" Length="8"/>
+<Field Name="payment_dt" DataType="String" Quoted="false" Length="8"/>
+  
+
+<Field Name="diagnosis_code" DataType="String" Quoted="false" Length="35"/>
+<Field Name="cpt_ada_procedure_code" DataType="String" Quoted="false" Length="7"/>
+<Field Name="cpt_ada_procedure_modifier" DataType="String" Quoted="false" Length="2"/>
+<Field Name="ub_prin_proc_code" DataType="String" Quoted="false" Length="7"/>
+<Field Name="diagnosis_related_group_code" DataType="String" Quoted="false" Length="6"/>
+<Field Name="ub_revenue_code" DataType="String" Quoted="false" Length="6"/>
+<Field Name="place_of_service" DataType="String" Quoted="false" Length="2"/>
+<Field Name="in_out_emergent" DataType="String" Quoted="false" Length="1"/>
+<Field Name="service_count" DataType="String" Quoted="false" Length="3"/>
+<Field Name="hosp_admit_service_code" DataType="String" Quoted="false" Length="1"/>
+<Field Name="hosp_discharge_status" DataType="String" Quoted="false" Length="2"/>
+  
+  
+<Field Name="charge_amt" DataType="String" Quoted="false" Length="10"/>
+<Field Name="not_covered_amt" DataType="String" Quoted="false" Length="10"/>
+<Field Name="not_allowed_amt" DataType="String" Quoted="false" Length="10"/>
+<Field Name="net_allowed_amt" DataType="String" Quoted="false" Length="10"/>
+<Field Name="deduct_amt" DataType="String" Quoted="false" Length="10"/>
+<Field Name="copay_amt" DataType="String" Quoted="false" Length="10"/>
+<Field Name="coins_amt" DataType="String" Quoted="false" Length="10"/>
+<Field Name="cob_amt" DataType="String" Quoted="false" Length="10"/>
+<Field Name="medicare_eob_amt" DataType="String" Quoted="false" Length="10"/>
+<Field Name="payable_amt" DataType="String" Quoted="false" Length="10"/>
+  
+  
+<Field Name="disallowed_expl" DataType="String" Quoted="false" Length="3"/>
+  
+<Field Name="point_of_service_ind" DataType="String" Quoted="false" Length="1"/>
+<Field Name="capitated_ind" DataType="String" Quoted="false" Length="1"/>
+<Field Name="actual_shadow_line_ind" DataType="String" Quoted="false" Length="1"/>
+<Field Name="medicare_cob_ind" DataType="String" Quoted="false" Length="1"/>
+  
+<Field Name="provider_id" DataType="String" Quoted="false" Length="12"/>
+<Field Name="primary_care_phys_name" DataType="String" Quoted="false" Length="55"/>
+
+
+
+</Table>
+
+

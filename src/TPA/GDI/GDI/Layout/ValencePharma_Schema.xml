@@ -1,0 +1,19 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false" >
+  <Field Name="Employee_SSN" DataType="String" Length="9"/>
+  <Field Name="Employee_First_Name" DataType="String" Length="30"/>
+  <Field Name="Employee_Last_Name" DataType="String" Length="30"/>
+  <Field Name="Patient_First_Name" DataType="String" Length="30"/>
+  <Field Name="Patient_Last_Name" DataType="String" Length="30"/>
+  <Field Name="Patient_SSN" DataType="String" Length="9"/>
+  <Field Name="Relationship_To_Subscriber_Code" DataType="String" Length="2"/>
+  <Field Name="External_Account_ID" DataType="String" Length="20"/>
+  <Field Name="Claim_Number" DataType="String" Length="15"/>
+  <Field Name="Service_Line_Number" DataType="String" Length="2"/>
+  <Field Name="Service_Begin_Date" DataType="String" Length="10"/>
+  <Field Name="Service_End_Date" DataType="String" Length="10"/>
+  <Field Name="Copay_Amount" DataType="String" Length="20"/>
+  <Field Name="Deductible_Amount" DataType="String" Length="20"/>
+  <Field Name="Coinsurance_Amount" DataType="String" Length="20"/>
+  <Field Name="Pharmacy_Name" DataType="String" Length="50"/>
+  <Field Name="Provider_Tax_ID" DataType="String" Length="9"/>
+</Table>

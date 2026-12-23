@@ -1,0 +1,34 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false" DateFormat="yyyyMMdd">
+
+  <Field Name="Social_Security_Number" DataType="String" Length="9"/>
+  <Field Name="Group_ID" DataType="String" Length="20"/>
+  <Field Name="Client_ID" DataType="String" Length="8"/>
+  <Field Name="Employee_ID" DataType="String" Length="12"/>
+  <Field Name="Subscriber_Last_Name" DataType="String" Length="30"/>
+  <Field Name="Subscriber_First_Name" DataType="String" Length="20"/>
+  <Field Name="Original_Claim_Number" DataType="String" Length="15"/>
+  <Field Name="Original_Adjudication_Date" DataType="DateTime" Length="8"/>
+  <Field Name="Claim_Number" DataType="String" Length="15"/>
+  <Field Name="Adjudication_Flag" DataType="String" Length="1"/>
+  <Field Name="Adjudication_Date" DataType="DateTime" Length="8"/>
+  <Field Name="Patient_Last_Name" DataType="String" Length="30"/>
+  <Field Name="Patient_First_Name" DataType="String" Length="20"/>
+  <Field Name="Claim_Type" DataType="String" Length="3"/>
+  <Field Name="Start_Date" DataType="DateTime" Length="8"/>
+  <Field Name="End_Date" DataType="DateTime" Length="8" />
+  <Field Name="Rendering_Provider_Last_Name" DataType="String" Length="40"/>
+  <Field Name="Covered_Amount" DataType="String" Length="8"/>
+  <Field Name="Provider_Submitted_Amount" DataType="String" Length="8"/>
+  <Field Name="Prime_Plan_Payment_Amount" DataType="String" Length="8"/>
+  <Field Name="Deductible_Amount" DataType="String" Length="8"/>
+  <Field Name="Approved_Payment_Amount" DataType="String" Length="8"/>
+  <Field Name="Payment_Amount" DataType="String" Length="8"/>
+  <Field Name="Code_1" DataType="String" Length="8"/>
+  <Field Name="Code_2" DataType="String" Length="8"/>
+  <Field Name="ICD9_Code" DataType="String" Length="8"/>
+  <Field Name="CPT4_Code" DataType="String" Length="8"/>
+  
+
+</Table>
+
+

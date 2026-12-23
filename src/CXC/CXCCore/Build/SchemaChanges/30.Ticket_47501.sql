@@ -1,0 +1,1 @@
+﻿alter table Feed add Status nvarchar(20) null;

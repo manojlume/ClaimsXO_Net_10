@@ -1,0 +1,43 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+
+  <Field Name="CCIGroup" DataType="String"/>
+  <Field Name="CCIDiv" DataType="String"/>
+  <Field Name="GroupName" DataType="String"/>
+  <Field Name="CCIMemNum" DataType="String"/>
+  <Field Name="ClaimNum" DataType="String"/>
+  <Field Name="MemFname" DataType="String"/>
+  <Field Name="MemLname" DataType="String"/>
+  <Field Name="MemAddr1" DataType="String"/>
+  <Field Name="MemAddr2" DataType="String"/>
+  <Field Name="MemCity" DataType="String"/>
+  <Field Name="MemState" DataType="String"/>
+  <Field Name="MemZip" DataType="String"/>
+  <Field Name="U1.EffDate" DataType="String"/>
+  <Field Name="YMDToDate" DataType="String"/>  
+  <Field Name="AmtCopay" DataType="String"/>
+  <Field Name="CopayType" DataType="String"/>
+  <Field Name="AmtDeduct" DataType="String"/>  
+  <Field Name="ContrProv" DataType="String"/>
+  <Field Name="ProvTaxID" DataType="String"/>
+  <Field Name="ProvName" DataType="String"/>  
+  <Field Name="ProvAddr1" DataType="String"/>
+  <Field Name="ProvAddr2" DataType="String"/>
+  <Field Name="ProvCity" DataType="String"/>  
+  <Field Name="ProvState" DataType="String"/>
+  <Field Name="ProvZip" DataType="String"/>
+  <Field Name="Payee" DataType="String"/>
+  <Field Name="P1.ClaimPaidAs" DataType="String"/>
+  
+</Table>
+
+
+
+
+                        
+
+
+
+
+
+
+

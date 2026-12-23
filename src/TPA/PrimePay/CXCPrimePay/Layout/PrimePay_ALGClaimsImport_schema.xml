@@ -1,0 +1,33 @@
+﻿<Table Name="Claim" FileFormat="ALG" Delimiter=",">
+
+  <Header>
+    <Field Name="NUMBER_OF_RECORDS" />
+    <Field Name="IMPORT_EXPORT_PASSWORD" />
+    <Field Name="IMPORT_EXPORT_TEMPLATE" />
+    <Field Name="RESULT_TEMPLATE_NAME" />
+    <Field Name="EXPORT_TEMPLATE_NAME" />
+  </Header>
+
+  <ManualClaim>
+    <Field  Name="TPATPAID" DataType="String" Quoted="false" Length="6"/>
+    <Field  Name="TPAEmployerCode" DataType="String" Quoted="false" Length="9"/>
+    <Field  Name="TPAEmployeeID" DataType="String" Quoted="false" Length="20"/>
+    <Field  Name="TPADependentID" DataType="String" Quoted="false" Length="20"/>
+    <Field  Name="DateOfServiceFROM" DataType="String" Quoted="false" Length="8"/>
+    <Field  Name="DateOfServiceTO" DataType="String" Quoted="false" Length="8"/>
+    <Field  Name="ApprovedClaimAmount" DataType="String" Quoted="false" Length="19"/>
+    <Field  Name="AccountTypeCode" DataType="String" Quoted="false" Length="4"/>
+    <Field  Name="ServiceCategoryCode" DataType="String" Quoted="false" Length="10"/>
+    <Field  Name="ClaimsCrossoverAutoPay" DataType="String" Quoted="false" Length="1"/>
+    <Field  Name="CXCGeneratedProviderID" DataType="String" Quoted="false" Length="11"/> 
+    <Field  Name="EnforceAccountEffectiveDates" DataType="String" Quoted="false" Length="1"/>
+    <Field  Name="TrackingNumberEOB" DataType="String" Quoted="false" Length="20"/>
+    <Field  Name="ExternalClaimNumber" DataType="String" Quoted="false" Length="20"/>
+    <Field  Name="MerchantNameProvider" DataType="String" Quoted="false" Length="50"/>
+    <Field  Name="Notes" DataType="String" Quoted="false" Length="255"/>
+    <Field  Name="EligibleForPOSOffset" DataType="String" Quoted="false" Length="1"/>
+  </ManualClaim>
+</Table>
+
+
+

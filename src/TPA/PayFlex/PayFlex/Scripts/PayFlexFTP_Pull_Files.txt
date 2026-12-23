@@ -1,0 +1,276 @@
+option batch on
+option confirm off
+open %CXC_TPA_FTP_CONNECTION%
+
+cd "/FLEX/OUT/XOFilter"
+get -delete *.gz.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\xofilter\encrypted\
+ 
+
+cd "../Transactions"
+get  -delete *.gz.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\transactions\encrypted\
+
+
+cd "../Mapping"
+get  -delete *.psv %CXC_TPA_CXCFTP_FOLDER%\toCXC\mapping\
+ 
+
+cd "../Claims\PayFlex"
+
+get  -delete PF_PayFlex_*_ACS.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\ACS\encrypted\
+
+get  -delete PF_PayFlex_*_HMOCLM_AETNAINT.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\AetnaHMO\encrypted\
+
+get  -delete PF_PayFlex_*_AETNA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\AetnaNonIntegrated\encrypted\
+
+get  -delete PF_PayFlex_*_3RDPARTYCLM_AETNAINT.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\Aetna3rdParty\encrypted\
+
+get  -delete PF_PayFlex_*_RXCLM_AETNAINT.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\AetnaRX\encrypted\
+
+get  -delete PF_PayFlex_*_AETNA_RX_CUSTOM.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\AETNARXCUSTOM\encrypted\
+
+get  -delete PF_PayFlex_*_TRADCLM_AETNAINT.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\AetnaTrad\encrypted\
+
+get  -delete PF_PayFlex_*_AGD.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\AGD\encrypted\
+
+get  -delete PF_PayFlex_*_ALLEGIANCE.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\ALLEGIANCE\encrypted\
+
+get  -delete PF_PayFlex_*_AllegianceCIGNA-MT.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\ALLEGIANCECIGNAMT\encrypted\
+
+get  -delete PF_PayFlex_*_ALLIED.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\ALLIED\encrypted\
+
+get  -delete PF_PayFlex_*_AMERITAS.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\AMERITAS\encrypted\
+
+get  -delete PF_PayFlex_*_ANTHEM.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\ANTHEM\encrypted\
+
+get  -delete PF_PayFlex_*_AnthemMedical-MultiClient_Anthem-CC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\ANTHEMCC\encrypted\
+
+get  -delete PF_PayFlex_*_Various_AnthemCVS.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\ANTHEMCVS\encrypted\
+
+get  -delete PF_PayFlex_*_ANTHEM-IN-VIS-MC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\ANTHEMINVISMC\encrypted\
+
+get  -delete PF_PayFlex_*_APA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\APA\encrypted\
+
+get  -delete PF_PayFlex_*_ASR.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\ASR\encrypted\
+
+get  -delete PF_PayFlex_*_BCBS.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBS\encrypted\
+
+get  -delete PF_PayFlex_*_BCBSAL.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSAL\encrypted\
+
+get  -delete PF_PayFlex_*_BCBSAR.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSAR\encrypted\
+
+get  -delete PF_PayFlex_*_BCBSGA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSGA\encrypted\
+
+get  -delete PF_PayFlex_*_BCBSFL.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSFL\encrypted\
+
+get  -delete PF_PayFlex_*_BCBSID.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSID\encrypted\
+
+get  -delete PF_PayFlex_*_BCBSIL.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSIL\encrypted\
+
+get  -delete PF_PayFlex_*_BCBSKC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSKC\encrypted\
+ 
+get  -delete PF_PayFlex_*_BCBSKS.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSKS\encrypted\
+
+get  -delete PF_PayFlex_*_BCBSMA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSMA\encrypted\
+ 
+get  -delete PF_PayFlex_*_BCBSMI.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSMI\encrypted\
+
+get  -delete PF_PayFlex_*_BCBSNC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSNC\encrypted\
+
+get  -delete PF_PayFlex_*_BCBSNE.CC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSNECC\encrypted\
+ 
+get  -delete PF_PayFlex_*_BCBSPA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSPA\encrypted\
+
+get  -delete PF_PayFlex_*_BCBSROCH.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BCBSROCH\encrypted\
+
+get  -delete PF_PayFlex_*_BENECARD.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\BENECARD\encrypted\
+
+get  -delete PF_PayFlex_*_CARE.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\CARE\encrypted\
+
+get  -delete PF_PayFlex_*_Caremark.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\Caremark\encrypted\
+
+get  -delete PF_PayFlex_*_Catamaran.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\Catamaran\encrypted\
+
+get  -delete PF_PayFlex_*_CBCBS.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\CBCBS\encrypted\
+
+get  -delete PF_PayFlex_*_CONNC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\CONNC\encrypted\
+
+get  -delete PF_PayFlex_*_CIGNA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\Cigna\encrypted\
+
+get  -delete PF_PayFlex_*_CVSCARE.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\CVSCARE\encrypted\
+ 
+get  -delete PF_PayFlex_*_DavisVision.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DAVISVISION\encrypted\
+ 
+get  -delete PF_PayFlex_*_DEAR.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DEARBORN\encrypted\
+ 
+get  -delete PF_PayFlex_*_DEL.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DEL\encrypted\
+
+get  -delete PF_PayFlex_*_DELTADEN.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADEN\encrypted\
+
+get  -delete PF_PayFlex_*_DELDEN.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELDEN\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-AZ.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALAZ\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-CA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALCA\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-CO.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALCO\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-GA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALGA\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-IL.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALIL\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-IN.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALIN\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-MA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALMA\encrypted\
+
+get  -delete PF_PayFlex_*_DELTADENTAL-MI.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALMI\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-MN.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALMN\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-NE.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALNE\encrypted\
+
+get  -delete PF_PayFlex_*_DELTADENTAL-NJ.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALNJ\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-NY.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALNY\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-OH.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALOH\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-PA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALPA\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-TN.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALTN\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-TX.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALTX\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-VA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALVA\encrypted\
+
+get  -delete PF_PayFlex_*_DeltaDental-WI.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTADENTALWI\encrypted\
+
+get  -delete PF_PayFlex_*_DELTAWDS.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELTAWDS\encrypted\
+
+get  -delete PF_PayFlex_*_DELWI.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\DELWI\encrypted\
+
+get  -delete PF_PayFlex_*_EBCBS.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\EBCBS\encrypted\
+
+get  -delete PF_PayFlex_*_ERX.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\ERX\encrypted\
+
+get  -delete PF_PayFlex_*_EXPRESS.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\EXPRESS\encrypted\
+
+get  -delete PF_PayFlex_*_EYEMED.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\EyeMed\encrypted\
+
+get  -delete PF_PayFlex_*_FCH.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\FCH\encrypted\
+
+get  -delete PF_PayFlex_*_GUARDIAN.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\GUARDIAN\encrypted\
+
+get  -delete PF_PayFlex_*_GuardianDental-NY.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\GUARDIANDENTALNY\encrypted\
+
+get  -delete PF_PayFlex_*_HBCBS.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HBCBS\encrypted\
+
+get  -delete PF_PayFlex_*_HCSC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HCSC\encrypted\
+
+get  -delete PF_PayFlex_*_HCSC-CC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HCSCCC\encrypted\
+
+get  -delete PF_PayFlex_*_HEALTHCOMP.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HEALTHCOMP\encrypted\
+  
+get  -delete PF_PayFlex_*_HealthAlliance-IL-Med.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HEALTHALLIANCEILMED\encrypted\
+
+get  -delete PF_PayFlex_*_HealthPartners.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HealthPartners\encrypted\
+
+get  -delete PF_PayFlex_*_TheHealthPlan-WV.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HEALTHPLANWV\encrypted\
+
+get  -delete PF_PayFlex_*_HEE.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HEE\encrypted\
+
+get  -delete PF_PayFlex_*_HIGHMARK.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HIGHMARK\encrypted\
+
+get  -delete PF_PayFlex_*_HIGHMARKBCBS-MN.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HIGHMARKBCBSMN\encrypted\
+
+get  -delete PF_PayFlex_*_Highmark-PA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HIGHMARKPA\encrypted\
+
+get  -delete PF_PayFlex_*_HMSA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HMSA\encrypted\
+
+get  -delete PF_PayFlex_*_HUMANA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HUMANA\encrypted\
+
+get  -delete PF_PayFlex_*_HSPAN.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\HSPAN\encrypted\
+
+get  -delete PF_PayFlex_*_IA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\IA\encrypted\
+
+get  -delete PF_PayFlex_*_IHA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\IHA\encrypted\
+
+get  -delete PF_PayFlex_*_Kaiser.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\Kaiser\encrypted\
+
+get  -delete PF_PayFlex_*_Kaiser-CA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\KAISERCA\encrypted\
+
+get  -delete PF_PayFlex_*_MEDCO.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\MEDCO\encrypted\
+
+get  -delete PF_PayFlex_*_MEDICA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\MEDICA\encrypted\
+
+get  -delete PF_PayFlex_*_MMO.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\MMO\encrypted\
+
+get  -delete PF_PayFlex_*_MERITAIN.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\MERITAIN\encrypted\
+
+get  -delete PF_PayFlex_*_METLIFE.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\METLIFE\encrypted\
+
+get  -delete PF_PayFlex_*_MIHS.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\MIHS\encrypted\
+
+get  -delete PF_PayFlex_*_NationalScript.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\NationalScript\encrypted\
+
+get  -delete PF_PayFlex_*_NAV.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\NAV\encrypted\
+
+get  -delete PF_PayFlex_*_OPT.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\OPT\encrypted\
+
+get  -delete PF_PayFlex_*_OPTUM.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\OPTUM\encrypted\
+
+get  -delete PF_PayFlex_*_Optum-MN-RX.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\OPTUMRX\encrypted\
+
+get  -delete PF_PayFlex_*_ParamountDental-IN.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\PARAMOUNTDENTALIN\encrypted\
+
+get  -delete PF_PayFlex_*_PCS.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\PCS\encrypted\
+
+get  -delete PF_PayFlex_*_PEBP.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\PEBP\encrypted\
+
+get  -delete PF_PayFlex_*_PharmAvail-GA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\PHARMAVAILGA\encrypted\
+
+get  -delete PF_PayFlex_*_PRIORITYHEALTH.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\PRIORITYHEALTH\encrypted\
+
+get  -delete PF_PayFlex_*_QUA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\QUARTZ\encrypted\
+
+get  -delete PF_PayFlex_*_RHC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\RHC\encrypted\
+
+get  -delete PF_PayFlex_*_RXB.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\RXB\encrypted\
+
+get  -delete PF_PayFlex_*_SAVRX.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\SAVRX\encrypted\
+
+get  -delete PF_PayFlex_*_SCRIPTCARE.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\SCRIPTCARE\encrypted\
+
+get  -delete PF_PayFlex_*_SIC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\SIC\encrypted\
+
+get  -delete PF_PayFlex_*_SOLSTICE.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\SOLSTICE\encrypted\
+
+get  -delete PF_PayFlex_*_SouthernScripts.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\SouthernScripts\encrypted\
+
+get  -delete PF_PayFlex_*_SPECTERA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\SPECTERA\encrypted\
+
+get  -delete PF_PayFlex_*_SuperiorVision.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\SuperiorVision\encrypted\
+
+get  -delete PF_PayFlex_*_TOTALSCR.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\TOTALSCR\encrypted\
+
+get  -delete PF_PayFlex_*_Trustmark-MD.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\TRUSTMARKMD\encrypted\
+
+get  -delete PF_PayFlex_*_UCA-DND.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\UCADND\encrypted\
+
+get  -delete PF_PayFlex_*_UCCI.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\UCCI\encrypted\
+
+get  -delete PF_PayFlex_*_UHC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\UHC\encrypted\
+
+get  -delete PF_PayFlex_*_UMR.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\UMR\encrypted\
+
+get  -delete PF_PayFlex_*_UNITEDHC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\UNITEDHC\encrypted\
+
+get  -delete PF_PayFlex_*_UPMC.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\UPMC\encrypted\
+
+get  -delete PF_PayFlex_*_VBA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\VBA\encrypted\
+
+get  -delete PF_PayFlex_*_VSP.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\VSP\encrypted\
+
+get  -delete PF_PayFlex_*_WHA.psv.pgp %CXC_TPA_CXCFTP_FOLDER%\toCXC\claims\WHA\encrypted\
+
+
+exit

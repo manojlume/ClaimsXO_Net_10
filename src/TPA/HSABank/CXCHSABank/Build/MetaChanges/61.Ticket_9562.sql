@@ -1,0 +1,1 @@
+﻿delete from CXCMap where MapId='BCBSMNClaim' and TableColumnName='PatientDOB'

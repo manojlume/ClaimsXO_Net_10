@@ -1,0 +1,6 @@
+option batch on
+option confirm off
+open bcbsma_brian
+get *.xml
+rm *.xml
+exit

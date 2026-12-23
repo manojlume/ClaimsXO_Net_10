@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Executors>
+ 
+	<TPA Id="Elevate">
+
+		<Carrier Id="Default">
+			<State>
+
+        <INSERT_CLIENT>CXC.Elevate.StateExecutor.Implementation.InsertClientState, CXCElevate.dll</INSERT_CLIENT>
+        <VALIDATE_CLIENT>CXC.Elevate.StateExecutor.Implementation.ValidateClientState, CXCElevate.dll</VALIDATE_CLIENT>
+        <Validate_Claim>CXC.Elevate.StateExecutor.Implementation.ValidateClaimState, CXCElevate.dll</Validate_Claim>
+        <PRE_VALIDATE_CLAIM>CXC.Elevate.StateExecutor.Implementation.UpdatePreValidateState, CXCElevate.dll</PRE_VALIDATE_CLAIM>  
+
+        <INSERT_ELIGIBILITY_FILTER>CXC.Elevate.StateExecutor.Implementation.InsertEligibilityFilterState, CXCElevate.dll</INSERT_ELIGIBILITY_FILTER>
+
+        <PREPARE_TO_REPROCESS_CLAIM>CXCCore.StateExecutor.Implementation.PrepareToReprocessClaimState, CXCCore.dll</PREPARE_TO_REPROCESS_CLAIM>
+        
+        <GEN_CLAIM>CXC.Elevate.StateExecutor.Implementation.GenerateElevateClaimState, CXCElevate.dll</GEN_CLAIM>
+        <GEN_CLAIM_REPROCESS>CXC.Elevate.StateExecutor.Implementation.GenerateElevateClaimState, CXCElevate.dll</GEN_CLAIM_REPROCESS>
+        <GEN_MANUALCLAIM>CXC.Elevate.StateExecutor.Implementation.GenerateManualClaimState, CXCElevate.dll</GEN_MANUALCLAIM>
+        <GEN_MANUALCLAIM_REPROCESS>CXC.Elevate.StateExecutor.Implementation.GenerateManualClaimState, CXCElevate.dll</GEN_MANUALCLAIM_REPROCESS>
+        <METRIC_UPDATE>CXCCore.StateExecutor.Implementation.UpdateMetricState, CXCCore.dll</METRIC_UPDATE>
+
+      </State>
+		</Carrier>
+
+    <Carrier Id="EXCELLUS">
+      <State>
+        <INSERT_MEDICAL_CLAIM>CXC.Elevate.StateExecutor.Implementation.InsertExcellusMedicalClaimState, CXCElevate.dll</INSERT_MEDICAL_CLAIM>
+        <INSERT_PHARMA_CLAIM>CXC.Elevate.StateExecutor.Implementation.InsertExcellusPharmaClaimState, CXCElevate.dll</INSERT_PHARMA_CLAIM>
+      </State>
+    </Carrier>
+
+
+
+  </TPA>
+ 
+</Executors>

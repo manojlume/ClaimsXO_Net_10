@@ -1,0 +1,6 @@
+option batch on
+option confirm off
+open %CXC_TPA_FTP_CONNECTION%
+
+ls /FLEX/OUT/Claims/PayFlex/PF_PayFlex_*.psv.pgp  
+exit

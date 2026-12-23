@@ -1,0 +1,1 @@
+﻿insert into monitor(weekflag, pattern, dayofweek, tpaid,carrierid, servicetype, dayofmonth)  values (null, 'PROD_%_BCBSMN_437847_HSAB_Claims_%.txt', null, 'HSAB', 'BCBSMN', null, null)

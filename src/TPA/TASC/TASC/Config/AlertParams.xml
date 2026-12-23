@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<AlertParams>
+
+  
+  <TPA Id="TASC">
+
+
+    <Carrier Id="Default">
+    </Carrier>
+
+
+   
+     <Carrier Id="IOWAHS">
+       <MISSING_CLAIM_FEED>
+         <EMAIL>
+			     <TO_ADDR>alerts@cxcnetwork.com</TO_ADDR>
+	     </EMAIL>		
+      </MISSING_CLAIM_FEED>
+    </Carrier>
+
+    <Carrier Id="UHCRV">
+      <MISSING_CLAIM_FEED>
+        <EMAIL>
+          <TO_ADDR>alerts@cxcnetwork.com</TO_ADDR>
+        </EMAIL>
+      </MISSING_CLAIM_FEED>
+    </Carrier>
+    
+  </TPA>
+  
+
+  
+</AlertParams>

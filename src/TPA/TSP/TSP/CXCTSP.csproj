@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{741F02D0-DC25-4372-B02E-605B58897E56}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CXC.TSP</RootNamespace>
+    <AssemblyName>CXCTSP</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ClassLibrary1, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\CXC\CXCCore\bin\Debug\ClassLibrary1.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCCore">
+      <HintPath>..\..\..\CXC\CXCCore\bin\Debug\CXCCore.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCDataAccess, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\CXC\CXCcore\bin\Debug\CXCDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCFileWriter, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\CXC\CXCCore\bin\Debug\CXCFileWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCNotifier">
+      <HintPath>..\..\..\CXC\CXCcore\bin\Debug\CXCNotifier.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StateExecutor\Implementation\AuditState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateExpressScriptsEligState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateHumanaEligState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateMetLifeEligState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateUHCEligState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertExpressScriptsEligState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertHumanaEligState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertMetLifeEligState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertUHCEligState.cs" />
+    <Compile Include="TSP_Constants.cs" />
+    <Compile Include="Utility\TSP_Helper.cs" />
+    <Compile Include="Utility\TSP_SQLSource.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Content Include="Config\Executors.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Config\StateParams.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Layout\ExpressScriptsEligInput_schema.xml" />
+    <Content Include="Layout\ExpressScriptsEligOutput_schema.xml" />
+    <Content Include="Layout\HumanaEligInput_schema.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Layout\HumanaEligOutput_schema.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Layout\MetLifeEligInput_schema.xml" />
+    <Content Include="Layout\MetLifeEligOutput_schema.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Layout\UHCEligInput_schema.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Layout\UHCEligOutput_schema.xml" />
+    <Content Include="Sqls\Meta.sql" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>
+rmdir /S/Q  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TSP
+
+mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TSP
+mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TSP\config
+mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TSP\sqls
+mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TSP\layout
+exit 0</PreBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PostBuildEvent>copy $(ProjectDir)$(OutDir)CXCTSP.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\
+copy $(ProjectDir)Config\*.xml  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TSP\config\
+copy $(ProjectDir)sqls\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TSP\sqls\
+copy $(ProjectDir)layout\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TSP\layout\</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

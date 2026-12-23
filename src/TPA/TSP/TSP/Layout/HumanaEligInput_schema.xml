@@ -1,0 +1,30 @@
+<Table Name="Eligibility" FileFormat="Delimited" Delimiter="|" HasHeaderRow="false">
+
+<Field Name="FirstName" DataType="String"/>
+<Field Name="LastName" DataType="String" />
+<Field Name="DOB" DataType="String" />
+<Field Name="MailStreet1" DataType="String" />
+<Field Name="MailStreet2" DataType="String" />
+<Field Name="MailCity" DataType="String" />
+<Field Name="MailState" DataType="String" />
+<Field Name="MailZip" DataType="String" />
+<Field Name="Filler1" DataType="String" />
+<Field Name="ResidenceStreet1" DataType="String" />
+<Field Name="ResidenceStreet2" DataType="String" />
+<Field Name="ResidenceCity" DataType="String" />
+<Field Name="ResidenceState" DataType="String" />
+<Field Name="ResidenceZip" DataType="String" />
+<Field Name="Filler2" DataType="String" />
+<Field Name="MaritalStatus" DataType="String" />
+<Field Name="Sex" DataType="String" />
+<Field Name="GroupID" DataType="String" />
+<Field Name="BenefitID" DataType="String" />
+<Field Name="CategoryID" DataType="String" />
+<Field Name="BenefitEffectiveDate" DataType="String" />
+<Field Name="BenefitTermDateIfAny" DataType="String" />
+<Field Name="BenefitTermReasonCodeIfAny" DataType="String" />
+<Field Name="MedicareID" DataType="String"/>
+<Field Name="MemberPhoneNumber" DataType="String"/>
+ </Table>
+
+

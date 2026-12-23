@@ -1,0 +1,36 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter=";" HasHeaderRow="false" >
+
+
+  
+  <Field Name="FTP-BL-PAYMENT-LINE-NUMBER" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="FTP-BL-PLACE-OF-SERVICE" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="FTP-BL-TYPE-OF-SERVICE" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="FTP-BL-PROCEDURE-CODE" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="FTP-BL-CPT-MODIFIER-1" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="FTP-BL-PROVIDER-NUMBER" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="FTP-BL-MED-PROVIDER-NAME-ZIP" DataType="String" Quoted="false" Length="33"/>
+  <Field Name="FTP-BL-AMOUNT-TYPE" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="FTP-BL-PROVIDER-SPECIALTY" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="FTP-BL-ICD9-DIAGNOSIS-CODE" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="FTP-BL-CHARGE-AMOUNT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="FTP-BL-BASIC-COVERED-AMOUNT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="FTP-BL-BASIC-APPLIED-TO-DEDUCT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="FTP-BL-BASIC-AMOUNT-PAID" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="FTP-BL-MM-COVERED-AMOUNT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="FTP-BL-MM-APPLIED-TO-DEDUCT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="FTP-BL-MM-AMOUNT-PAID" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="FTP-BL-FIRST-DATE-OF-SERVICE" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="FTP-BL-LAST-DATE-OF-SERVICE" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="FTP-BL-OI-TOTAL-AMOUNT-PAID" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="FTP-BL-NC-AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="FTP-BL-COINS-AMT" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="FTP-BL-BASE-GROSS-PAY" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="FTP-BL-MM-GROSS-PAY" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="FTP-BL-NBR" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="FTP-BL-CPT-MODIFIER-2" DataType="String" Quoted="false" Length="2"/>
+  
+
+
+</Table>
+
+

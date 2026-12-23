@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<StateParams>
+
+  
+  <TPA Id="TSP">
+    
+    <Carrier Id="Default">
+      <CXCAUDIT>
+        <SUBJECT>CXC Audit Report for Crossover Date </SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <TO_ADDR>geethat@cxcnetwork.com</TO_ADDR>
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+        <LIST_CARRIER_FEEDS>true</LIST_CARRIER_FEEDS>
+      </CXCAUDIT>
+
+
+      <PUSH>
+        <SUBJECT>Uploaded Carrier Eligibility Feed to TSP</SUBJECT>
+        <TARGET_FOLDER_OVERRRIDE>to_tsp\gat</TARGET_FOLDER_OVERRRIDE>
+        <VIA_FTP>false</VIA_FTP>
+        <FTP>
+          <HOST_NAME>67.228.5.26</HOST_NAME>
+          <USER_ID>cxc</USER_ID>
+          <PASSWORD>kebBMGYZ/4xXqjzat8xfZg==</PASSWORD>
+          <RETRY_ATTEMPTS>2</RETRY_ATTEMPTS>
+          <FOLDER_DELIMITER>/</FOLDER_DELIMITER>
+        </FTP>
+      </PUSH>
+
+
+    </Carrier>
+
+    
+    
+    <Carrier Id="Humana">
+
+      <INSERT_ELIG>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+        </SOURCE_INFO>
+      </INSERT_ELIG>
+
+      
+      <GEN_ELIG>
+        <FILTER>
+          <BASELINE_DATE>2012-01-01</BASELINE_DATE>
+          <PROCESSED_FLAGS>Y</PROCESSED_FLAGS>
+        </FILTER>
+        
+        <TARGET_INFO>
+          <FILE_NAME>TaxSaverPlan_Humana_CURRENTDATETIME.txt</FILE_NAME>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <TIME_FORMAT>hh-mm-ss</TIME_FORMAT>
+          <SORT_ORDER>Id</SORT_ORDER>
+        </TARGET_INFO>
+      
+      </GEN_ELIG>
+      
+    </Carrier>
+
+
+
+    <Carrier Id="MetLife">
+
+      <INSERT_ELIG>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+        </SOURCE_INFO>
+      </INSERT_ELIG>
+
+
+      <GEN_ELIG>
+        <FILTER>
+          <BASELINE_DATE>2012-01-01</BASELINE_DATE>
+          <PROCESSED_FLAGS>Y</PROCESSED_FLAGS>
+        </FILTER>
+
+        <TARGET_INFO>
+          <FILE_NAME>TaxSaverPlan_MetLife_CURRENTDATETIME.txt</FILE_NAME>
+
+          <SORT_ORDER>IsStatic, Id</SORT_ORDER>
+        </TARGET_INFO>
+
+      </GEN_ELIG>
+      
+    </Carrier>
+
+
+
+
+    <Carrier Id="UHC">
+
+      <INSERT_ELIG>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+        </SOURCE_INFO>
+      </INSERT_ELIG>
+
+
+      <GEN_ELIG>
+        <FILTER>
+          <BASELINE_DATE>2012-01-01</BASELINE_DATE>
+          <PROCESSED_FLAGS>Y</PROCESSED_FLAGS>
+        </FILTER>
+
+        <TARGET_INFO>
+          <FILE_NAME>TaxSaverPlan_UHC_CURRENTDATETIME.txt</FILE_NAME>
+
+          <SORT_ORDER>IsStatic, Id</SORT_ORDER>
+        </TARGET_INFO>
+
+      </GEN_ELIG>
+
+    </Carrier>
+
+
+
+    <Carrier Id="ExpressScripts">
+
+      <INSERT_ELIG>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyyMMdd</DATE_FORMAT>
+        </SOURCE_INFO>
+      </INSERT_ELIG>
+
+
+      <GEN_ELIG>
+        <FILTER>
+          <BASELINE_DATE>2012-01-01</BASELINE_DATE>
+          <PROCESSED_FLAGS>Y</PROCESSED_FLAGS>
+        </FILTER>
+
+        <TARGET_INFO>
+          <FILE_NAME>TaxSaverPlan_ExpressScripts_CURRENTDATETIME.txt</FILE_NAME>
+
+          <SORT_ORDER>IsStatic, Id</SORT_ORDER>
+          <HEADER_TRAILER_DEFAULTS>
+            <CUSTOMER_ID>3736</CUSTOMER_ID>
+            <CUSTOMER_NAME>GATES</CUSTOMER_NAME>
+            <JOB_NAME>ENROLLMT</JOB_NAME>
+            <RECORD_LENGTH>1000</RECORD_LENGTH>
+            <BLOCK_SIZE>1000</BLOCK_SIZE>
+            <CONTACT_PERSON>Diane Trickel </CONTACT_PERSON>
+            <PHONE_NUMBER>3037444403</PHONE_NUMBER>
+            <PROCESS_MODE>P</PROCESS_MODE>
+            <VERSION_NUMBER>3</VERSION_NUMBER>
+            <RELEASE_NUMBER>2</RELEASE_NUMBER>
+            <UPDATE_TYPE>P</UPDATE_TYPE>
+            <TRANSMISSION_NUMBER></TRANSMISSION_NUMBER>
+          </HEADER_TRAILER_DEFAULTS>
+          
+        </TARGET_INFO>
+
+      </GEN_ELIG>
+
+    </Carrier>
+    
+  </TPA>
+  
+
+  
+</StateParams>

@@ -1,0 +1,26 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="true" DateFormat="yyyyMMdd">
+
+  <Field Name="Record_Type" DataType="String" Length="1"/>
+  <Field Name="Subscriber_Primary_Id" DataType="String" Length="9"/>
+  <Field Name="Subscriber_Alternate_Id" DataType="String" Length="9"/>
+  <Field Name="Group_Number" DataType="String" Length="10"/>
+  <Field Name="Subscriber_Last_Name" DataType="String" Length="35"/>
+  <Field Name="Subscriber_First_Name" DataType="String" Length="25"/>
+  <Field Name="Patient_Last_Name" DataType="String" Length="35"/>
+  <Field Name="Patient_First_Name" DataType="String" Length="25"/>
+  <Field Name="Patient_Date_Of_Birth" DataType="DateTime" Length="8"/>
+  <Field Name="Claim_Number" DataType="String" Length="9"/>
+  <Field Name="Claim_Generation" DataType="String" Length="1"/>
+  <Field Name="Date_Of_Service" DataType="DateTime" Length="8"/>
+  <Field Name="Procedure_Code" DataType="String" Length="5"/>
+  <Field Name="Claim_Adjudication_Date" DataType="DateTime" Length="8"/>
+  <Field Name="Charged_Amount" DataType="String" Length="9"/>
+  <Field Name="Deductible_Amount" DataType="String" Length="9"/>
+  <Field Name="Coinsurance_Amount" DataType="String" Length="9"/>
+  <Field Name="Patient_Responsibility_Amount" DataType="String" Length="9"/>
+  <Field Name="Activity_Date" DataType="DateTime" Length="8"/>
+  <Field Name="Processing_Policy" DataType="String" Length="3"/>
+  <Field Name="Procedure_Line_Number" DataType="String" Length="3"/>
+  <Field Name="Filler" DataType="String" Length="12"/>
+
+</Table>

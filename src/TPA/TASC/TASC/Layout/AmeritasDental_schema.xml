@@ -1,0 +1,32 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="true">
+
+    <Field Name="CLAIM_NUMBER" DataType="String" Quoted="false" Length="12"/>
+    <Field Name="POLICY_NUMBER" DataType="String" Quoted="false" Length="10"/>
+    <Field Name="CERTIFICATE_NUMBER" DataType="String" Quoted="false" Length="10"/>
+    <Field Name="EMPLOYEE_LAST_NAME" DataType="String" Quoted="false" Length="40"/>
+    <Field Name="EMPLOYEE_FIRST_NAME" DataType="String" Quoted="false" Length="40"/>
+    <Field Name="EMPLOYEE_DATE_OF_BIRTH" DataType="String" Quoted="false" Length="8"/>
+    <Field Name="EMPLOYEE_SSN" DataType="String" Quoted="false" Length="9"/>
+    <Field Name="EMPLOYEE_ZIP_CODE" DataType="String" Quoted="false" Length="5"/>
+    <Field Name="PATIENT_LAST_NAME" DataType="String" Quoted="false" Length="40"/>
+    <Field Name="PATIENT_FIRST_NAME" DataType="String" Quoted="false" Length="40"/>
+    <Field Name="PATIENT_DATE_OF_BIRTH" DataType="String" Quoted="false" Length="8"/>
+    <Field Name="PATIENT_GENDER" DataType="String" Quoted="false" Length="1"/>
+    <Field Name="PATIENT_RELATION" DataType="String" Quoted="false" Length="1"/>
+    <Field Name="PROVIDER_NAME" DataType="String" Quoted="false" Length="40"/>
+    <Field Name="PROVIDER_TAX_ID" DataType="String" Quoted="false" Length="9"/>
+    <Field Name="DATE_OF_SERVICE" DataType="String" Quoted="false" Length="8"/>
+    <Field Name="ADA_PROCEDURE_CODE" DataType="String" Quoted="false" Length="5"/>
+    <Field Name="TOOTH_NUMBER" DataType="String" Quoted="false" Length="2"/>
+    <Field Name="BILLED_AMOUNT" DataType="String" Quoted="false" Length="9"/>
+    <Field Name="ALLOWED_AMOUNT" DataType="String" Quoted="false" Length="9"/>
+    <Field Name="DEDUCTIBLE" DataType="String" Quoted="false" Length="9"/>
+    <Field Name="COINSURANCE" DataType="String" Quoted="false" Length="9"/>
+    <Field Name="EXCLUDED_BY_MAXIMUM" DataType="String" Quoted="false" Length="9"/>
+    <Field Name="PAID_AMOUNT" DataType="String" Quoted="false" Length="9"/>
+    <Field Name="DENIED_AMOUNT" DataType="String" Quoted="false" Length="9"/>
+    <Field Name="REASON_DENIED" DataType="String" Quoted="false" Length="4"/>
+
+</Table>
+
+

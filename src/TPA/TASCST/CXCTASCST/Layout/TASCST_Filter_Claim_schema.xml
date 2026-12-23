@@ -1,0 +1,3 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="True">
+	<Field Name="ClaimNumber" DataType="String" Quoted="false"  />
+</Table>

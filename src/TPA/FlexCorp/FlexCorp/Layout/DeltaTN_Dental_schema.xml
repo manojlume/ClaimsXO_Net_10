@@ -1,0 +1,19 @@
+<Table Name="Claim" FileFormat="Delimited" HasHeaderRow="true" HasTrailerRow="false">
+
+  <Field Name="Social_Security_Number" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="Group_Number" DataType="String" Quoted="false" Length="7"/>
+  <Field Name="SubGroup_Number" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="Subscriber_Last_Name" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="Subscriber_First_Name" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="Patient_Last_Name" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="Patient_First_Name" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="Claim_Number" DataType="String" Quoted="false" Length="13"/>
+  <Field Name="Claim_Type_Code" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="Check_Issue_Date" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Date_of_Service" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Procedure_Code" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="Patient_Payment_Amount" DataType="String" Quoted="false" Length="8"/>
+  
+</Table>
+
+

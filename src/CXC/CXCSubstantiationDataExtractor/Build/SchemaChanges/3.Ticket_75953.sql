@@ -1,0 +1,1 @@
+﻿alter table FeedsData alter column CarrierId nvarchar(20) null;

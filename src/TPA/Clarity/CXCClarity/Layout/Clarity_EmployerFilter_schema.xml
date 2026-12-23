@@ -1,0 +1,15 @@
+<Table Name="Client" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false" >
+
+  <Field Name="EmployerId" DataType="String" />
+  <Field Name="EmployerName" DataType="String" />
+  <Field Name="PlanId" DataType="String" />
+  <Field Name="PlanType" DataType="String" />
+  <Field Name="PlanStart" DataType="String" />
+  <Field Name="PlanEnd" DataType="String" />
+  <Field Name="GracePeriod" DataType="String" />
+  <Field Name="RunOut" DataType="String" />
+  <Field Name="MinimumElection" DataType="String" />
+  <Field Name="MaximumElection" DataType="String" />
+  <Field Name="RunOutForTermedEE" DataType="String" />
+ 
+</Table>

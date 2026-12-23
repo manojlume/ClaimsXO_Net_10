@@ -1,0 +1,49 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="false"  NoOfTopDataRowsToSkip="0">
+
+  <Field Name="RowID" DataType="String" Quoted="false" />
+  <Field Name="CertNo" DataType="String" Quoted="false" />
+  <Field Name="WID" DataType="String" Quoted="false" />
+  <Field Name="PatientAcctNumber" DataType="String" Quoted="false" />
+  <Field Name="GroupNumber" DataType="String" Quoted="false" />
+  <Field Name="Unit" DataType="String" Quoted="false" />
+  <Field Name="GrpName" DataType="String" Quoted="false" />
+  <Field Name="SubLast" DataType="String" Quoted="false" />
+  <Field Name="SubFirst" DataType="String" Quoted="false" />
+  <Field Name="PatLast" DataType="String" Quoted="false" />
+  <Field Name="PatFirst" DataType="String" Quoted="false" />
+  <Field Name="PatDOB" DataType="String" Quoted="false" />
+  <Field Name="NPI" DataType="String" Quoted="false" />
+  <Field Name="TaxID" DataType="String" Quoted="false" />
+  <Field Name="ProvID" DataType="String" Quoted="false" />
+  <Field Name="PaidDate" DataType="String" Quoted="false" />
+  <Field Name="ICN" DataType="String" Quoted="false" />
+  <Field Name="ProvName" DataType="String" Quoted="false" />
+  <Field Name="ProvAddr1" DataType="String" Quoted="false" />
+  <Field Name="ProvAddr2" DataType="String" Quoted="false" />
+  <Field Name="ProvCity" DataType="String" Quoted="false" />
+  <Field Name="ProvST" DataType="String" Quoted="false" />
+  <Field Name="ProvZip" DataType="String" Quoted="false" />
+  <Field Name="SubLiab" DataType="String" Quoted="false" />
+  <Field Name="MCarePaid" DataType="String" Quoted="false" />
+  <Field Name="OCarrPaid" DataType="String" Quoted="false" />
+  <Field Name="TotCharge" DataType="String" Quoted="false" />
+  <Field Name="PayAsgn" DataType="String" Quoted="false" />
+  <Field Name="FirstDOS" DataType="String" Quoted="false" />
+  <Field Name="LastDOS" DataType="String" Quoted="false" />
+  <Field Name="Charge" DataType="String" Quoted="false" />
+  <Field Name="Deduct" DataType="String" Quoted="false" />
+  <Field Name="Coins" DataType="String" Quoted="false" />
+  <Field Name="Copay" DataType="String" Quoted="false" />
+  <Field Name="Limitations" DataType="String" Quoted="false" />
+  <Field Name="ProvSvgs" DataType="String" Quoted="false" />
+  <Field Name="OthrInsLiab" DataType="String" Quoted="false" />
+  <Field Name="PrevPaid" DataType="String" Quoted="false" />
+  <Field Name="COBSave" DataType="String" Quoted="false" />
+  <Field Name="Allowed" DataType="String" Quoted="false" />
+  <Field Name="Settled" DataType="String" Quoted="false" />
+  <Field Name="POS" DataType="String" Quoted="false" />
+  <Field Name="SvcType" DataType="String" Quoted="false" />
+  <Field Name="Msg" DataType="String" Quoted="false" />
+
+</Table>
+

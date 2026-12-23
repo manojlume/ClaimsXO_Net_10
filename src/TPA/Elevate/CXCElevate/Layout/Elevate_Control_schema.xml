@@ -1,0 +1,18 @@
+﻿<Table Name="Client" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" DateFormat="yyyy-MM-dd">
+
+  <Field Name="EmployerId" DataType="String" />
+  <Field Name="EmployerName" DataType="String" />
+  <Field Name="CarrierId" DataType="String" />
+  <Field Name="PlanStartDate" DataType="DateTime" />
+  <Field Name="PlanEndDate" DataType="DateTime" />
+  <Field Name="RunOutEndDate" DataType="DateTime" />
+  <Field Name="MedicalCopayIsCovered" DataType="String" />
+  <Field Name="MedicalDeductibleIsCovered" DataType="String" />
+  <Field Name="MedicalCoInsuranceIsCovered" DataType="String" />
+  <Field Name="RxCopayIsCovered" DataType="String" />
+  <Field Name="RxDeductibleIsCovered" DataType="String" />
+  <Field Name="RxCoInsuranceIsCovered" DataType="String" />
+  <Field Name="DentalIsCovered" DataType="String" />
+  <Field Name="MedicalPayTheProvider" DataType="String" />
+
+</Table>

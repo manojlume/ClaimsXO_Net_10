@@ -1,0 +1,70 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false" DateFormat="yyyy-MM-dd">
+
+	<Field Name="GROUP-PRFX" DataType="String" Length="2"/>
+	<Field Name="GROUP-BASE" DataType="String" Length="5"/>
+	<Field Name="GROUP-SUFX" DataType="String" Length="2"/>
+	<Field Name="SUBSCR-ID" DataType="String" Length="12"/>
+	<Field Name="PAT-ID" DataType="String" Length="3"/>
+	<Field Name="RELATIONSHIP" DataType="String" Length="1"/>
+	<Field Name="CLAIM NUMBER" DataType="String" Length="9"/>
+	<Field Name="SUB-CLM-NO" DataType="String" Length="2"/>
+	<Field Name="CLM-ADJ-NO" DataType="String" Length="2"/>
+	<Field Name="ITS-CLAIM-NO" DataType="String" Length="18"/>
+	<Field Name="DTE-SRVC-BEG" DataType="DateTime" Length="10"/>
+	<Field Name="DTE-SRVC-END" DataType="DateTime" Length="10"/>
+	<Field Name="DTE-RECV'D" DataType="DateTime" Length="10"/>
+	<Field Name="DTE-PROCS" DataType="DateTime" Length="10"/>
+	<Field Name="DTE-DISP" DataType="DateTime" Length="10"/>
+	<Field Name="SUBS-LNAME" DataType="String" Length="20"/>
+	<Field Name="SUBS-FNAME" DataType="String" Length="10"/>
+	<Field Name="PAT-LNAME" DataType="String" Length="20"/>
+	<Field Name="PAT-FIRST-NAME" DataType="String" Length="20"/>
+	<Field Name="PAT_DOB" DataType="DateTime" Length="10"/>
+	<Field Name="SUBS-ADDRESS1" DataType="String" Length="30"/>
+	<Field Name="SUBS-ADDRESS2" DataType="String" Length="20"/>
+	<Field Name="SUBS-ADDRESS3" DataType="String" Length="20"/>
+	<Field Name="SUBS-CITY" DataType="String" Length="20"/>
+	<Field Name="SUBS-STATE" DataType="String" Length="5"/>
+	<Field Name="SUBS-ZIP-CD" DataType="String" Length="9"/>
+	<Field Name="FILLER1" DataType="String" Length="4"/>
+	<Field Name="PRIM-PVDR-NO" DataType="String" Length="25"/>
+	<Field Name="PRV-ALPHA-NME" DataType="String" Length="40"/>
+	<Field Name="PRV-ADDRESS2" DataType="String" Length="30"/>
+	<Field Name="PRV-CITY" DataType="String" Length="30"/>
+	<Field Name="PRV-STATE" DataType="String" Length="5"/>
+	<Field Name="PRV-ZIP-CD" DataType="String" Length="9"/>
+	<Field Name="FILLER2" DataType="String" Length="1"/>
+	<Field Name="BILLING - NPI" DataType="String" Length="25"/>
+	<Field Name="RENDERING - NPI" DataType="String" Length="25"/>
+	<Field Name="PRVDR-SPECLTY" DataType="String" Length="2"/>
+	<Field Name="PROVDR-TYPE" DataType="String" Length="1"/>
+	<Field Name="PAY-TO-CD" DataType="String" Length="1"/>
+	<Field Name="RPT-PLACE-TRTMT" DataType="String" Length="1"/>
+	<Field Name="RPT-TYP-OF-SRVC" DataType="String" Length="1"/>
+	<Field Name="AMMS-STAT-CD" DataType="String" Length="5"/>
+	<Field Name="LINE-NO" DataType="String" Length="6"/>
+	<Field Name="COVR-INDC" DataType="String" Length="4"/>
+	<Field Name="COB-CD" DataType="String" Length="3"/>
+	<Field Name="QUANTITY" DataType="String" Length="8"/>
+	<Field Name="QUANTITY-SIGN" DataType="String" Length="1"/>
+	<Field Name="DENT-CLASS" DataType="String" Length="5"/>
+	<Field Name="PRECERT_IND" DataType="String" Length="7"/>
+	<Field Name="REV_CD" DataType="String" Length="4"/>
+	<Field Name="BENE_TYP" DataType="String" Length="2"/>
+	<Field Name="DRG-DRUG-NO" DataType="String" Length="3"/>
+	<Field Name="FILLER3" DataType="String" Length="18"/>
+	<Field Name="AMT-DEDN" DataType="Decimal" Length="16"/>
+	<Field Name="SPECL-DED" DataType="Decimal" Length="16"/>
+	<Field Name="COINS-RATE" DataType="Decimal" Length="16"/>
+	<Field Name="FILLER4" DataType="String" Length="32"/>
+	<Field Name="AMMS-MED-ELIG-CD" DataType="String" Length="4"/>
+	<Field Name="FILLER5" DataType="String" Length="19"/>
+	<Field Name="ALTID" DataType="String" Length="20"/>
+	<Field Name="ClaimsInfo" DataType="String" Length="148"/>
+	<Field Name="HRA-PAID-AMT" DataType="Decimal" Length="12"/>
+	<Field Name="HRA-ELIG-AMT" DataType="Decimal" Length="12"/>
+	<Field Name="SCRAMBLED ID" DataType="String" Length="25"/>
+	<Field Name="CLI_NO" DataType="String" Length="5"/>
+	<Field Name="FILLER6" DataType="String" Length="19"/>
+
+</Table>

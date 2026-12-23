@@ -1,0 +1,75 @@
+<Table Name="Eligibility" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false" DateFormat="MMddyyyy" >
+
+
+  <Field Name="TransactionCode" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="CustomerNumber" DataType="String" Quoted="false" Length="7" AddLeadingZerosIfNotEmpty="true"/>
+  <Field Name="EmployeeNumber" DataType="String" Quoted="false" Length="11" AddLeadingZerosIfNotEmpty="true"/>
+  <Field Name="Filler" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="MemberSocialSecurityNumber" DataType="String" Quoted="false" Length="9" AddLeadingZerosIfNotEmpty="true"  />
+  <Field Name="MemberLastName" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="MemberFirstName" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="MemberMiddleInitial" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MemberDateOfBirth" DataType="DateTime" Quoted="false" Length="8" />
+  <Field Name="MemberMaritalStatus" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MemberSex" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="RelationshipCode" DataType="String" Quoted="false" Length="2" AddLeadingZerosIfNotEmpty="true"/>
+  <Field Name="EmployeeEmploymentDate" DataType="DateTime" Quoted="false" Length="8"/>
+  <Field Name="PersonnelIdentification" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="ReservedFiller" DataType="String" Quoted="false" Length="24"/>
+  <Field Name="SurvivorIndicator" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="SurvivorSocialSecurityNumber" DataType="String" Quoted="false" Length="9" AddLeadingZerosIfNotEmpty="true"/>
+  <Field Name="SurvivorLastName" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="SurvivorFirstName" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="ForeignAddressIndicator" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="StreetAddress" DataType="String" Quoted="false" Length="32"/>
+  <Field Name="AddressLine2" DataType="String" Quoted="false" Length="32"/>
+  <Field Name="City" DataType="String" Quoted="false" Length="21"/>
+  <Field Name="State" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="ZipCode" DataType="String" Quoted="false" Length="9"/>
+  
+  <Field Name="CoverageType1" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="CoverageStartDate1" DataType="DateTime" Quoted="false" Length="8" />
+  <Field Name="CoverageStopDate1" DataType="DateTime" Quoted="false" Length="8" />
+  <Field Name="GroupNumber1" DataType="String" Quoted="false" Length="7"  AddLeadingZerosIfNotEmpty="true"/>
+  <Field Name="Subdivision1" DataType="String" Quoted="false" Length="4"  AddLeadingZerosIfNotEmpty="true"/>
+  <Field Name="Branch1" DataType="String" Quoted="false" Length="4"  AddLeadingZerosIfNotEmpty="true"/>
+  <Field Name="PlanCode1" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="StatusCode1" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MembersCoveredCode1" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="COBRAIndicator1" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="EligibilityUtility11" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="EligibilityUtility21" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="EligibilityUtility31" DataType="String" Quoted="false" Length="8"/>
+  
+  <Field Name="CoverageType2" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="CoverageStartDate2" DataType="DateTime" Quoted="false" Length="8" />
+  <Field Name="CoverageStopDate2" DataType="DateTime" Quoted="false" Length="8" />
+  <Field Name="GroupNumber2" DataType="String" Quoted="false" Length="7" />
+  <Field Name="Subdivision2" DataType="String" Quoted="false" Length="4" />
+  <Field Name="Branch2" DataType="String" Quoted="false" Length="4" />
+  <Field Name="PlanCode2" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="StatusCode2" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MembersCoveredCode2" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="COBRAIndicator2" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="EligibilityUtility12" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="ligibilityUtility22" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="EligibilityUtility32" DataType="String" Quoted="false" Length="8"/>
+  
+  <Field Name="CoverageType3" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="CoverageStartDate3" DataType="DateTime" Quoted="false" Length="8" />
+  <Field Name="CoverageStopDate3" DataType="DateTime" Quoted="false" Length="8" />
+  <Field Name="GroupNumber3" DataType="String" Quoted="false" Length="7" />
+  <Field Name="Subdivision3" DataType="String" Quoted="false" Length="4" />
+  <Field Name="Branch3" DataType="String" Quoted="false" Length="4" />
+  <Field Name="PlanCode3" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="StatusCode3" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MembersCoveredCode3" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="COBRAIndicator3" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="EligibilityUtility13" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="EligibilityUtility23" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="EligibilityUtility33" DataType="String" Quoted="false" Length="8"/>
+  
+
+</Table>
+
+

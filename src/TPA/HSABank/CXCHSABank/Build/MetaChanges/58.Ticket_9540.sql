@@ -1,0 +1,1 @@
+﻿update CXCMap set TableColumnName='UserDefined3' where mapid='BCBSMNClaim' and columnname='AdjustmentDate'

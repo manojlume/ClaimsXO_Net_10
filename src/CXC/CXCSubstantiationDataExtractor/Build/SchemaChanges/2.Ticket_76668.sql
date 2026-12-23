@@ -1,0 +1,1 @@
+﻿alter table dbo.TransactionsData alter column ServiceDate date null;

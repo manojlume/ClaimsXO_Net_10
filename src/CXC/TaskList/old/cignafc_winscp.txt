@@ -1,0 +1,6 @@
+option batch on
+option confirm off
+open cignafc
+get *.txt
+rm *.txt
+exit

@@ -1,0 +1,8 @@
+option batch on
+option confirm off
+open %CXC_ELEVATE_FTP_CONNECTION%
+
+put %CXC_ELEVATE_CXCFTP_FOLDER%\fromCXC\import\Elevate_*.csv "./fromCXC/import/"
+put %CXC_ELEVATE_CXCFTP_FOLDER%\fromCXC\manual\Elevate_Manual_*.csv "./fromCXC/manual/"
+
+exit

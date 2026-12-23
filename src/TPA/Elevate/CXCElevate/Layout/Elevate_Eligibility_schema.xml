@@ -1,0 +1,14 @@
+﻿<Table Name="Eligibility" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" DateFormat="yyyy-MM-dd">
+  <Field Name="EmployerID" DataType="String" />
+  <Field Name="EmployerName" DataType="String" />
+  <Field Name="EmployeeFirstName" DataType="String" />
+  <Field Name="EmployeeLastName" DataType="String" />
+  <Field Name="EmployeeSSN" DataType="String" />
+  <Field Name="CoverageType" DataType="String" />
+  <Field Name="DependantFirstName" DataType="String" />
+  <Field Name="DependantLastName" DataType="String" />
+  <Field Name="DependantSSN" DataType="String" />
+  <Field Name="CoverageStartDate" DataType="DateTime" />
+  <Field Name="CoverageEndDate" DataType="DateTime" />
+</Table>
+

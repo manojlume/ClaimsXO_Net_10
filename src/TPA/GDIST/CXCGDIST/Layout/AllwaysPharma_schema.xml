@@ -1,0 +1,26 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false">
+  <Field  Name="NHP_Subscriber_ID" />
+  <Field  Name="Subscriber_SSN" />
+  <Field  Name="Subscriber_First_Name" />
+  <Field  Name="Subscriber_Last_Name" />
+  <Field  Name="NHP_Member_ID" />
+  <Field  Name="Member_First_Name" />
+  <Field  Name="Member_Last_Name" />
+  <Field  Name="Member_SSN" />
+  <Field  Name="Relationship_to_Subscriber_Code" />
+  <Field  Name="Relationship_to_Subscriber_Description" />
+  <Field  Name="Carrier_ID" />
+  <Field  Name="External_Account_ID" />
+  <Field  Name="NHP_Account_Number" />
+  <Field  Name="Division_Number" />
+  <Field  Name="Claim_Number" />
+  <Field  Name="Reversal_Claim" />
+  <Field  Name="Adjustment_Type" />
+  <Field  Name="Pharmacy_Name" />
+  <Field  Name="Pharmacy_Number" />
+  <Field  Name="Coinsurance_Amount" />
+  <Field  Name="Copay_Amount" />
+  <Field  Name="Deductible_Amount" />
+  <Field  Name="Fill_Date" />
+  <Field  Name="Payment_Date" />
+</Table>

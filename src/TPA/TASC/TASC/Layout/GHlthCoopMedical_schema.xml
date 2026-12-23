@@ -1,0 +1,24 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="~"  HasHeaderRow="true" HasTrailerRow="true" PrefixCharacter="^">
+
+  <Field Name="TransferID" DataType="String" Quoted="false"/>
+  <Field Name="PolicyNumber" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="PartnerID" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="SSN" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="InsuredID" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="DepID" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="PtName" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="InsuredName" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="Provider" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="SrvStartDate" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="SrvEndDate" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="Filler1" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="Deductible" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="Filler2" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="CoInsurance" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="Filler3" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="Copay" DataType="String" Quoted="false" Prefixed="true" />
+  <Field Name="PartnerClaimID" DataType="String" Quoted="false" Prefixed="true" />
+
+</Table>
+
+

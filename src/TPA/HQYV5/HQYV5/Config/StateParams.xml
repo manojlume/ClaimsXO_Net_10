@@ -1,0 +1,238 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<StateParams>
+
+
+  <TPA Id="HQYV5">
+
+    <Carrier Id="Default">
+
+      <TRUNCATE>
+        <CHANNEL_SPECIFIC_FILTER>
+          <TABLE_NAME>EmployerRule</TABLE_NAME>
+        </CHANNEL_SPECIFIC_FILTER>
+      </TRUNCATE>
+
+      
+      <INSERT_ELIGIBILITY_FILTER>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+        </SOURCE_INFO>
+
+        <DEFAULT_VALUES>
+          <DATA_TYPE>Eligibility</DATA_TYPE>
+		</DEFAULT_VALUES>
+      </INSERT_ELIGIBILITY_FILTER>
+
+
+	<MAINTAIN_ELIGIBILITY>
+		<DELETE_FROM_FEED_RECORDS>true</DELETE_FROM_FEED_RECORDS>
+        <MAX_SPENDDOWN_PERIOD_IN_MONTHS>26</MAX_SPENDDOWN_PERIOD_IN_MONTHS>
+	</MAINTAIN_ELIGIBILITY>
+
+	<INSERT_CLAIM>
+
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+          <USE_DUMMY_CLAIM_LINE_NUMBER>true</USE_DUMMY_CLAIM_LINE_NUMBER>
+        </SOURCE_INFO>
+
+        <FLAGS>
+          <UPDATE_EIN_BASED_ON_GROUP>False</UPDATE_EIN_BASED_ON_GROUP>
+          <REVERSE_GROUP_MAP>False</REVERSE_GROUP_MAP>
+          <CHECK_FOR_DUPLICATES>False</CHECK_FOR_DUPLICATES>
+          <CONTINUE_TO_NEXT_FEED_ON_CUSTOM_ERROR>True</CONTINUE_TO_NEXT_FEED_ON_CUSTOM_ERROR>
+        </FLAGS>
+
+      </INSERT_CLAIM>
+
+
+      <INSERT_TRANSACTION>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>txt</CLAIM_FILE_EXTENSION>
+          <HAS_IMPLIED_DECIMAL>false</HAS_IMPLIED_DECIMAL>
+          <DATE_FORMAT>yyyy-MM-dd</DATE_FORMAT>
+        </SOURCE_INFO>
+
+        <FLAGS>
+          <CHECK_FOR_DUPLICATES>False</CHECK_FOR_DUPLICATES>
+        </FLAGS>
+      </INSERT_TRANSACTION>
+
+     
+      <INSERT_FINALIZED_CLAIM>
+        <SOURCE_INFO>
+          <FILE_EXTENSION>txt</FILE_EXTENSION>        
+        </SOURCE_INFO>            
+      </INSERT_FINALIZED_CLAIM>
+
+
+      <INSERT_FINALIZED_TRANSACTION>
+        <SOURCE_INFO>
+          <FILE_EXTENSION>txt</FILE_EXTENSION>        
+        </SOURCE_INFO>
+      </INSERT_FINALIZED_TRANSACTION>
+     
+
+      <VALIDATE_CONSOLIDATED_CLAIM>
+        <FLAGS>
+          <FLAG_FOR_ONLY_COPAY>false</FLAG_FOR_ONLY_COPAY>
+        </FLAGS>
+      </VALIDATE_CONSOLIDATED_CLAIM>
+
+      
+      <CONSOLIDATE_CLAIM>
+        <FLAGS>
+          <IGNORE_COPAY>false</IGNORE_COPAY>
+        </FLAGS>
+      </CONSOLIDATE_CLAIM>
+
+      
+      <MATCH_CLAIM>
+        <RULES>A4,A5_15,A5_45,A5_90,A5_130,A5_180,A5_230,A5_280,A5_330,A5_380,A5_430,A5_480,A5_530,A5_580,A5_630,A5_680,A5_730,A5_750,A7,A8_5,A8_10,C1_15,C1_45,C1_90,C1_130,C1_180,C1_230,C1_280,C1_330,C1_380,C1_430,C1_480,C1_530,C1_580,C1_630,C1_680,C1_730,C1_750,C2_15,C2_45,C2_90,C2_130,C2_180,C2_230,C2_280,C2_330,C2_380,C2_430,C2_480,C2_530,C2_580,C2_630,C2_680,C2_730,C2_750</RULES>
+        
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <BEFORE_COVERAGEEND_RUN_UNTIL_RULEPERIOD>${MatchClaimBeforeCoverageEndRunUntilRulePeriod}</BEFORE_COVERAGEEND_RUN_UNTIL_RULEPERIOD>  -->
+        <!-- #else -->
+        <BEFORE_COVERAGEEND_RUN_UNTIL_RULEPERIOD>230</BEFORE_COVERAGEEND_RUN_UNTIL_RULEPERIOD>
+        <!-- #endif -->
+		    <MATCH_ONLY_WITH_CLAIMS_WITH_SERVICE_DATE_ON_OR_AFTER_TRANSACTION_DATE>False</MATCH_ONLY_WITH_CLAIMS_WITH_SERVICE_DATE_ON_OR_AFTER_TRANSACTION_DATE>
+
+        <PLAN_END_RULE_CATEGORIES>X</PLAN_END_RULE_CATEGORIES>
+        <RULE_DAYS_INCREMENT>50</RULE_DAYS_INCREMENT>
+
+        <SEQUENTIALLY>False</SEQUENTIALLY>
+        <!-- #ifdef _xml_preprocess -->
+        <!--<MAX_THREAD_COUNT>${MaxThreadCount}</MAX_THREAD_COUNT>-->
+        <!-- #else -->
+        <MAX_THREAD_COUNT>4</MAX_THREAD_COUNT>
+        <!-- #endif -->
+
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <MAX_PARTICIPANT_COUNT>${MaxParticipantCount}</MAX_PARTICIPANT_COUNT>  -->
+        <!-- #else -->
+        <MAX_PARTICIPANT_COUNT>10000</MAX_PARTICIPANT_COUNT>
+        <!-- #endif -->
+        <CARRIER></CARRIER>
+        <EIN></EIN>
+		<!-- #ifdef _xml_preprocess -->
+        <!-- <NOT_IN_EINS>${NotInEINs}</NOT_IN_EINS>  -->
+        <!-- #else -->
+        <NOT_IN_EINS></NOT_IN_EINS>
+		<!-- #endif -->
+        <CHANNEL></CHANNEL>
+        <PARTICIPANT_SSN></PARTICIPANT_SSN>
+        <TPA_TRANSACTION_ID></TPA_TRANSACTION_ID>
+        <RESET_ALL_UNSUBSTANTIATED_TRANSACTIONS>True</RESET_ALL_UNSUBSTANTIATED_TRANSACTIONS>
+
+      </MATCH_CLAIM>
+
+      
+      <APPLY_PLAN_END>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <DAYS_AFTER_COVERAGE_PERIOD>${ApplyPlanEndDaysAfterCoveragePeriod}</DAYS_AFTER_COVERAGE_PERIOD>  -->
+        <!-- #else -->
+        <DAYS_AFTER_COVERAGE_PERIOD>70</DAYS_AFTER_COVERAGE_PERIOD>
+        <!-- #endif -->
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <XOUT_INVGRP_AND_NOSUBSTANT_DAYS_AFTER_SERVICE_DATE>${ApplyPlanEndXoutInvgrpNoSubstantDaysAfterServiceDate}</XOUT_INVGRP_AND_NOSUBSTANT_DAYS_AFTER_SERVICE_DATE>  -->
+        <!-- #else -->
+        <XOUT_INVGRP_AND_NOSUBSTANT_DAYS_AFTER_SERVICE_DATE>600</XOUT_INVGRP_AND_NOSUBSTANT_DAYS_AFTER_SERVICE_DATE>
+        <!-- #endif -->
+      </APPLY_PLAN_END>
+
+
+      <GEN_SUBSTANT_TRANSACTION>
+
+        <TARGET_INFO>
+          <FILE_NAME>HQYV5_MAT_CURRENTDATETIME.psv</FILE_NAME>
+          <DATETIME_FORMAT_IN_FILENAME>yyyyMMdd_HHmmss</DATETIME_FORMAT_IN_FILENAME>
+        </TARGET_INFO>
+        <UPDATE_COUNT_OF_TRANSACTIONS_PER_BATCH>500</UPDATE_COUNT_OF_TRANSACTIONS_PER_BATCH>
+        <TRANSACTION_TYPE>DCS</TRANSACTION_TYPE>
+        <FLAGS>
+          <INCLUDE_NOTE_DETAILS>True</INCLUDE_NOTE_DETAILS>
+        </FLAGS>
+      </GEN_SUBSTANT_TRANSACTION>
+
+
+      <CXCTRANSACTIONAUDIT>
+        <SUBJECT>AUDITREPORTDATE TPAID Substantiation Audit Report</SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${STXOTPAToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+        <FLAGS>
+          <SHOW_SUBSTANTIATION_PERCENT>False</SHOW_SUBSTANTIATION_PERCENT>
+        </FLAGS>
+
+      </CXCTRANSACTIONAUDIT>
+
+      
+      <CXCCLAIMAUDIT>
+        <SUBJECT>AUDITREPORTDATE TPAID Claims Audit Report</SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${STXOTPAToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+      </CXCCLAIMAUDIT>
+
+      
+      <GEN_MANUALEMPLOYEE>
+
+        <TARGET_INFO>
+          <FILE_NAME>HQYV5_MANUAL_EMPLOYEE_CURRENTDATETIME.csv</FILE_NAME>
+          <SORT_ORDER> Status, ParticipantSSN  </SORT_ORDER>
+          <FORMAT>DELIMITED</FORMAT>
+        </TARGET_INFO>
+
+        <UPDATE_COUNT_OF_EMPLOYEES_PER_BATCH>2000</UPDATE_COUNT_OF_EMPLOYEES_PER_BATCH>
+
+        <FLAGS>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <SET_PROCESSED_DATE_ONLY>True</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+      </GEN_MANUALEMPLOYEE>
+
+
+      <GEN_EMPLOYEECLAIM_BALANCEAMT>
+        <TARGET_INFO>
+          <FILE_NAME>HQYV5_EMPLOYEECLAIMBALAMT_CURRENTDATETIME.psv</FILE_NAME>
+          <DATETIME_FORMAT_IN_FILENAME>yyyyMMdd_HHmmss</DATETIME_FORMAT_IN_FILENAME>
+        </TARGET_INFO>
+        <FOR_DATE></FOR_DATE>
+      </GEN_EMPLOYEECLAIM_BALANCEAMT>
+
+
+      <ALERT_TPA>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${STXOTPAAlertsToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+      </ALERT_TPA>
+
+
+
+    </Carrier>
+
+
+    
+
+
+  </TPA>
+
+</StateParams>

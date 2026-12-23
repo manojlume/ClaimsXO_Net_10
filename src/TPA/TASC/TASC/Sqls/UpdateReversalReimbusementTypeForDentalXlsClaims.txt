@@ -1,0 +1,8 @@
+update Claim
+set ReimbursementType='R'
+where ISNULL(TotalPatientLiability,0)<0
+AND processed is null
+AND ServiceType ='D'
+AND EIN='360950820'
+AND CarrierId ='ABCBS'
+AND TPAId='TASC'

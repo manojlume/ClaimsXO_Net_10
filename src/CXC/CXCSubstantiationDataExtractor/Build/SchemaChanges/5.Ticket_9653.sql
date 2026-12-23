@@ -1,0 +1,27 @@
+﻿--Add the following 3 indexes to optimize performance of Search Claims and Search Txn pages:
+
+ 
+CREATE NONCLUSTERED INDEX [Index_CData_ClaimNumber] 
+ON [dbo].[ClaimsData]
+(
+	[ClaimNumber] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY] 
+GO
+ 
+
+
+CREATE NONCLUSTERED INDEX [IndexSTData_TransactionID] 
+ON [dbo].[SubstantiatedTransactionsData]
+(
+	[TPATransactionID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY] 
+GO
+
+
+ 
+CREATE NONCLUSTERED INDEX [IndexSTData_ClaimNumber] 
+ON [dbo].[SubstantiatedTransactionsData]
+(
+	[ClaimNumber] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY] 
+GO

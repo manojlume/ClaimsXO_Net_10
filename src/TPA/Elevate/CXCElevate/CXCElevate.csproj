@@ -1,0 +1,99 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>CXC.Elevate</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+	<OutputPath></OutputPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	<EnableDefaultItems>false</EnableDefaultItems>
+	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+	<GenerateDependencyFile>true</GenerateDependencyFile>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CXCCore">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCCore.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCDataAccess">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCFileWriter">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCFileWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCNotifier">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCNotifier.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCSecurity">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCSecurity.dll</HintPath>
+    </Reference>
+    <Reference Include="FileParser">
+      <HintPath>..\..\..\lib\thirdparty\FileParser.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Scripts\**" />
+    <EmbeddedResource Remove="Scripts\**" />
+    <None Remove="Scripts\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+	<Compile Include="Elevate_Constants.cs" />
+	<Compile Include="StateExecutor\Implementation\GenerateElevateClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\GenerateManualClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertEligibilityFilterState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertClientState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertExcellusPharmaClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\InsertExcellusMedicalClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\UpdatePreValidateState.cs" />
+	<Compile Include="StateExecutor\Implementation\ValidateClaimState.cs" />
+	<Compile Include="StateExecutor\Implementation\ValidateClientState.cs" />
+	<Compile Include="Utility\Elevate_SQLSource.cs" />
+	<Compile Include="Utility\Elevate_Helper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Build\MetaChanges\10.Ticket_75891.sql" />
+    <Content Include="Build\MetaChanges\11.Ticket_75997.sql" />
+    <Content Include="Build\MetaChanges\12.Ticket_76030.sql" />
+    <Content Include="Build\MetaChanges\13.Ticket_76947.sql" />
+    <Content Include="Build\MetaChanges\14.Ticket_76948.sql" />
+    <Content Include="Build\MetaChanges\2.Ticket_75823.sql" />
+    <Content Include="Build\MetaChanges\3.Ticket_75824.sql" />
+    <Content Include="Build\MetaChanges\4.Ticket_71746.sql" />
+    <Content Include="Build\MetaChanges\5.Ticket_75836.sql" />
+    <Content Include="Build\MetaChanges\6.Ticket_75825.sql" />
+    <Content Include="Build\MetaChanges\7.Ticket_75857.sql" />
+    <Content Include="Build\MetaChanges\8.Ticket_75888.sql" />
+    <Content Include="Build\MetaChanges\9.Ticket_75890.sql" />
+    <Content Include="Config\Executors.xml" />
+    <Content Include="Config\StateParams.xml" />
+    <Content Include="Layout\ElevateClaimGen_schema.xml" />
+    <Content Include="Layout\ElevateManualClaim_schema.xml" />
+    <Content Include="Layout\Elevate_Eligibility_schema.xml" />
+    <Content Include="Layout\Elevate_Control_schema.xml" />
+    <Content Include="Layout\Excellus_PharmaClaimRecord_schema.xml" />
+    <Content Include="Sqls\Meta.sql" />
+	<Content Include="Layout\Excellus_MedicalClaimRecord_schema.xml" />
+  </ItemGroup>
+    <ItemGroup>
+    <!--<PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.8" />-->
+	<!--<PackageReference Include="System.Security.Permissions" Version="10.0.8" />-->
+  </ItemGroup>
+    <ItemGroup>
+      <Folder Include="Build\DataChanges\" />
+    </ItemGroup>
+ <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="rmdir /S/Q  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Elevate&#xD;&#xA;&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Elevate&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Elevate\config&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Elevate\sqls&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Elevate\layout&#xD;&#xA;exit 0" />
+  </Target>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="copy $(ProjectDir)$(OutDir)CXCElevate.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\&#xD;&#xA; copy $(ProjectDir)Config\*.xml $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Elevate\config\&#xD;&#xA; copy $(ProjectDir)sqls\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Elevate\sqls\&#xD;&#xA; copy $(ProjectDir)layout\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\Elevate\layout\" />
+  </Target>
+</Project>

@@ -1,0 +1,35 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="	"  HasHeaderRow="true" HasTrailerRow="false">
+
+  <Field Name="ClientFederalId" DataType="String" Quoted="false"/>
+  <Field Name="ParticipantId" DataType="String" Quoted="false"/>
+  <Field Name="ParticipantIdIdentifierType" DataType="String" Quoted="false"/>
+  <Field Name="DependantId" DataType="String" Quoted="false"/>
+  <Field Name="FirstName" DataType="String" Quoted="false"/>
+  <Field Name="MiddleName" DataType="String" Quoted="false"/>
+  <Field Name="LastName" DataType="String" Quoted="false"/>
+  <Field Name="DateOfBirth" DataType="String" Quoted="false"/>
+  <Field Name="Phone" DataType="String" Quoted="false"/>
+  <Field Name="Address1" DataType="String" Quoted="false"/>
+  <Field Name="Address2" DataType="String" Quoted="false"/>
+  <Field Name="City" DataType="String" Quoted="false"/>
+  <Field Name="State" DataType="String" Quoted="false"/>
+  <Field Name="Zip" DataType="String" Quoted="false"/>
+  <Field Name="EmailAddress" DataType="String" Quoted="false"/>
+  <Field Name="EnrollPlanTypeId" DataType="String" Quoted="false"/>
+  <Field Name="EnrollCoverageTypeId" DataType="String" Quoted="false"/>
+  <Field Name="EffectiveDate" DataType="String" Quoted="false"/>
+  <Field Name="TerminationDate" DataType="String" Quoted="false"/>
+  <Field Name="CobraEffectiveDate" DataType="String" Quoted="false"/>
+  <Field Name="CobraTerminationDate" DataType="String" Quoted="false"/>
+  <Field Name="OtherId" DataType="String" Quoted="false"/>
+  <Field Name="Location" DataType="String" Quoted="false"/>
+  <Field Name="AddPostingCode" DataType="String" Quoted="false"/>
+  <Field Name="AddPostingDescription" DataType="String" Quoted="false"/>
+  <Field Name="AddPostingAmount" DataType="String" Quoted="false"/>
+  <Field Name="AddPostingEffectiveDate" DataType="String" Quoted="false"/>
+  <Field Name="DebitCardEnrollment" DataType="String" Quoted="false"/>
+  <Field Name="AutoReimbursement" DataType="String" Quoted="false"/>
+      
+</Table>
+
+

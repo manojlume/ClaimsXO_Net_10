@@ -1,0 +1,32 @@
+<Table Name="Participant" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false">
+
+  <!--<Meta RootNode="R1" PayloadGroupNode="PG1" PayloadNode="P1"/>-->
+  
+  <!--<Field  Name="PartEligStartDate" Length="8" />
+  <Field  Name="PartEligEndDate" Length="8" />
+  <Field  Name="PayorIdNum"  Length="50" Justification="right"/>
+  <Field  Name="SenderId" Length="10" />
+  <Field  Name="SAAContractNumber" Length="50" />
+  <Field  Name="ChannelTypeCd" Length="10" />
+  <Field  Name="AutoReimbursementInd" Length="10" />
+  <Field  Name="AcctType" Length="50" />
+  <Field  Name="EIN" Length="50" />-->
+
+  <Field  Name="SSN" Length="9" />
+  <Field  Name="EFFECTIVE-YEAR" Length="2" />
+  <Field  Name="GROUP-NUMBER"  Length="6" />
+  <Field  Name="SECTION-NUMBER" Length="4" />
+  <Field  Name="LAST-NAME" Length="20" />
+  <Field  Name="FIRST-NAME" Length="15" />
+  <Field  Name="MIDDLE-INITIAL" Length="1" />
+  <Field  Name="EFFECTIVE-DATE" Length="6" />
+  <Field  Name="STOPDATE" Length="6" />
+  <Field  Name="ENDDATE" Length="6" />
+  <Field  Name="DIRECTORY" Length="2" />
+  <Field  Name="SYSTEM-CODE" Length="1" />
+  <Field  Name="FILLER" Length="16" />
+  <Field  Name="DLC" Length="6" />
+   
+</Table>
+
+

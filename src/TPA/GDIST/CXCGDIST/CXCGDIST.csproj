@@ -1,0 +1,137 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>CXC.GDIST</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+	<OutputPath></OutputPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	<EnableDefaultItems>false</EnableDefaultItems>
+	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+	<GenerateDependencyFile>true</GenerateDependencyFile>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CXCCore">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCCore.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCDataAccess">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCFileWriter">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCFileWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCNotifier">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCNotifier.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCPayFlex">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCPayFlex.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCSecurity">
+      <HintPath>..\..\..\CXC\CXCEngine\bin\$(Configuration)\CXCSecurity.dll</HintPath>
+    </Reference>
+    <Reference Include="FileParser">
+      <HintPath>..\..\..\lib\thirdparty\FileParser.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Scripts\**" />
+    <EmbeddedResource Remove="Scripts\**" />
+    <None Remove="Scripts\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="GDIST_Constants.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateSubstantiatedTransactionsState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertEligibilityFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\PostClaimsInsertState.cs" />
+    <Compile Include="StateExecutor\Implementation\PostTransactionsInsertState.cs" />
+    <Compile Include="StateExecutor\Implementation\PostClaimsConsolidationState.cs" />
+	<Compile Include="Utility\GDIST_SQLSource.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\Executors.xml" />
+	<Content Include="Config\StateParams.xml" />
+	<Content Include="Layout\AetnaWeekly_Std_Medical_schema.xml" />
+	<Content Include="Layout\AetnaWeekly_Std_Pharma_schema.xml" />
+	<Content Include="Layout\AFI_schema.xml" />
+	<Content Include="Layout\AllwaysBehavioralHealth_schema.xml" />
+	<Content Include="Layout\AllwaysMedical_schema.xml" />
+	<Content Include="Layout\AllwaysPharma_schema.xml" />
+	<Content Include="Layout\AnthemMEABT_schema.xml" />
+	<Content Include="Layout\Anthem_schema.xml" />
+	<Content Include="Layout\BSNENYMedical_schema.xml" />
+	<Content Include="Layout\BSNENYPharma_schema.xml" />
+	<Content Include="Layout\Cigna_schema.xml" />
+	<Content Include="Layout\CommunityHealthOptions_schema.xml" />
+	<Content Include="Layout\CXC_GDIST_ManualEmployee_schema.xml" />
+	<Content Include="Layout\CXC_GDIST_SubstantiatedTransaction_schema.xml" />
+	<Content Include="Layout\Facets_CtCare_MedicalClaimRecord_schema.xml" />
+	<Content Include="Layout\Facets_CtCare_MemberRecord_schema.xml" />
+	<Content Include="Layout\Facets_CtCare_PharmacyClaimRecord_schema.xml" />
+	<Content Include="Layout\Facets_CtCare_ProviderRecord_schema.xml" />
+	<Content Include="Layout\Facets_CtCare_SpanRecord_schema.xml" />
+	<Content Include="Layout\FallonHealthMedical_schema.xml" />
+	<Content Include="Layout\GDIST_EligibilityFilter_schema.xml" />
+	<Content Include="Layout\GDIST_EmployerRule_Schema.xml" />
+	<Content Include="Layout\GDIST_Mapping_schema.xml" />
+	<Content Include="Layout\GDIST_Transaction_schema.xml" />
+	<Content Include="Layout\HealthNewEngland_schema.xml" />
+	<Content Include="Layout\HealthPlans_schema.xml" />
+	<Content Include="Layout\HPMedical_schema.xml" />
+	<Content Include="Layout\HPPharma_schema.xml" />
+	<Content Include="Layout\MVPMedical_schema.xml" />
+	<Content Include="Layout\MVPPharma_schema.xml" />
+	<Content Include="Layout\MyMedicalShopper_schema.xml" />
+	<Content Include="Layout\TuftsMedical_schema.xml" />
+	<Content Include="Layout\TuftsPharma_schema.xml" />
+	<Content Include="Layout\UHCMedical_schema.xml" />
+	<Content Include="Layout\UHCPharma_schema.xml" />
+	<Content Include="Layout\UHC_CCD_Pharma_Schema.xml" />
+	<Content Include="Layout\UHC_CDD_Medical_schema.xml" />
+	<Content Include="Layout\UltraBenefitsMedical_schema.xml" />
+	<Content Include="Layout\ValenceMedical_Schema.xml" />
+	<Content Include="Layout\ValencePharma_Schema.xml" />	
+  </ItemGroup>
+  <ItemGroup>
+	<None Include="Build\MetaChanges\1.Ticket_70241.sql" />
+	<None Include="Build\MetaChanges\10.Ticket_70350.sql" />
+	<None Include="Build\MetaChanges\11.Ticket_70648.sql" />
+	<None Include="Build\MetaChanges\12.Ticket_70662.sql" />
+	<None Include="Build\MetaChanges\13.Ticket_70822.sql" />
+	<None Include="Build\MetaChanges\14.Ticket_70821.sql" />
+	<None Include="Build\MetaChanges\15.Ticket_70962.sql" />
+	<None Include="Build\MetaChanges\16.Ticket_77349.sql" />
+	<None Include="Build\MetaChanges\17.Ticket_78016.sql" />
+	<None Include="Build\MetaChanges\2.Ticket_70242.sql" />
+	<None Include="Build\MetaChanges\3.Ticket_70243.sql" />
+	<None Include="Build\MetaChanges\4.Ticket_70244.sql" />
+	<None Include="Build\MetaChanges\5.Ticket_70245.sql" />
+	<None Include="Build\MetaChanges\6.Ticket_70246.sql" />
+	<None Include="Build\MetaChanges\7.Ticket_70250.sql" />
+	<None Include="Build\MetaChanges\8.Ticket_70315.sql" />
+	<None Include="Build\MetaChanges\9.Ticket_70248.sql" />
+    <None Include="Sqls\Meta.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Build\DataChanges\" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--<PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.8" />-->
+    <!--<PackageReference Include="System.Security.Permissions" Version="10.0.8" />-->
+  </ItemGroup>
+
+ <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="rmdir /S/Q  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDIST&#xD;&#xA;&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDIST&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDIST\config&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDIST\sqls&#xD;&#xA;mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDIST\layout&#xD;&#xA;exit 0" />
+  </Target>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="copy $(ProjectDir)$(OutDir)CXCGDIST.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\&#xD;&#xA; copy $(ProjectDir)Config\*.xml $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDIST\config\&#xD;&#xA; copy $(ProjectDir)sqls\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDIST\sqls\&#xD;&#xA; copy $(ProjectDir)layout\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\$(Configuration)\GDIST\layout\" />
+  </Target>
+</Project>

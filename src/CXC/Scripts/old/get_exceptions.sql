@@ -1,0 +1,2 @@
+select distinct FileInstanceId from Claim where TPAId='TASC' and FileInstanceId not in ('CLAIMINSCINS','DCLAIMINSDCINS') except 
+select distinct FileInstanceId from Claim where TPAId='TASC' and FileInstanceId not in ('CLAIMINSCINS','DCLAIMINSDCINS') and Crossoverdate > GETDATE()-8

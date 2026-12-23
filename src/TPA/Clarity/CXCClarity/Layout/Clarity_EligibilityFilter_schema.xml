@@ -1,0 +1,22 @@
+﻿<Table Name="Eligibility" FileFormat="Delimited" Delimiter="," HasHeaderRow="True">
+
+  <Field Name="RecordType" DataType="String"   />
+  <Field Name="Carrier" DataType="String"   />
+  <Field Name="EmployerId" DataType="String"   />
+  <Field Name="ParticipantSSN" DataType="String"   />
+  <Field Name="ParticipantId" DataType="String"   />
+  <Field Name="ParticipantFirstName" DataType="String"   />
+  <Field Name="ParticipantMiddleInitial" DataType="String"   />
+  <Field Name="ParticipantLastName" DataType="String"   />
+  <Field Name="PlanStartDate" DataType="String"   />
+  <Field Name="PlanEndDate" DataType="String"   />
+  <Field Name="CoverageStartDate" DataType="String"   />
+  <Field Name="CoverageEndDate" DataType="String"   />
+  <Field Name="EffectiveDate" DataType="String"   />
+  <Field Name="TerminationDate" DataType="String"   />
+  <Field Name="AccountStatus" DataType="String"   />
+  <Field Name="PlanId" DataType="String"   />
+  <Field Name="AccountTypeCode" DataType="String"   />
+
+</Table>
+

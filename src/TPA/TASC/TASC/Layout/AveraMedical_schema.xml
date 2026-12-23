@@ -1,0 +1,29 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="true" >
+<Field Name="MEMBER_ID" DataType="String" Quoted="false" Length="11"/>
+<Field Name="DEPCODE" DataType="String" Quoted="false" Length="2"/>
+<Field Name="Treatment_Date" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Company_Tax_ID" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Physician_Tax_ID" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Pay_To_Code" DataType="String" Quoted="false" Length="1"/>
+<Field Name="Reimbursement_Date" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Remaining_Claim_Amount" DataType="String" Quoted="false" Length="10"/>
+<Field Name="PROC_CODE" DataType="String" Quoted="false" Length="6"/>
+<Field Name="LINE_ITEM" DataType="String" Quoted="false" Length="1"/>
+<Field Name="Carrier_Alternate_Claim_Number" DataType="String" Quoted="false" Length="50"/>
+<Field Name="Carrier_CLAIM_ID" DataType="String" Quoted="false" Length="50"/>
+<Field Name="Claim_Record_Code" DataType="String" Quoted="false" Length="3"/>
+<Field Name="Member_Company_Name" DataType="String" Quoted="false" Length="24"/>
+<Field Name="Amount_Charged" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Amount_Allowed" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Amount_Paid" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Amount_Coins" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Amount_Copay" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Amount_Deductible" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Location" DataType="String" Quoted="false" Length="2"/>
+<Field Name="Carrier_PHYSICIAN_ID" DataType="String" Quoted="false" Length="12"/>
+<Field Name="Network" DataType="String" Quoted="false" Length="3"/>
+<Field Name="TASC_CARRIER_ID" DataType="String" Quoted="false" Length="4"/>
+<Field Name="TASC_FILE_FORMAT_VERSION" DataType="String" Quoted="false" Length="3"/>
+</Table>
+
+

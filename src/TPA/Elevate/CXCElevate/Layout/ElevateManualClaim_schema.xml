@@ -1,0 +1,31 @@
+﻿<Table Name="Participant" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false" DateFormat="yyyyMMdd">
+
+  <Field  Name="Reason" DataType="String"/>
+  <Field  Name="EIN" DataType="String"/>
+  <Field  Name="Channel" DataType="String"/>
+  <Field  Name="EmployeeFirstName" DataType="String"/>
+  <Field  Name="EmployeeLastName" DataType="String"/>
+  <Field  Name="EmployeeSSN" DataType="String"/>
+  <Field  Name="PatientFirstName" DataType="String"/>
+  <Field  Name="PatientLastName" DataType="String"/>
+  <Field  Name="PatientSSN" DataType="String"/>
+  <Field  Name="ClaimNumber" DataType="String"/>
+  <Field  Name="ServiceLineNumber" DataType="String"/>
+  <Field  Name="AdjustmentNumber" DataType="String"/>
+  <Field  Name="ReimbursementType" DataType="String"/>
+  <Field  Name="ServiceFromDate" DataType="Date"/>
+  <Field  Name="ServiceEndDate" DataType="Date"/>
+  <Field  Name="Copay" DataType="String"/>
+  <Field  Name="Deductible" DataType="String"/>
+  <Field  Name="Coins" DataType="String"/>
+  <Field  Name="ProviderName" DataType="String"/>
+  <Field  Name="CrossOverDate" DataType="Date"/>
+  <Field  Name="FileName" DataType="String"/>
+  <Field  Name="Carrier" DataType="String"/>
+  <Field  Name="CXCId" DataType="String"/>
+  <Field  Name="PayTheProvider" DataType="String"/>
+
+</Table>
+
+
+

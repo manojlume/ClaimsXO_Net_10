@@ -1,0 +1,25 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="true" HasTrailerRow="true">
+
+
+  <Field Name="CarrierIndicator" DataType="String" Length="2"/>
+  <Field Name="ContractNumber" DataType="String" Length="7"/>
+  <Field Name="SocialSecurityNumber" DataType="String" Length="9"/>
+  <Field Name="EOBReferenceNumber" DataType="String" Length="10"/>
+  <Field Name="ClaimType" DataType="String"  Length="1"/>
+  <Field Name="AdjustmentIndicator" DataType="String"  Length="1"/>
+  <Field Name="PatientFirstName" DataType="String"  Length="14"/>
+  <Field Name="TotalCharged" DataType="String"  Length="7"/>
+  <Field Name="TotalCovered" DataType="String"  Length="7"/>
+  <Field Name="TotalPaid" DataType="String"  Length="7"/>
+  <Field Name="COBIndicator" DataType="String"  Length="1"/>
+  <Field Name="COBAmount" DataType="String"  Length="7"/>
+  <Field Name="FromDateOfService" DataType="String"  Length="8"/>
+  <Field Name="ToDateOfService" DataType="String"  Length="8"/>
+  <Field Name="ProviderName" DataType="String"  Length="20"/>
+  <Field Name="PatientResponsibility" DataType="String" Length="7"/>
+  <Field Name="Filler1" DataType="String" Length="34"/>
+  
+  
+</Table>
+
+

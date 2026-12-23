@@ -1,0 +1,41 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="|"  HasHeaderRow="false" HasTrailerRow="false">
+
+
+  <Field Name="SubscriberSSN" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="PatientId" DataType="String" Quoted="false" Length="16"/>
+  <Field Name="MemberGender" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MemberRelationship" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MemberBirthdate" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="ClaimNumber" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="ClaimSegmentNumber" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="ClaimServiceNumber" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="DispenseDate" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="EligibleAmount" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="CopayAmount" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="DeductibleAmount" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="PaidAmount" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="PaidDate" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="ProviderIdentificationNumber" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="NetworkIndicator" DataType="String" Quoted="false" Length="4"/>
+  <Field Name="FormularyIndicator" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="NDCCode" DataType="String" Quoted="false" Length="11"/>
+  <Field Name="DaysSupply" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="MemberIPA" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="PrescribingProviderIPA" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="GroupName" DataType="String" Quoted="false" Length="30"/>
+  <Field Name="DispenseAsWritten" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="PharmacyZip" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="PrescriptionRefill" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="DispenseProviderId" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="MemberFirstName" DataType="String" Quoted="false" Length="15"/>
+  <Field Name="MemberLastName" DataType="String" Quoted="false" Length="35"/>
+  <Field Name="MemberAddressLine1" DataType="String" Quoted="false" Length="40"/>
+  <Field Name="MemberAddressLine2" DataType="String" Quoted="false" Length="40"/>
+  <Field Name="MemberCity" DataType="String" Quoted="false" Length="19"/>
+  <Field Name="MemberState" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="MemberZip" DataType="String" Quoted="false" Length="5"/>
+  <Field Name="EmployerGroup" DataType="String" Quoted="false" Length="6"/>
+  <Field Name="SubscriberId" DataType="String" Quoted="false" Length="16"/>    
+</Table>
+
+

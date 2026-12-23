@@ -1,0 +1,41 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false">
+<Field Name="SL-DCN-NUMBER" DataType="String" Quoted="false" Length="17"/>
+<Field Name="SL-DISP-DATE" DataType="String" Quoted="false" Length="8"/>
+<Field Name="SL-TRAN-TYPE" DataType="String" Quoted="false" Length="1"/>
+<Field Name="SL-SEQ-NUMBER" DataType="String" Quoted="false" Length="3"/>
+<Field Name="SL-CLNUM" DataType="String" Quoted="false" Length="6"/>
+<Field Name="SL-MEMBER-SSN" DataType="String" Quoted="false" Length="9"/>
+<Field Name="SL-STATUS-CODE" DataType="String" Quoted="false" Length="1"/>
+<!--<Field Name="SL-IRC-CODE" DataType="String" Quoted="false" Length="24"/>-->
+  <Field Name="SL-IRC-CODE-1" Length="3" Quoted="false" DataType="String"/>
+  <Field Name="SL-IRC-CODE-2" Length="3" Quoted="false" DataType="String"/>
+  <Field Name="SL-IRC-CODE-3" Length="3" Quoted="false" DataType="String"/>
+  <Field Name="SL-IRC-CODE-4" Length="3" Quoted="false" DataType="String"/>
+  <Field Name="SL-IRC-CODE-5" Length="3" Quoted="false" DataType="String"/>
+  <Field Name="SL-IRC-CODE-6" Length="3" Quoted="false" DataType="String"/>
+  <Field Name="SL-IRC-CODE-7" Length="3" Quoted="false" DataType="String"/>
+  <Field Name="SL-IRC-CODE-8" Length="3" Quoted="false" DataType="String"/>
+<Field Name="SL-TYPE-SERVICE" DataType="String" Quoted="false" Length="20"/>
+<Field Name="SL-FSA-TS" DataType="String" Quoted="false" Length="2"/>
+<Field Name="SL-RX-NUMBER" DataType="String" Quoted="false" Length="7"/>
+<Field Name="SL-BEG-SER-DATE" DataType="String" Quoted="false" Length="8"/>
+<Field Name="SL-END-SER-DATE" DataType="String" Quoted="false" Length="8"/>
+<Field Name="SL-ELIGIBLE-AMT" DataType="String" Quoted="false" Length="11"/>
+<Field Name="SL-ELIGIBLE-SIGN" DataType="String" Quoted="false" Length="1"/>
+<Field Name="SL-RELEASE-CODE" DataType="String" Quoted="false" Length="1"/>
+<Field Name="SL-RELEASE-CODE-TABLE" DataType="String" Quoted="false" Length="30"/>
+<Field Name="SL-DEDU-DEDUCT" DataType="String" Quoted="false" Length="11"/>
+<Field Name="SL-DEDU-DEDUCT-SIGN" DataType="String" Quoted="false" Length="1"/>
+<!--<Field Name="SL-CPAY-COPAY" DataType="String" Quoted="false" Length="11"/>
+<Field Name="SL-CPAY-COPAY-SIGN" DataType="String" Quoted="false" Length="1"/>-->
+<Field Name="SL-CPAY-COINS" DataType="String" Quoted="false" Length="11"/>
+<Field Name="SL-CPAY-COINS-SIGN" DataType="String" Quoted="false" Length="1"/>
+<Field Name="SL-FILLER1" DataType="String" Quoted="false" Length="31"/>
+<Field Name="SL-SYSTEM-CODE" DataType="String" Quoted="false" Length="1"/>
+<Field Name="SL-FILLER2" DataType="String" Quoted="false" Length="1"/>
+<Field Name="SL-DIRECTORY" DataType="String" Quoted="false" Length="2"/>
+<Field Name="SL-FILLER3" DataType="String" Quoted="false" Length="9"/>
+<Field Name="SL-EOR" DataType="String" Quoted="false" Length="1"/>
+</Table>
+
+

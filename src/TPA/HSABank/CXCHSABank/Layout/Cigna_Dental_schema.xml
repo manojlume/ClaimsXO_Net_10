@@ -1,0 +1,18 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="false" DateFormat="yyyyMMdd">
+
+	<Field Name="AccountNumber" DataType="String" Length="8"/>
+	<Field Name="SubscriberSSN" DataType="String" Length="9"/>
+	<Field Name="SubscriberLastName" DataType="String" Length="30"/>
+	<Field Name="SubscriberFirstName" DataType="String" Length="30"/>
+	<Field Name="FromDateOfService" DataType="DateTime" Length="8"/>
+	<Field Name="ToDateOfService" DataType="DateTime" Length="8"/>
+	<Field Name="CoverageCode" DataType="String" Length="3"/>
+	<Field Name="PatientFirstName" DataType="String" Length="30"/>
+	<Field Name="PatientLastName" DataType="String" Length="30"/>
+	<Field Name="PatientResponsibility" DataType="String" Length="9"/>
+	<Field Name="ClaimLineNumber" DataType="String" Length="18"/>
+	<Field Name="ClaimNumber" DataType="String" Length="18"/>
+	<Field Name="BillingProviderName" DataType="String" Length="65"/>
+	<Field Name="ServicingProviderTaxId" DataType="String" Length="16"/>
+
+</Table>

@@ -1,0 +1,67 @@
+﻿<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="true" DateFormat="yyyyMMdd">
+
+  <Field Name="RECORDIDENTIFIER" DataType="String" Length="1"/>
+  <Field Name="SUBSCRIBERSSSN" DataType="String" Length="20"/>
+  <Field Name="GROUPNUMBER" DataType="String" Length="5"/>
+  <Field Name="DIVISION" DataType="String" Length="5"/>
+  <Field Name="ServiceLinenumber" DataType="String" Length="3"/>
+  <Field Name="DELTASEQUENCENBR" DataType="String" Length="3"/>
+  <Field Name="CLAIMNUMBER" DataType="String" Length="14"/>
+  <Field Name="FIRSTDATEOFSERVICE" DataType="DateTime" Length="8"/>
+  <Field Name="LASTDATEOFSERVICE" DataType="DateTime" Length="8"/>
+  <Field Name="RECEIPTDATE" DataType="DateTime" Length="8"/>
+  <Field Name="APPROVALDATE" DataType="DateTime" Length="8"/>
+  <Field Name="CHECKNUMBER" DataType="String" Length="11"/>
+  <Field Name="SUBSCRIBERFIRSTINITIAL" DataType="String" Length="1"/>
+  <Field Name="SUBSCRIBERLASTNAME" DataType="String" Length="11"/>
+  <Field Name="PATIENTSGENDERCODE" DataType="String" Length="1"/>
+  <Field Name="FILLER1" DataType="String" Length="6"/>
+  <Field Name="PATIENTBIRTHDATE" DataType="DateTime" Length="8"/>
+  <Field Name="PATIENTFIRSTNAME" DataType="String" Length="10"/>
+  <Field Name="PATIENTLASTNAME" DataType="String" Length="15"/>
+  <Field Name="PATIENTRELATIONSHIP" DataType="String" Length="2"/>
+  <Field Name="NETWORKINDICATOR" DataType="String" Length="1"/>
+  <Field Name="NUMBEROFSERVICES" DataType="String" Length="7"/>
+  <Field Name="PATIENTPAIDAMOUNT" DataType="String" Length="7"/>
+  <Field Name="FILLER2" DataType="String" Length="7"/>
+  <Field Name="TOTALALLOWED" DataType="String" Length="7"/>
+  <Field Name="TOTALCHARGEAMOUNT" DataType="String" Length="7"/>
+  <Field Name="COPAY" DataType="String" Length="7"/>
+  <Field Name="COINSURANCE" DataType="String" Length="7"/>
+  <Field Name="COVEREDCHARGES" DataType="String" Length="7"/>
+  <Field Name="DEDUCTIBLEAMOUNT" DataType="String" Length="7"/>
+  <Field Name="DENIEDAMOUNT" DataType="String" Length="7"/>
+  <Field Name="TOTALNUMBERCHARGES" DataType="String" Length="5"/>
+  <Field Name="PAIDAMOUNT" DataType="String" Length="7"/>
+  <Field Name="OTHERCARRIERAMOUNT" DataType="String" Length="7"/>
+  <Field Name="PAIDDATE" DataType="DateTime" Length="8"/>
+  <Field Name="PRIMARYPROCEDURECODE" DataType="String" Length="5"/>
+  <Field Name="PROVIDERNUMBER" DataType="String" Length="11"/>
+  <Field Name="TOOTHCODE" DataType="String" Length="2"/>
+  <Field Name="TOOTHSURFACE" DataType="String" Length="4"/>
+  <Field Name="FILLER3" DataType="String" Length="5"/>
+  <Field Name="LINECHARGEAMOUNT" DataType="String" Length="7"/>
+  <Field Name="FILLER4" DataType="String" Length="7"/>
+  <Field Name="ALLOWEDAMOUNT" DataType="String" Length="7"/>
+  <Field Name="NUMBEROFSERVICES1" DataType="String" Length="5"/>
+  <Field Name="CHARGEDUNITS" DataType="String" Length="5"/>
+  <Field Name="COVEREDUNITS" DataType="String" Length="5"/>
+  <Field Name="PEC1CODE" DataType="String" Length="5"/>
+  <Field Name="PROVIDERTAXID" DataType="String" Length="9"/>
+  <Field Name="PROVIDERFIRST" DataType="String" Length="14"/>
+  <Field Name="PROVIDERLAST" DataType="String" Length="24"/>
+  <Field Name="PROVIDERADDRESS" DataType="String" Length="24"/>
+  <Field Name="PROVIDERCITY" DataType="String" Length="14"/>
+  <Field Name="PROVIDERSTATE" DataType="String" Length="2"/>
+  <Field Name="PROVIDERZIP" DataType="String" Length="5"/>
+  <Field Name="PROVIDERSPECIALTY" DataType="String" Length="3"/>
+  <Field Name="PEC2CODE" DataType="String" Length="5"/>
+  <Field Name="PEC3CODE" DataType="String" Length="5"/>
+  <Field Name="PatientSSN" DataType="String" Length="9"/>
+  <Field Name="ProviderNPI" DataType="String" Length="10"/>
+  <Field Name="FILLER5" DataType="String" Length="18"/>
+
+
+</Table>
+
+

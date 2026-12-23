@@ -1,0 +1,27 @@
+<Table Name="Claim" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="false">
+
+  <Field Name="Guardian_Group_Number" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="Member_Social_Security_Number" DataType="String" Quoted="false" Length="9"/>
+  <Field Name="Filler1" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Patient_Last_Name" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="Patient_First_Name" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="Patient_Middle_Initial" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Filler2" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Plan_Type" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="Filler3" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="From_Date" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Filler4" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Thru_Date" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="Filler5" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Claim_Number" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="Filler6" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Claim_Type" DataType="String" Quoted="false" Length="3"/>
+  <Field Name="Filler7" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Claim_Description" DataType="String" Quoted="false" Length="20"/>
+  <Field Name="Filler8" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="Patient_Out_Of_Pocket_Amount" DataType="String" Quoted="false" Length="10"/>
+  
+  
+</Table>
+
+

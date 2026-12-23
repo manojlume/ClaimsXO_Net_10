@@ -1,0 +1,7 @@
+<Table Name="Participant" FileFormat="FixedWidth" >
+
+  <Field  Name="SSN" Length="9" />
+     
+</Table>
+
+

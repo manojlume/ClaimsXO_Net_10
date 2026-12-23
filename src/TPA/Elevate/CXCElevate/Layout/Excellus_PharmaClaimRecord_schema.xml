@@ -1,0 +1,37 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="&#09;" HasHeaderRow="true">
+
+  <Field Name="MIMemberSubscriberID" DataType="String"/>
+  <Field Name="MIMemberDependentNumber" DataType="String"/>
+  <Field Name="ExcellusClaimID" DataType="String"/>
+  <Field Name="ExcellusClaimAdjustmentSequenceNumber" DataType="String"/>
+  <Field Name="MIMemberLastName" DataType="String"/>
+  <Field Name="MIMemberFirstName" DataType="String"/>
+  <Field Name="MIDateofBirth" DataType="String"/>
+  <Field Name="MIGender" DataType="String"/>
+  <Field Name="MIDateofService" DataType="String"/>
+  <Field Name="MIBilledAmount" DataType="String"/>
+  <Field Name="ExcellusAllowedAmount" DataType="String"/>
+  <Field Name="MICopayAmount" DataType="String"/>
+  <Field Name="MIDeductibleAmount" DataType="String"/>
+  <Field Name="MIOutofPocketAmount" DataType="String"/>
+  <Field Name="MIPaidAmount" DataType="String"/>
+  <Field Name="ExcellusPaidDate" DataType="String"/>
+  <Field Name="MITierDrugPaidUnder" DataType="String"/>
+  <Field Name="MailOrderIndicator" DataType="String"/>
+  <Field Name="GroupID" DataType="String"/>
+  <Field Name="SubGroupID" DataType="String"/>
+  <Field Name="ExcellusGroupName" DataType="String"/>
+  <Field Name="MIVendorNumber" DataType="String"/>
+  <Field Name="MISubmittedVendorID" DataType="String"/>
+  <Field Name="MIPharmacyName" DataType="String"/>
+  <Field Name="MIPharmacyTaxID" DataType="String"/>
+  <Field Name="MIPharmacyAddress" DataType="String"/>
+  <Field Name="MIPharmacyCity" DataType="String"/>
+  <Field Name="MIPharmacyState" DataType="String"/>
+  <Field Name="MIPharmacyZipCode" DataType="String"/>
+  <Field Name="SubscriberName" DataType="String"/>
+  <Field Name="SubscriberDateofBirth" DataType="String"/>
+  <Field Name="SubscriberSSN" DataType="String"/>
+  <Field Name="MemberSSN" DataType="String"/>  
+  
+</Table>

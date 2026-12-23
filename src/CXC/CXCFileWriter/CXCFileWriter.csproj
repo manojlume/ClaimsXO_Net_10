@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+	<OutputPath></OutputPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	<EnableDefaultItems>false</EnableDefaultItems>
+	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>	
+	<GenerateDependencyFile>true</GenerateDependencyFile>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>	
+  </PropertyGroup> 
+  <ItemGroup>
+    <Reference Include="log4net">
+      <HintPath>..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ALGWriter.cs" />
+    <Compile Include="Constants.cs" />
+    <Compile Include="DelimitedWriter.cs" />
+    <Compile Include="EDI835Writer.cs" />
+    <Compile Include="FileWriter.cs" />
+    <Compile Include="FixedLengthWriter.cs" />
+    <Compile Include="Helper.cs" />
+    <Compile Include="LH1Writer.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="WexHealthWriter.cs" />
+    <Compile Include="XmlWriter.cs" />
+  </ItemGroup>  
+</Project>

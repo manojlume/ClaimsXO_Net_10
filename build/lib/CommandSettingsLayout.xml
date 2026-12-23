@@ -1,0 +1,20 @@
+<Table Name="CommandSettings" FileFormat="Excel" Delimiter="" HasHeaderRow="true" HasTrailerRow="false" >
+  <Field Name="Environment Name" DataType="String"/>
+  <Field Name="DefaultValues" DataType="String"/>
+  <Field Name="ClaimsXOQA" DataType="String"/>
+  <Field Name="SubstantiationXOQA" DataType="String"/>
+  <Field Name="HQYSubstantiationXOQA" DataType="String"/>
+  <Field Name="ClaritySubstantiationXOQA" DataType="String"/>
+  <Field Name="GDISTSubstantiationXOQA" DataType="String"/>
+  <Field Name="HQYV5SubstantiationXOQA" DataType="String"/>
+  <Field Name="TASCSTSubstantiationXOQA" DataType="String"/>
+  <Field Name="ClaimsXOProd" DataType="String"/>
+  <Field Name="SubstantiationXOProd" DataType="String"/>
+  <Field Name="HQYSubstantiationXOProd" DataType="String"/>
+  <Field Name="ClaritySubstantiationXOProd" DataType="String"/>
+  <Field Name="GDISTSubstantiationXOProd" DataType="String"/>
+  <Field Name="HQYV5SubstantiationXOProd" DataType="String"/>
+  <Field Name="TASCSTSubstantiationXOProd" DataType="String"/>
+</Table>
+
+

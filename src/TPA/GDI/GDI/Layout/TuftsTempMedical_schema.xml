@@ -1,0 +1,35 @@
+<Table Name="Claim" FileFormat="Delimited" HasHeaderRow="true" HasTrailerRow="false" >
+
+  <Field Name="HOME_GROUP_ID" DataType="String" Quoted="false"  />
+  <Field Name="SUBSCRIBER_ID" DataType="String" Quoted="false"  />
+  <Field Name="SUBSCRIBER_NAME" DataType="String" Quoted="false"  />
+  <Field Name="MEMBER_FIRST_NAME" DataType="String" Quoted="false"  />
+  <Field Name="MEMBER_LAST_NAME" DataType="String" Quoted="false"  />
+  <Field Name="MEMBER_ID" DataType="String" Quoted="false"  />
+  <Field Name="CLAIM_NUMBER" DataType="String" Quoted="false"  />
+  <Field Name="CLAIM_SUF_LINE" DataType="String" Quoted="false"  />
+  <Field Name="DATE_OF_SERVICE" DataType="String" Quoted="false"  />
+  <Field Name="PROVIDER_ID" DataType="String" Quoted="false"  />
+  <Field Name="PROVIDER_NPI" DataType="String" Quoted="false"  />
+  <Field Name="PATIENT_ACCT_NO" DataType="String" Quoted="false"  />
+  <Field Name="PROVIDER_NAME" DataType="String" Quoted="false"  />
+  <Field Name="AMT_BILLED" DataType="String" Quoted="false"  />
+  <Field Name="AMT_PAID" DataType="String" Quoted="false"  />
+  <Field Name="AMT_COPAY" DataType="String" Quoted="false"  />
+  <Field Name="AMT_DEDUCTIBLE" DataType="String" Quoted="false"  />
+  <Field Name="AMT_COINSURANCE" DataType="String" Quoted="false"  />
+  <Field Name="PAID_DATE" DataType="String" Quoted="false"  />
+  <Field Name="PAYEE_TIN" DataType="String" Quoted="false"  />
+  <Field Name="PAYEE_ID" DataType="String" Quoted="false"  />
+  <Field Name="PAYEE_NAME" DataType="String" Quoted="false"  />
+  <Field Name="PAYEE_ADDRESS_1" DataType="String" Quoted="false"  />
+  <Field Name="PAYEE_ADDRESS_2" DataType="String" Quoted="false"  />
+  <Field Name="PAYEE_CITY" DataType="String" Quoted="false"  />
+  <Field Name="PAYEE_STATE" DataType="String" Quoted="false"  />
+  <Field Name="PAYEE_ZIP" DataType="String" Quoted="false"  />
+  <Field Name="SUBSCRIBER_SSN" DataType="String" Quoted="false"  />
+   
+  
+</Table>
+
+

@@ -1,0 +1,27 @@
+-- 1.WithFullHistory
+
+select * from Claim T0
+where exists
+(
+	-- todays claims which has or had a 'N' on or after 10/1
+	select 1
+	from Claim T1
+	where  exists
+				(
+				--todays claims
+				select 1
+				from Claim T2
+				where processed is null
+				AND ClaimReceiptType = 'NOT DENIED'
+				AND ServiceType  in ('H', 'P')
+				AND(T2.ServiceRecordNum=T1.ServiceRecordNum)
+				AND CarrierId='ABCBS'
+				AND TPAId='TASC'
+				)
+	AND(T1.ServiceRecordNum=T0.ServiceRecordNum) 
+	and ReimbursementType='N' 
+	and CrossOverDate>='2010-10-01'
+	AND CarrierId='ABCBS'
+	AND TPAId='TASC'
+)
+and (processed is null or processed='Y')

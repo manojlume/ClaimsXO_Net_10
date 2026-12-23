@@ -1,0 +1,14 @@
+<Table Name="Member" FileFormat="FixedWidth" HasHeaderRow="false">
+  <Field Name="RECORD_TYPE" DataType="String" Quoted="false" Length="1"/>
+  <Field Name="MEMBER_NUMBER" DataType="String" Quoted="false" Length="12"/>
+  <Field Name="CONTRACT_NUMBER" DataType="String" Quoted="false" Length="10"/>
+  <Field Name="LEGACY_MEMBER_NUMBER " DataType="String" Quoted="false" Length="12"/>
+  <Field Name="MEMBER_FIRSTNAME" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="MEMBER_LASTNAME" DataType="String" Quoted="false" Length="14"/>
+  <Field Name="SEX" DataType="String" Quoted="false" Length="2"/>
+  <Field Name="YMDBIRTH" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="YMDDEATH" DataType="String" Quoted="false" Length="8"/>
+  <Field Name="FILLER" DataType="String" Quoted="false" Length="219"/>
+</Table>
+
+

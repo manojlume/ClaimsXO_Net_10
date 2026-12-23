@@ -1,0 +1,25 @@
+﻿<Table Name="Claim" FileFormat="ALG" Delimiter="|" DateFormat="yyyyMMdd">
+	<Claim>
+		<Field Name="TPAId" DataType="String" />
+		<Field Name="ClaimsCrossoverAutoPay" DataType="String" />
+		<Field Name="CarrierId" DataType="String" />
+		<Field Name="EmployerID" DataType="String" />
+		<Field Name="EmployeeID" DataType="String" />
+		<Field Name="DependentID" DataType="String" />
+		<Field Name="PatientName" DataType="String" />
+		<Field Name="ExternalClaimNumber" DataType="String" />
+		<Field Name="ClaimLine" DataType="String" />
+		<Field Name="ClaimDisposition" DataType="String"  />
+		<Field Name="DateOfServiceFrom" DataType="Date" />
+		<Field Name="DateOfServiceTo" DataType="Date" />
+		<Field Name="ServiceCategoryCode" DataType="String"  />
+		<Field Name="DeductibleAmount" DataType="String" />
+		<Field Name="CoinsuranceAmount" DataType="String"  />
+		<Field Name="CopayAmount" DataType="String" />
+		<Field Name="MerchantProviderName" DataType="String"  />
+		<Field Name="TrackingNumber" DataType="String" />
+	</Claim>
+</Table>
+
+
+

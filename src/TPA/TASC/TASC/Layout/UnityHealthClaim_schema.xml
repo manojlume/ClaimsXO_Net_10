@@ -1,0 +1,39 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="	"  HasHeaderRow="true" HasTrailerRow="false">
+
+  <Field Name="ClientFederalId" DataType="String" Quoted="false"/>
+  <Field Name="PlanYearId" DataType="String" Quoted="false"/>
+  <Field Name="PlanTypeId" DataType="String" Quoted="false"/>
+  <Field Name="ParticipantId" DataType="String" Quoted="false"/>
+  <Field Name="ParticipantIdentifierType" DataType="String" Quoted="false"/>
+  <Field Name="PatientId" DataType="String" Quoted="false"/>
+  <Field Name="DateOfService1" DataType="String" Quoted="false"/>
+  <Field Name="DateOfService2" DataType="String" Quoted="false"/>
+  <Field Name="DocumentationAmount" DataType="String" Quoted="false"/>
+  <Field Name="CarrierCode" DataType="String" Quoted="false"/>
+  <Field Name="ClaimIdentificationNumber" DataType="String" Quoted="false"/>
+  <Field Name="NetworkType" DataType="String" Quoted="false"/>
+  <Field Name="ClaimAppliedType" DataType="String" Quoted="false"/>
+  <Field Name="SecondaryPayorAmount" DataType="String" Quoted="false"/>
+  <Field Name="PayToTheOrderName" DataType="String" Quoted="false"/>
+  <Field Name="VendorName" DataType="String" Quoted="false"/>
+  <Field Name="VendorAddress1" DataType="String" Quoted="false"/>
+  <Field Name="VendorAddress2" DataType="String" Quoted="false"/>
+  <Field Name="VendorCity" DataType="String" Quoted="false"/>
+  <Field Name="VendorState" DataType="String" Quoted="false"/>
+  <Field Name="VendorZipCode" DataType="String" Quoted="false"/>
+  <Field Name="VendorId" DataType="String" Quoted="false"/>
+  <Field Name="VendorPhone" DataType="String" Quoted="false"/>
+  <Field Name="VendorFax" DataType="String" Quoted="false"/>
+  <Field Name="ContactEmail" DataType="String" Quoted="false"/>
+  <Field Name="ContactName" DataType="String" Quoted="false"/>
+  <Field Name="VendorAmountPaid" DataType="String" Quoted="false"/>
+  <Field Name="ProviderFirstName" DataType="String" Quoted="false"/>
+  <Field Name="ProviderLastName" DataType="String" Quoted="false"/>
+  <Field Name="ProviderSpecialty" DataType="String" Quoted="false"/>
+  <Field Name="ClaimComment" DataType="String" Quoted="false"/>
+  <Field Name="VendorPatientId" DataType="String" Quoted="false"/>
+  <Field Name="ClaimIdentificationNumber2" DataType="String" Quoted="false"/>
+
+</Table>
+
+

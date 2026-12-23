@@ -1,0 +1,1 @@
+﻿alter table [dbo].[ConsolidatedClaim] add SourceClaimNumber nvarchar(50) NULL;

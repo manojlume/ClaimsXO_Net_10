@@ -1,0 +1,24 @@
+<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true">
+
+  <Field Name="TPAName" DataType="String" Quoted="false"  />
+  <Field Name="FileFormatReceived" DataType="String" Quoted="false"  />
+  <Field Name="ImportDate" DataType="String" Quoted="false"  />
+  <Field Name="SuccessCount" DataType="String" Quoted="false"  />
+  <Field Name="FailureCount" DataType="String" Quoted="false"  />
+  <Field Name="TotalCount" DataType="String" Quoted="false"  />
+  <Field Name="ImportFilename" DataType="String" Quoted="false"  />
+  <Field Name="CarrierName" DataType="String" Quoted="false"  />
+  <Field Name="Category" DataType="String" Quoted="false"  />
+  <Field Name="EmployerCode" DataType="String" Quoted="false"  />
+  <Field Name="EmployeeID" DataType="String" Quoted="false"  />
+  <Field Name="CarrierMemberID" DataType="String" Quoted="false"  />
+  <Field Name="ParticipantName" DataType="String" Quoted="false"  />
+  <Field Name="ServiceDate" DataType="String" Quoted="false"  />
+  <Field Name="Provider" DataType="String" Quoted="false"  />
+  <Field Name="ExternalClaimNumber" DataType="String" Quoted="false"  />
+  <Field Name="ClaimAmount" DataType="String" Quoted="false"  />
+  <Field Name="ClaimNumberOrReason" DataType="String" Quoted="false"  />
+     
+</Table>
+
+

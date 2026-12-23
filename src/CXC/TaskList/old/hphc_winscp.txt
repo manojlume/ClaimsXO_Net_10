@@ -1,0 +1,8 @@
+option batch on
+option confirm off
+open hphc
+get extr_tasc_pharmacy.txt
+get extr_tasc_claim.txt
+rm extr_tasc_pharmacy.txt
+rm extr_tasc_claim.txt
+exit

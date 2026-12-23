@@ -1,0 +1,33 @@
+﻿<Table Name="Claim" FileFormat="Delimited" Delimiter="," HasHeaderRow="true" HasTrailerRow="true" DateFormat="yyyyMMdd" noOfTopDataRowsToSkip ="1">
+  <Field  Name="Detail_Record_Type" DataType="String" />
+  <Field  Name="Claim_Id" DataType="String" />
+  <Field  Name="Claim_Sequence_Number" DataType="String" />
+  <Field  Name="Corrected_Claim_Identifier" DataType="String" />
+  <Field  Name="Ajusted_Claim_Identifier" DataType="String" />
+  <Field  Name="Claim_Type" DataType="String" />
+  <Field  Name="Claim_Status" DataType="String" />
+  <Field  Name="Claim_Paid_Date" DataType="String" />
+  <Field  Name="Member_Id" DataType="String" />
+  <Field  Name="Member_Social_Security_Number" DataType="String" />
+  <Field  Name="Last_Name" DataType="String" />
+  <Field  Name="First_Name" DataType="String" />
+  <Field  Name="Subscriber_Last_Name" DataType="String" />
+  <Field  Name="Subscriber_First_Name" DataType="String" />
+  <Field  Name="Group_Id" DataType="String" />
+  <Field  Name="Product_Identifier" DataType="String" />
+  <Field  Name="From_Date" DataType="String" />
+  <Field  Name="To_Date" DataType="String" />
+  <Field  Name="Deductible_Amount" DataType="String" />
+  <Field  Name="CoInsurance_Amount" DataType="String" />
+  <Field  Name="Copay_Amount" DataType="String" />
+  <Field  Name="Payee_Address" DataType="String" />
+  <Field  Name="Payee_Address_City" DataType="String" />
+  <Field  Name="Payee_Address_State" DataType="String" />
+  <Field  Name="Payee_Address_Zip" DataType="String" />
+  <Field  Name="Payee_Assignment_Indicator" DataType="String" />
+  <Field  Name="Group_Name" DataType="String" />
+  <Field  Name="Subscriber_Social_Security_Number" DataType="String" />
+  <Field  Name="Payee_Provider_Name" DataType="String" />
+  <Field  Name="Payee_Address_Line2" DataType="String" />
+
+</Table>

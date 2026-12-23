@@ -1,0 +1,7 @@
+﻿<Table Name="EmployerPlan" FileFormat="Delimited" Delimiter="," HasHeaderRow="true">
+  <Field Name="EmprName" DataType="String" Quoted="false"  />
+  <Field Name="EmprId" DataType="String" Quoted="false"  />
+  <Field Name="TPAEmprId" DataType="String" Quoted="false"  />
+  <Field Name="PlanStartDate" DataType="String" Quoted="false"  />
+  <Field Name="PlanEndDate" DataType="String" Quoted="false"  />
+</Table>

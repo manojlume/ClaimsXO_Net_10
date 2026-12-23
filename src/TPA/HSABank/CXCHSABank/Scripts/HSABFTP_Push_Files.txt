@@ -1,0 +1,9 @@
+option batch on
+option confirm off
+open %CXC_HSAB_FTP_CONNECTION%
+
+put -nopreservetime %CXC_HSAB_CXCFTP_FOLDER%\encrypted\fromCXC\wex\*.xml.pgp "/INBOUND/ClaimsEXC/"
+put -nopreservetime %CXC_HSAB_CXCFTP_FOLDER%\encrypted\fromCXC\xofilter\*.txt.pgp "/INBOUND/ClaimsTrigger/"
+
+
+exit

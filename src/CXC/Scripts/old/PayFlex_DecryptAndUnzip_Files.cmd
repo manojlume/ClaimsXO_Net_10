@@ -1,0 +1,11 @@
+call PayFlex_DecryptAndUnzip_Eligibility.cmd
+
+call PayFlex_DecryptAndUnzip_Transactions.cmd
+
+call PayFlex_DecryptAndUnzip_DeltaDental_Claims.cmd
+
+call PayFlex_DecryptAndUnzip_HCSC_Claims.cmd
+
+call PayFlex_DecryptAndUnzip_Aetna_Claims.cmd
+
+call PayFlex_DecryptAndUnzip_PayFlexCarrier_Claims.cmd

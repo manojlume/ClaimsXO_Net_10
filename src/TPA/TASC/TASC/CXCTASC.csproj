@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A48E3539-4CFA-49CB-BE62-88E1BC9D82BF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CXC.TASC</RootNamespace>
+    <AssemblyName>CXCTASC</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CXCCore">
+      <HintPath>..\..\..\CXC\CXCCore\bin\Debug\CXCCore.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCDataAccess, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\CXC\CXCcore\bin\Debug\CXCDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCFileWriter, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\CXC\CXCCore\bin\Debug\CXCFileWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCNotifier">
+      <HintPath>..\..\..\CXC\CXCcore\bin\Debug\CXCNotifier.dll</HintPath>
+    </Reference>
+    <Reference Include="CXCSecurity">
+      <HintPath>..\..\..\CXC\CXCCore\bin\Debug\CXCSecurity.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\lib\thirdparty\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="StateExecutor\Implementation\GenerateAdjAndDeniedClaimsState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateBCBSMIXOFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateClaimForBPSState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateBCBSIL_XOFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateClaimForDCSState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateClaimForLegacyState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateExceptionReportState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertAmeritasDentalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertAveraClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertBCBSILClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertBCBSMIClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertBCBSTNMedicalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertBCBSTNPharmaClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertCoventryClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertCoxHealthMedicalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertGHlthCoopClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertHealthPlusMedicalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertHumanaMedicalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertHumanaPharmaClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertIHSClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertUHCRVClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertUHCRVPharmaClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertWellmarkClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertUMRClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\Insert_MMOHClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertUnityHealthClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\ResetNoHistClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\UpdateCoventryClaimState.cs" />
+    <Compile Include="Utility\TASC_Helper.cs" />
+    <Compile Include="Enterprise\Implementation\TASC_XmlHandler.cs" />
+    <Compile Include="StateExecutor\Implementation\AggregateClaimsState.cs" />
+    <Compile Include="StateExecutor\Implementation\AggregateClaimsStateWithFullHistory.cs" />
+    <Compile Include="StateExecutor\Implementation\AggregateClaimStateWithPartialHistory.cs" />
+    <Compile Include="StateExecutor\Implementation\AggregateDentalClaimsState.cs" />
+    <Compile Include="StateExecutor\Implementation\EmailLOBBAState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateABCBS_XOFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\GenerateManualClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertABCBSClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertABCBSDentalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertBCBSMAClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertDayspringDentalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertHPMedicalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertHPPharmaClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\InsertXOFilterState.cs" />
+    <Compile Include="StateExecutor\Implementation\TestInsertClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\UpdateDeniedClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\UpdateDentalClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\UpdateHPPharmaClaimState.cs" />
+    <Compile Include="StateExecutor\Implementation\ValidateClaimState.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StateExecutor\Implementation\AuditState.cs" />
+    <Compile Include="TASC_Constants.cs" />
+    <Compile Include="Utility\TASC_SQLSource.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config\AlertParams.xml" />
+    <Content Include="Config\Executors.xml" />
+    <Content Include="Config\StateParams.xml" />
+    <Content Include="Layout\AmeritasDental_schema.xml" />
+    <Content Include="Layout\AveraMedical_schema.xml" />
+    <Content Include="Layout\AveraMember_schema.xml" />
+    <Content Include="Layout\BADental_schema.xml" />
+    <Content Include="Layout\BCBSIL_ClaimRecord_schema.xml" />
+    <Content Include="Layout\BCBSIL_ServiceRecord_schema.xml" />
+    <Content Include="Layout\BCBSIL_XOFilter_schema.xml" />
+    <Content Include="Layout\BCBSMAMedical_RecoveryFile_schema.xml" />
+    <Content Include="Layout\BCBSMAPharma_RecoveryFile_schema.xml" />
+    <Content Include="Layout\BCBSMIMedical_schema.xml" />
+    <Content Include="Layout\BCBSMI_XOFilter_schema.xml" />
+    <Content Include="Layout\BCBSTNMedical_schema.xml" />
+    <Content Include="Layout\BCBSTNPharma_schema.xml" />
+    <Content Include="Layout\CoventryEligibility_schema.xml" />
+    <Content Include="Layout\Coventry_schema.xml" />
+    <Content Include="Layout\CoxHealth_schema.xml" />
+    <Content Include="Layout\DayspringsDental_schema.xml" />
+    <Content Include="Layout\DCS_schema.xml" />
+    <Content Include="Layout\DeltaDentalAR_schema.xml" />
+    <Content Include="Layout\ExceptionReport_schema.xml" />
+    <Content Include="Layout\GHlthCoopPharma_schema.xml" />
+    <Content Include="Layout\GHlthCoopMedical_schema.xml" />
+    <Content Include="Layout\HealthPlusMedical_schema.xml" />
+    <Content Include="Layout\HealthPlusPharma_schema.xml" />
+    <Content Include="Layout\HPMedical_schema.xml" />
+    <Content Include="Layout\HPPharma_schema.xml" />
+    <Content Include="Layout\HumanaMedical_schema.xml" />
+    <Content Include="Layout\HumanaPharma_schema.xml" />
+    <Content Include="Layout\IHS_schema.xml" />
+    <Content Include="Layout\Legacy_schema.xml" />
+    <Content Include="Layout\MercyCare_schema.xml" />
+    <Content Include="Layout\MMOH_ServiceRecord_schema.xml" />
+    <Content Include="Layout\MMOH_ClaimRecord_schema.xml" />
+    <Content Include="Layout\PhysPlus_schema.xml" />
+    <Content Include="Layout\UHCRVPharma_schema.xml" />
+    <Content Include="Layout\UHCRV_schema.xml" />
+    <Content Include="Layout\UMR_schema.xml" />
+    <Content Include="Layout\UnityHealthMember_schema.xml" />
+    <Content Include="Layout\UnityHealthClaim_schema.xml" />
+    <Content Include="Layout\Wellmark_schema.xml" />
+    <Content Include="Sqls\1_WithFullHistory.txt" />
+    <Content Include="Sqls\2_WithNoHistory.txt" />
+    <Content Include="Sqls\3ac_WithHistory_AndSentToTAR.txt" />
+    <Content Include="Sqls\3b_WithHistoryButHasRA_AndNotSent.txt" />
+    <Content Include="Sqls\4_WithHistorySentToTWI.txt" />
+    <Content Include="Sqls\5_ForDentalClaims.txt" />
+    <Content Include="Sqls\CancelHPPharmaClaims.txt" />
+    <Content Include="Sqls\FlagTascHlthPlusBPSClaims.txt" />
+    <Content Include="Sqls\getDentalXlsClaimsWithUnprocessedNew.txt" />
+    <Content Include="Sqls\Meta.sql" />
+    <Content Include="Sqls\UpdateReimbusementTypeForDentalXlsClaimsWithAPast.txt" />
+    <Content Include="Sqls\UpdateReversalReimbusementTypeForDentalXlsClaims.txt" />
+    <Content Include="Sqls\UpdateTPAParticipantIdForDentalClaims.txt" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>
+rmdir /S/Q  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TASC
+
+mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TASC
+mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TASC\config
+mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TASC\sqls
+mkdir $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TASC\layout
+exit 0</PreBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PostBuildEvent>copy $(ProjectDir)$(OutDir)CXCTASC.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\
+copy $(ProjectDir)Config\*.xml $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TASC\config\
+copy $(ProjectDir)sqls\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TASC\sqls\
+copy $(ProjectDir)layout\*.*  $(ProjectDir)..\..\..\CXC\CXCEngine\bin\debug\TASC\layout\</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

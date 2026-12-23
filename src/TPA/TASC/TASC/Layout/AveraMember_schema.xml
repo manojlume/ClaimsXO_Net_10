@@ -1,0 +1,16 @@
+<Table Name="Member" FileFormat="FixedWidth" HasHeaderRow="false" HasTrailerRow="true" >
+<Field Name="MEMBER_ID" DataType="String" Quoted="false" Length="11"/>
+<Field Name="DEPCODE" DataType="String" Quoted="false" Length="2"/>
+<Field Name="RELATIONSHIP" DataType="String" Quoted="false" Length="16"/>
+<Field Name="LAST_NAME" DataType="String" Quoted="false" Length="30"/>
+<Field Name="FIRST_NAME" DataType="String" Quoted="false" Length="15"/>
+<Field Name="MID_INIT" DataType="String" Quoted="false" Length="1"/>
+<Field Name="OTHER_INFO" DataType="String" Quoted="false" Length="221"/>
+<Field Name="Company_Tax_ID" DataType="String" Quoted="false" Length="10"/>
+<Field Name="Carrier_MEMBER_ID" DataType="String" Quoted="false" Length="50"/>
+<Field Name="TASC_CARRIER_ID" DataType="String" Quoted="false" Length="4"/>
+<Field Name="TASC_FILE_FORMAT_VERSION" DataType="String" Quoted="false" Length="3"/>
+ 
+</Table>
+
+

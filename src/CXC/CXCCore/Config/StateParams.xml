@@ -1,0 +1,406 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<StateParams>
+
+  <TPA Id="Default">
+
+    <Carrier Id="Default">
+
+      <PULL>
+        <DO_CLEANUP>true</DO_CLEANUP>
+        <ERROR_FOLDER_RELATIVE>error</ERROR_FOLDER_RELATIVE>
+        <DELAY_BEFORE_NEXT_ATTEMPT_IN_SECONDS>10</DELAY_BEFORE_NEXT_ATTEMPT_IN_SECONDS>
+        <MAX_ATTEMPTS_ALLOWED>10</MAX_ATTEMPTS_ALLOWED>
+      </PULL>
+
+      <PROCESS_XOFILTER>
+        <SEND_EMAIL_ALERT_FOR_DUPLICATE_PARTICIPANTS>true</SEND_EMAIL_ALERT_FOR_DUPLICATE_PARTICIPANTS>
+      </PROCESS_XOFILTER>
+
+      <INSERT_EMPLOYER_RULE>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>CSV</CLAIM_FILE_EXTENSION>
+        </SOURCE_INFO>
+
+      </INSERT_EMPLOYER_RULE>      
+      
+
+      <INSERT_MEDICAL_CLAIM>
+        <DEFAULT_VALUES>
+          <SERVICE_TYPE>H</SERVICE_TYPE>
+        </DEFAULT_VALUES>
+      </INSERT_MEDICAL_CLAIM>
+
+      <INSERT_PHARMA_CLAIM>
+        <DEFAULT_VALUES>
+          <SERVICE_TYPE>P</SERVICE_TYPE>
+        </DEFAULT_VALUES>
+      </INSERT_PHARMA_CLAIM>
+
+      <INSERT_DENTAL_CLAIM>
+        <DEFAULT_VALUES>
+          <SERVICE_TYPE>D</SERVICE_TYPE>
+        </DEFAULT_VALUES>
+      </INSERT_DENTAL_CLAIM>
+
+      <INSERT_VISION_CLAIM>
+        <DEFAULT_VALUES>
+          <SERVICE_TYPE>V</SERVICE_TYPE>
+        </DEFAULT_VALUES>
+      </INSERT_VISION_CLAIM>
+
+      <INSERT_DEPCARE_CLAIM>
+        <DEFAULT_VALUES>
+          <SERVICE_TYPE>C</SERVICE_TYPE>
+        </DEFAULT_VALUES>
+      </INSERT_DEPCARE_CLAIM>
+
+      <INSERT_MEDICARE_CLAIM>
+        <DEFAULT_VALUES>
+          <SERVICE_TYPE>MC</SERVICE_TYPE>
+        </DEFAULT_VALUES>
+      </INSERT_MEDICARE_CLAIM>
+
+
+      <EXCEPTION>
+        <SUBJECT>ERROR: Exception In </SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+      </EXCEPTION>
+
+   
+      <ALERT_TPA>
+        <SEND>True</SEND>
+        <SUBJECT>Error Processing </SUBJECT>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+      </ALERT_TPA>
+      
+      
+      <PREPARE_TO_REPROCESS_CLAIM>
+        <REPROCESS_CLAIM>false</REPROCESS_CLAIM>
+        <PROCESSED_FLAGS>INVPART,SDF</PROCESSED_FLAGS>
+      </PREPARE_TO_REPROCESS_CLAIM>
+
+
+      <DUPLICATE_PARTICIPANT>
+        <SUBJECT>ERROR: Found Duplicate Participants</SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+      </DUPLICATE_PARTICIPANT>
+
+
+      <DUPLICATE_CLAIM>
+        <SUBJECT>ERROR: Received Duplicate Claims From </SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+      </DUPLICATE_CLAIM>
+
+
+      <CXCAUDIT>
+        <SUBJECT>AUDITREPORTDATE TPAID Audit Report</SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+        <LIST_CARRIER_FEEDS>true</LIST_CARRIER_FEEDS>
+        <PUT_OUTPUTS_ON_HOLD_ON_MISMATCH>false</PUT_OUTPUTS_ON_HOLD_ON_MISMATCH>
+      </CXCAUDIT>
+
+
+      <CXCAUDIT_REPROCESS>
+        <DATE_COLUMN>ProcessedDate</DATE_COLUMN>
+        <SUBJECT>AUDITREPORTDATE TPAID Re-processing Audit Report</SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+        <FOR_DATE></FOR_DATE>
+        <PUT_OUTPUTS_ON_HOLD_ON_MISMATCH>false</PUT_OUTPUTS_ON_HOLD_ON_MISMATCH>
+      </CXCAUDIT_REPROCESS>
+
+
+      <GENERATE_XOF>
+        <TARGET_XO_FILE>TPAID_CARRIERID_XOFilter_CURRENTDATE.xml</TARGET_XO_FILE>
+        <SUBJECT>XOFilter file uploaded</SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+      </GENERATE_XOF>
+
+
+      <GENERATE_CLAIM>
+        <TARGET_FILE_NAME>TPAID-COC-VER-003-CURRENTDATETIME.xml</TARGET_FILE_NAME>
+        <TARGET_FILE_NAME_FOR_MANUAL>TPAID-FLAGGED-COC-VER-003-CURRENTDATETIME.xml</TARGET_FILE_NAME_FOR_MANUAL>
+        <SUBJECT>Claim file uploaded</SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+      </GENERATE_CLAIM>
+
+
+      <GEN_EXCEPTIONREPORT>
+        <TARGET_FILE_NAME>TPAID_InvalidParticipants_CURRENTDATETIME.csv</TARGET_FILE_NAME>
+        <DAYS_IN_HISTORY>7</DAYS_IN_HISTORY>
+        <PROCESSED_FLAGS>INVPART, INVTPAP</PROCESSED_FLAGS>
+        <CARRIERS></CARRIERS>
+        <EINS></EINS>
+        <CHANNELS></CHANNELS>
+        <SORT_ORDER>ServiceType desc,CarrierId, EIN</SORT_ORDER>
+      </GEN_EXCEPTIONREPORT>
+
+
+      <PUSH_REPORT>
+        <SUBJECT>Report uploaded</SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+      </PUSH_REPORT>
+
+
+
+      <PUSH>
+        <SUBJECT>File uploaded</SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+
+        <TARGET_FOLDER_OVERRRIDE></TARGET_FOLDER_OVERRRIDE>
+
+        <VIA_FTP>false</VIA_FTP>
+        <FTP>
+          <HOST_NAME></HOST_NAME>
+          <PORT></PORT>
+          <USER_ID></USER_ID>
+          <PASSWORD></PASSWORD>
+          <RETRY_ATTEMPTS>2</RETRY_ATTEMPTS>
+          <FOLDER_DELIMITER></FOLDER_DELIMITER>
+        </FTP>
+
+      </PUSH>
+
+
+
+
+
+      <GEN_LH1_CLAIM>
+
+        <TARGET_INFO>
+          <FORMAT>XML</FORMAT>
+          <STRUCTURE>LH1</STRUCTURE>
+        </TARGET_INFO>
+
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>False</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+
+      </GEN_LH1_CLAIM>
+
+
+
+      <GEN_LH1_CLAIM_REPROCESS>
+
+        <TARGET_INFO>
+          <FORMAT>XML</FORMAT>
+          <STRUCTURE>LH1</STRUCTURE>
+        </TARGET_INFO>
+
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>False</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+
+      </GEN_LH1_CLAIM_REPROCESS>
+
+
+
+      <GEN_LH1_MED_CLAIM>
+
+        <TARGET_INFO>
+          <FORMAT>XML</FORMAT>
+          <STRUCTURE>LH1</STRUCTURE>
+        </TARGET_INFO>
+
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>False</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+
+      </GEN_LH1_MED_CLAIM>
+
+
+
+
+      <GEN_LH1_PHARMA_CLAIM>
+
+        <TARGET_INFO>
+          <FORMAT>XML</FORMAT>
+          <STRUCTURE>LH1</STRUCTURE>
+        </TARGET_INFO>
+
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>True</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>False</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+
+      </GEN_LH1_PHARMA_CLAIM>
+
+      <REQUEST_FOR_PAYMENT>
+		    <!-- #ifdef _xml_preprocess -->
+        <!-- <CREATE_DUMMY_CARD>${RequestForPaymentCreateDummyCard}</CREATE_DUMMY_CARD>  -->
+        <!-- #else -->
+        <CREATE_DUMMY_CARD>true</CREATE_DUMMY_CARD>
+        <!-- #endif -->
+      </REQUEST_FOR_PAYMENT>
+
+      <GENERATE_PROVIDERREPORT>
+        <TARGET_INFO>
+          <FILE_NAME>Provider_Report_CURRENTDATETIME.csv</FILE_NAME>
+        </TARGET_INFO>
+
+        <FOR_DATE></FOR_DATE>
+        <DATE_COLUMN>ProcessedDate</DATE_COLUMN>
+      </GENERATE_PROVIDERREPORT>
+
+
+      <INSERT_APPROVED_CLAIM>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <DATE_FORMAT>MMddyyyy</DATE_FORMAT>
+        </SOURCE_INFO>
+      </INSERT_APPROVED_CLAIM>
+
+
+
+      <SEND_PAYMENT_NOTIFICATION>
+        <TARGET_INFO>
+          <FILE_NAME>TPAID_PAYMENTID_INVOICEID_CURRENTDATETIME.html</FILE_NAME>
+          <EDI835_FILE_NAME>TPAID_EDI835_PAYMENTID_CURRENTDATETIME.txt</EDI835_FILE_NAME>
+        </TARGET_INFO>
+
+        <NOTIFICATION_HEADER>Provider Payment Details</NOTIFICATION_HEADER>
+        <SEND_EDI835_TO_PROVIDER>False</SEND_EDI835_TO_PROVIDER>
+        <SEND_FAX_TO_PROVIDER>False</SEND_FAX_TO_PROVIDER>
+        <SEND_EMAIL_TO_TPA>True</SEND_EMAIL_TO_TPA>
+        <EMAIL>
+          <SUBJECT>Pay The Provider Fax Document </SUBJECT>
+          <!-- #ifdef _xml_preprocess -->
+          <!-- <TO_ADDR>${ToAddress}</TO_ADDR>  -->
+          <!-- #else -->
+          <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+          <!-- #endif -->
+          <CC_ADDR></CC_ADDR>
+          <BCC_ADDR></BCC_ADDR>
+        </EMAIL>
+      </SEND_PAYMENT_NOTIFICATION>
+
+
+
+      <CXCAUDIT_PROVIDERPAYMENT>
+        <SUBJECT>CXC Provider Payment Audit Report for Crossover Date </SUBJECT>
+        <FROM_ADDR></FROM_ADDR>
+        <!-- #ifdef _xml_preprocess -->
+        <!-- <TO_ADDR>${ToAddress}</TO_ADDR>  -->
+        <!-- #else -->
+        <TO_ADDR>xo_alertsqa@lumelight.com</TO_ADDR>
+        <!-- #endif -->
+        <CC_ADDR></CC_ADDR>
+        <BCC_ADDR></BCC_ADDR>
+      </CXCAUDIT_PROVIDERPAYMENT>
+
+
+      <GENERATE_HPAY_FEED>
+
+        <TARGET_INFO>
+          <FILE_NAME>XO_FEED_FOR_HPAY_TPAID_CURRENTDATETIME.csv</FILE_NAME>
+          <FORMAT>DELIMITED</FORMAT>
+        </TARGET_INFO>
+
+        <FLAGS>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <UPDATE_PROCESSED_FLAGS>False</UPDATE_PROCESSED_FLAGS>
+          <SET_PROCESSED_DATE_ONLY>False</SET_PROCESSED_DATE_ONLY>
+        </FLAGS>
+      </GENERATE_HPAY_FEED>
+
+
+
+      <PROC_WEXLOG>
+        <SOURCE_INFO>
+          <CLAIM_FILE_EXTENSION>csv</CLAIM_FILE_EXTENSION>
+          <HAS_IMPLIED_DECIMAL>False</HAS_IMPLIED_DECIMAL>
+          <DATE_FORMAT>M/d/yyyy</DATE_FORMAT>
+        </SOURCE_INFO>
+      </PROC_WEXLOG>
+
+
+
+      <GENERATE_PAYMENTRECONREPORT>
+        <TARGET_INFO>
+          <FILE_NAME>Payment_Reconciliation_Report_CURRENTDATETIME.csv</FILE_NAME>
+        </TARGET_INFO>
+      </GENERATE_PAYMENTRECONREPORT>
+
+    </Carrier>
+
+  </TPA>
+
+
+</StateParams>
