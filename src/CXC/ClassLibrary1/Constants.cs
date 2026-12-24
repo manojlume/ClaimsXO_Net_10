@@ -1,4 +1,5 @@
 ﻿
+
 namespace CXCSecurity
 {
     public static class Constants
